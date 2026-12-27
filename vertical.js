@@ -1,15 +1,17 @@
 // Use native clicks for taps and keyboard activation. Repeat only on a hold.
-function buttons(icon,label,step,model){
+function buttons(icon,label,step,model,horizontal=false){
  const group=document.createElement('span')
  group.className=model?'panButtons':'scrollButtons'
- for(const direction of [-1,1]){
-  const up=direction<0
+ const directions=horizontal?['Left','Right','Up','Down']:['Up','Down']
+ for(const name of directions){
+  const axis=name==='Left'||name==='Right'?'x':'y'
+  const direction=name==='Up'||name==='Left'?-1:1
   const button=document.createElement('button')
   button.type='button'
-  button.className='icon '+(model?'pan':'scroll')+(up?'Up':'Down')
-  button.title=label+(up?' up':' down')
+  button.className='icon '+(model?'pan':'scroll')+name
+  button.title=label+' '+name.toLowerCase()
   button.setAttribute('aria-label',button.title)
-  button.innerHTML=icon((model?'arrow':'chevron')+(up?'-up':'-down'))
+  button.innerHTML=icon((model?'arrow':'chevron')+'-'+name.toLowerCase())
   let timer,held=false
   function stop(){clearTimeout(timer)}
   button.onpointerdown=e=>{
@@ -20,22 +22,22 @@ function buttons(icon,label,step,model){
    function repeat(){
     if(!button.isConnected||!button.hasPointerCapture(e.pointerId)||button.disabled||!button.getClientRects().length)return
     held=true
-    step(direction)
+    step(direction,axis)
     timer=setTimeout(repeat,125)
    }
    timer=setTimeout(repeat,350)
   }
   button.onlostpointercapture=button.onpointercancel=button.onpointerup=button.onblur=stop
-  button.onclick=e=>{if(!held||!e.detail)step(direction)}
+  button.onclick=e=>{if(!held||!e.detail)step(direction,axis)}
   group.append(button)
  }
  return group
 }
 
-export function modelButtons(icon,step){
+export function modelButtons(icon,step,horizontal=false){
  // Move the viewpoint in the indicated direction, so the specimen
  // moves the opposite way on screen. List controls still scroll normally.
- return buttons(icon,'Pan view',direction=>step(-direction),true)
+ return buttons(icon,'Pan view',(direction,axis)=>step(-direction,axis),true,horizontal)
 }
 
 // Headers are re-created when a topic or dialog changes. Reuse the same

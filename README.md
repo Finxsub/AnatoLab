@@ -18,7 +18,7 @@ Layer changes keep your rotation, zoom and pan. The back arrow in a topic restor
 
 Select the eye-off button to enter **Peel** mode. Click a visible muscle or other structure to remove its mesh, then click the newly exposed layer. Use the curved arrow to restore the last mesh, or the eye to restore all. This follows what is visible from your angle. It does not assign anatomical depth groups. Select Peel again to resume inspection.
 
-In isolated view and Compare, use the tag button for labels. Click a muscle name below the model to highlight it and move to its suggested viewing angle. Drag to interrupt the camera. Use the eye-off action on a study card to hide that structure without unchecking it.
+In isolated view and Compare, use the tag button for labels. Click any structure name below the model to highlight it, center it and fit it at its default angle. Click again to recenter after moving. Drag to interrupt the camera. Use the eye-off action on a study card to hide that structure without unchecking it.
 
 ## Compare anatomy
 
@@ -31,7 +31,7 @@ You can also open **Compare** directly from the atlas. If Model A is empty, it s
 - **Single** shows A alone. **Split** restores B beside it, or below it on a portrait phone. Your selections last until you clear them or reload the page.
 - Drag to rotate, pinch or scroll to zoom, and Shift-drag to pan. **Link rotation** aligns both views. **Match scale** uses the same distance per screen pixel and synchronizes zoom. The reset button restores the default view.
 - Tap a structure or its name to highlight it and open its study card. You can inspect a single bone inside a joint. Muscle cards show origin, insertion, action and nerve supply. Green and coral dots mark representative attachments, including estimated points. Scroll or expand the card for more information.
-- Click or hold the teal up and down arrows to pan the view. Up moves the view higher, so the model moves down on screen. These controls work in the atlas, expanded and isolated views, both comparison panes and 3D spotter quizzes. Smaller chevrons scroll long lists and study panels.
+- Use the arrow keys or hold the teal arrows to pan the view. Shift plus an arrow key rotates the active model. Up moves the view higher, so the model moves down on screen. These controls work in the atlas, expanded and isolated views, both comparison panes and vertically in 3D spotter quizzes. Smaller chevrons scroll long lists and study panels.
 - Use × to remove a selection. Shared parts appear once and stay visible while another selection includes them.
 - Bones, muscles and nerves use their own meshes. Joints and modeled spaces include their surrounding parts in a static pose. Diagram-only topics and muscles without individual models are omitted. Use the atlas for movement playback.
 

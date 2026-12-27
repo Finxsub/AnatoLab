@@ -76,7 +76,7 @@ def check(page):
     a.locator(".dismissPart").click()
     page.click(".linkViews")
     before = pixels(b)
-    a.locator("canvas").press("ArrowRight")
+    a.locator("canvas").press("Shift+ArrowRight")
     assert pixels(b) != before
     page.click(".matchScale")
     before = pixels(b)

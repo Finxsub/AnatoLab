@@ -69,10 +69,10 @@ export function glide(camera,end,draw,duration=300){
   for(const [key,from,delta] of axes)camera[key]=from+delta*u
   draw(t<1)
   camera.ease=t<1?requestAnimationFrame(tick):0
-  if(axes.length===1&&axes[0][0]==='y')camera.panFrame=camera.ease
+  if(axes.length===2&&'x' in end&&'y' in end)camera.panFrame=camera.ease
  }
  camera.ease=requestAnimationFrame(tick)
- if(axes.length===1&&axes[0][0]==='y')camera.panFrame=camera.ease
+ if(axes.length===2&&'x' in end&&'y' in end)camera.panFrame=camera.ease
 }
 export function updateView(yaw,pitch,name){
  V.view=name;V.update()
@@ -341,6 +341,8 @@ function annotate(w,h,W,H,visible,fast){
  }
  lines.innerHTML=svg
 }
+let activeCanvas
+const shortcuts=new WeakMap()
 attachCamera(canvas,V,render,()=>{
  if(V.view!=='Free view'){V.view='Free view';V.update()}
 },e=>{
@@ -349,11 +351,30 @@ attachCamera(canvas,V,render,()=>{
  V.hit(useNames[index-1]||'')
 })
 
-export function panVertical(canvas,camera,direction,redraw){
- const start=camera.ease&&camera.panFrame===camera.ease?camera.panEnd:camera.y
- camera.panEnd=start+direction*Math.max(18,canvas.clientHeight*.12)
- glide(camera,{y:camera.panEnd},redraw,115)
+export function panView(canvas,camera,direction,redraw,axis){
+ const pending=camera.ease&&camera.panFrame===camera.ease
+ const {x,y}=pending?camera.panEnd:camera
+ const end={x,y}
+ end[axis]+=direction*Math.max(18,Math.min(canvas.clientWidth,canvas.clientHeight)*.12)
+ camera.panEnd=end
+ glide(camera,end,redraw,115)
 }
+
+// Keep shortcuts available after pressing a chip or toolbar button. Route
+// them to one visible pane and leave text editing and native controls alone.
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!e.key.startsWith('Arrow'))return
+ if(e.target.closest('input,select,textarea,summary,[contenteditable],dl,[role=slider]'))return
+ const modal=document.querySelector('dialog[open]:not(#compare)')
+ if(modal)return
+ const host=document.querySelector('#compare[open]')||document.querySelector('#stage')
+ const canvases=[...host.querySelectorAll('canvas')].filter(c=>c.clientWidth&&shortcuts.has(c))
+ const nearest=e.target.closest('.comparePane')?.querySelector('canvas')
+ const canvas=[nearest,activeCanvas,...canvases].find(c=>canvases.includes(c))
+ if(!canvas)return
+ e.preventDefault()
+ shortcuts.get(canvas)(e)
+})
 
 export function attachCamera(canvas,camera,render,rotate,pick){
  const pointers=new Map()
@@ -411,7 +432,7 @@ export function attachCamera(canvas,camera,render,rotate,pick){
   pointers.set(e.pointerId,e)
   if(pointers.size===2){
    const d=distance()
-   if(gap>1)zoom=clamp((camera.zoom+zoom)*d/gap,.28,8)-camera.zoom
+   if(gap>1)zoom=clamp((camera.zoom+zoom)*d/gap,.28,camera.maxZoom||8)-camera.zoom
    gap=d;dx+=x*.5;dy+=y*.5
   }else if(pan){dx+=x;dy+=y}
   else {
@@ -428,8 +449,20 @@ export function attachCamera(canvas,camera,render,rotate,pick){
   if(!dragging&&!pan&&e.type==='pointerup')pick(e)
   if(!pointers.size&&animation)settling=snapshot()
  }
- canvas.onwheel=e=>{cancelAnimationFrame(camera.ease);e.preventDefault();let z=camera.zoom;camera.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,8);camera.x+=(e.offsetX-canvas.clientWidth*.5-camera.x)*(1-camera.zoom/z);camera.y+=(e.offsetY-canvas.clientHeight*.5-camera.y)*(1-camera.zoom/z);render(true)}
+ canvas.onwheel=e=>{cancelAnimationFrame(camera.ease);e.preventDefault();let z=camera.zoom;camera.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,camera.maxZoom||8);camera.x+=(e.offsetX-canvas.clientWidth*.5-camera.x)*(1-camera.zoom/z);camera.y+=(e.offsetY-canvas.clientHeight*.5-camera.y)*(1-camera.zoom/z);render(true)}
  canvas.oncontextmenu=e=>e.preventDefault()
- canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;cancelAnimationFrame(camera.ease);e.preventDefault();camera.yaw+=e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0;camera.pitch=clamp(camera.pitch+(e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0),-89,89);rotate();render()}
+ const owner=canvas.closest('.comparePane')||canvas
+ const activate=()=>{activeCanvas=canvas}
+ owner.addEventListener('focusin',activate)
+ owner.addEventListener('pointerdown',activate)
+ shortcuts.set(canvas,e=>{
+  const horizontal=e.key==='ArrowLeft'||e.key==='ArrowRight'
+  const direction=e.key==='ArrowLeft'||e.key==='ArrowUp'?1:-1
+  if(!e.shiftKey)return panView(canvas,camera,direction,render,horizontal?'x':'y')
+  cancelAnimationFrame(camera.ease)
+  if(horizontal)camera.yaw-=direction*12
+  else camera.pitch=clamp(camera.pitch-direction*12,-89,89)
+  rotate();render()
+ })
  new ResizeObserver(()=>render()).observe(canvas)
 }

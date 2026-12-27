@@ -33,7 +33,7 @@ def check(page):
     page.mouse.up()
     page.wait_for_function("Math.abs(readCamera().pitch) < .01")
     expect(page.locator("#part")).to_be_empty()
-    page.locator("#viewport canvas").press("ArrowRight")
+    page.locator("#viewport canvas").press("Shift+ArrowRight")
     page.locator("#rail .panUp").click()
     page.wait_for_function("readCamera().y > 0 && !window.cameraMoving()")
     page.click("#rail [data-act=plus]")

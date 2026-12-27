@@ -1,8 +1,8 @@
 import {dissection} from './dissection.js'
-import {modelButtons,scrollButtons} from './vertical.js?v=8'
-import {glide,attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=8'
+import {modelButtons,scrollButtons} from './vertical.js?v=9'
+import {glide,attachCamera,bounds,loadPart,meshTypes,modelFor,panView} from './viewer.js?v=9'
 import {graphics} from './gpu.js'
-import {clamp,raster} from './render.js'
+import {clamp,raster,rotation} from './render.js'
 
 // The atlas adds context bones to muscles and nerves. Use only their own
 // meshes here. Composite topics retain the anatomy that defines the region.
@@ -165,9 +165,15 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   })
  }
  function aim(topic){
-  const {target:[cx,cy,cz],size}=bounds(topic.keys)
+  const {target:[cx,cy,cz],span}=bounds(topic.keys)
   const {yaw=0,pitch=0}=topic.preset||{}
-  const zoom=clamp(Math.min(canvas.clientWidth,canvas.clientHeight)/(size*scaleFor(pane)),.4,8)
+  // Project just this structure's bounding box at its default orientation.
+  // Measuring after opening the card accounts for the remaining canvas height.
+  const matrix=rotation(yaw,pitch)
+  const extent=row=>span.reduce((sum,length,i)=>sum+length*Math.abs(matrix[row*3+i]),0)
+  const scale=Math.min(canvas.clientWidth/extent(0),canvas.clientHeight/extent(1))/1.24
+  const zoom=scale/scaleFor(pane)
+  camera.maxZoom=Math.max(8,zoom*3)
   glide(camera,{cx,cy,cz,yaw,pitch,x:0,y:0,zoom},fast=>{
    rotate(pane);syncZoom(pane,fast);render(fast,true)
   },360)
@@ -204,7 +210,7 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
     facts.append(note)
    }else facts.classList.remove('hasPins')
    facts.scrollTop=0
-   if(topic.type==='Muscles')aim(topic)
+   if(!key||topic.type==='Muscles')aim(topic)
   }
   render()
  }
@@ -292,7 +298,7 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
    label.setAttribute('aria-pressed',focus===topic)
    label.textContent=topic.name
    label.title='Inspect '+topic.name
-   label.onclick=()=>inspect(focus===topic?null:topic)
+   label.onclick=()=>inspect(topic)
    remove.textContent='×'
    remove.setAttribute('aria-label','Remove '+topic.name)
    remove.onclick=()=>select(selection.filter(t=>t!==topic))
@@ -326,11 +332,11 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   peel.refresh()
   inspect(null)
  }
- root.querySelector('.modelTools').prepend(modelButtons(icon,d=>panVertical(canvas,camera,d,render)))
+ root.querySelector('.modelTools').prepend(modelButtons(icon,(d,axis)=>panView(canvas,camera,d,render,axis),true))
  card.querySelector('.expandPart').before(scrollButtons(icon,facts,'details'))
  root.querySelector('.clearModel').onclick=()=>select([])
  root.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
-  glide(camera,{zoom:clamp(camera.zoom*Number(b.dataset.zoom),.28,8)},fast=>{
+  glide(camera,{zoom:clamp(camera.zoom*Number(b.dataset.zoom),.28,camera.maxZoom||8)},fast=>{
    syncZoom(pane,fast);render(fast,true)
   },145)
  })
@@ -405,7 +411,7 @@ export function comparison(records,icon,onSelection,switchPanel){
       <button class="addModel">${icon('plus')}Add structures</button>
      </div>
      <div class="modelArea">
-      <canvas class="solid" tabindex="0" aria-label="Model ${side}. Drag or use arrow keys to rotate. Scroll or pinch to zoom."></canvas>
+      <canvas class="solid" tabindex="0" aria-label="Model ${side}. Drag to rotate. Arrow keys pan. Shift plus arrow keys rotate. Scroll or pinch to zoom."></canvas>
       <i hidden class="attachment" aria-hidden="true"></i>
       <i hidden class="attachment insertionDot" aria-hidden="true"></i>
       <div class="modelStatus" role="status"></div>

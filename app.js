@@ -1,11 +1,11 @@
 import {dissection} from './dissection.js'
-import {modelButtons,scrollButtons} from './vertical.js?v=8'
-import {comparison} from './compare.js?v=8'
+import {modelButtons,scrollButtons} from './vertical.js?v=9'
+import {comparison} from './compare.js?v=9'
 import {nerves} from './nerves.js'
 import {install,motionScene,viva} from './movers.js'
 import {whole,templates,regions,systemNames,full} from './regions.js'
 import {joints,spaces} from './study.js'
-import {V,glide,cameraState,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds,panVertical} from './viewer.js?v=8'
+import {V,glide,cameraState,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds,panView} from './viewer.js?v=9'
 import {clamp} from './render.js'
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const [bones,muscles,bm,mm,practice]=await Promise.all(['bones','muscles','bone-mesh','muscle-mesh','practice'].map(s=>fetch(s+'.json').then(r=>r.json())))
@@ -29,7 +29,7 @@ const toggle=(s,v)=>s.has(v)?s.delete(v):s.add(v)
 const groups=a=>[...new Set(a)]
 let rec=whole,category='',tab=0,opened=new Set(),toastTimer,playingFrame,mode,prior=[]
 const info=$('#info'),modal=$('#modal'),popup=$('#float'),body=document.body,rail=$('#rail'),player=$('#player')
-rail.querySelector('.panSlot').append(modelButtons(icon,d=>panVertical($('#viewport canvas'),V,d,render)))
+rail.querySelector('.panSlot').append(modelButtons(icon,(d,axis)=>panView($('#viewport canvas'),V,d,render,axis),true))
 const peel=dissection($('#stage'),icon,()=>V.hidden,()=>V.pick(''))
 V.hit=name=>{
  if(name&&peel.active())peel.hide(name)
