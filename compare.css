@@ -1,0 +1,108 @@
+body:has(#compare[open]){overflow:hidden}
+#compare{
+ width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;
+ padding:0 16px;background:#0a101a;overflow:hidden
+}
+#compare[open]{display:flex;flex-direction:column}
+.compareBar,.paneBar,.pickBar,.layoutSwitch,.modelTools,.chips,.chips span{
+ display:flex;align-items:center;gap:10px
+}
+.compareBar{min-height:70px}
+.compareBar h2{margin-right:auto}
+.layoutSwitch,.modelTools{padding:4px;border-radius:12px;background:var(--raised);gap:2px}
+.layoutSwitch button,:is(.linkViews,.matchScale),.addModel,.example{
+ padding:9px 14px;border-radius:8px;font-size:.9rem;color:var(--text)
+}
+.layoutSwitch [aria-pressed=true]{color:white;background:#354359;box-shadow:var(--shadow)}
+:is(.linkViews,.matchScale)[aria-pressed=true]{background:#123430;color:var(--aqua)}
+:is(.linkViews,.matchScale):disabled{display:none}
+.compareGrid{
+ flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-rows:minmax(0,1fr);gap:14px;padding-bottom:4px
+}
+.single .compareGrid{grid-template-columns:minmax(0,1fr)}
+.single .comparePane:last-child{display:none}
+.comparePane{
+ min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+ border-radius:17px;background:var(--bg);border:1px solid var(--line);
+ --tone:var(--aqua);--wash:#163430
+}
+.comparePane:last-child{--tone:#ff998d;--wash:#39272b}
+.paneBar{padding:12px 15px;border-bottom:1px solid var(--line)}
+.paneBar b{padding:5px 10px;border-radius:8px;background:var(--wash);color:var(--tone)}
+.paneBar .count{margin-right:auto}
+.addModel,.example{background:var(--wash);color:var(--tone)}
+.addModel:hover,.example:hover{color:white;box-shadow:inset 0 0 0 1px var(--tone)}
+.clearModel{font-size:.85rem;color:var(--muted);padding:8px}
+.modelArea{
+ position:relative;flex:1;min-height:0;
+ background:radial-gradient(#adcbff1c .7px,transparent 1px) 0 0/22px 22px,
+ radial-gradient(ellipse at center,#233144,#111b29 62%,#0b121d)
+}
+.modelArea canvas{position:absolute;inset:0}
+.emptyModel,.modelStatus{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:12px;text-align:center;padding:12px}
+.emptyModel>svg.lucide{width:48px;height:48px;color:var(--tone);stroke-width:1.3}
+.emptyModel p{max-width:250px;font-size:.94rem}
+.modelStatus:empty,.comparePane:not(.empty) .emptyModel,.comparePane.empty :is(.modelTools,.clearModel,.chips,canvas){display:none}
+.modelTools{position:absolute;right:12px;bottom:12px;box-shadow:var(--shadow)}
+.chips{flex-wrap:wrap;gap:6px;max-height:22%;overflow:auto;padding:12px;border-top:1px solid var(--line)}
+.chips span{gap:0;border-radius:9px;background:var(--raised);max-width:100%;color:var(--text)}
+.chips button{padding:8px 4px 8px 11px;font-size:.85rem;overflow-wrap:anywhere}
+.chips button+button{padding:4px 10px;font-size:1.12rem}
+.chips span:has([aria-pressed=true]){background:var(--tint);color:var(--red)}
+.compareHint{padding:9px 0 12px;text-align:center}
+#structurePicker[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;height:min(690px,90dvh);padding:18px;gap:12px;overflow:hidden}
+.pickBar{justify-content:space-between}
+#structurePicker select{border:1px solid var(--line);padding:9px;border-radius:9px;background:var(--raised)}
+.pickResults{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;color:var(--text)}
+.pickResults label{display:flex;gap:10px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);cursor:pointer;font-size:.94rem}
+.pickResults label:hover{background:var(--raised)}
+.pickResults label:has(:checked){background:#163430;color:var(--aqua)}
+.pickResults input{width:18px;height:18px;accent-color:var(--aqua);flex:none}
+.pickResults small{margin-left:auto}
+#structurePicker .primary{margin:0;min-width:105px}
+@media(max-width:900px){
+ .paneBar strong{display:none}
+ .paneBar{padding:8px;gap:4px}
+ .addModel,.example{padding:8px 10px;font-size:.83rem;gap:4px}
+ .compareHint{display:none}
+ #compare{padding:0 8px 6px}
+ .compareGrid{gap:8px}
+}
+@media(max-width:720px){
+ .compareBar{min-height:54px;gap:4px}
+ .compareBar h2{font-size:1.04rem}
+ :is(.linkViews,.matchScale) span,.layoutSwitch svg.lucide{display:none}
+ :is(.linkViews,.matchScale),.layoutSwitch button{font-size:.83rem;padding:8px}
+ .modelTools{right:6px;bottom:6px;padding:1px}
+ .modelTools .icon{width:32px;height:32px}
+ .chips{padding:5px;gap:4px}
+ .chips button{font-size:.77rem;padding-block:6px}
+ .emptyModel{gap:7px}
+ .emptyModel>svg.lucide{width:32px;height:32px}
+ .emptyModel p{font-size:.82rem}
+ .emptyModel h3{font-size:1rem}
+ .comparePane{border-radius:12px}
+ #structurePicker[open]{padding:12px;gap:8px;max-height:95dvh}
+}
+@media(max-width:720px) and (orientation:portrait){
+ #compare:not(.single) .compareGrid{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+ .paneBar strong{display:block;font-size:.9rem;margin-left:6px}
+}
+@media(max-height:530px){
+ .emptyModel p,.emptyModel>svg.lucide,.compareHint{display:none}
+ .compareBar{min-height:48px}
+ .paneBar{padding-block:3px}
+ .chips{padding:3px}
+ .pickBar h2{font-size:1rem}
+ #structurePicker[open]{gap:4px;padding:6px}
+}
+@media(max-width:800px){
+ :is(.linkViews,.matchScale) span{display:none}
+ :is(.linkViews,.matchScale){padding-inline:7px}
+}
+@media(max-width:365px){
+ .compareBar h2{display:none}
+ .compareBar .layoutSwitch{margin-right:auto}
+ .paneBar strong{display:none}
+}

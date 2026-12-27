@@ -1,0 +1,307 @@
+import {attachCamera,bounds,loadPart,meshTypes,modelFor} from './viewer.js'
+import {graphics} from './gpu.js'
+import {clamp,raster} from './render.js'
+
+// The atlas adds context bones to muscles and nerves. Use only their own
+// meshes here. Composite topics retain the anatomy that defines the region.
+function catalog(records){
+ const topics=[]
+ const covered=new Set()
+ for(const record of records){
+  const {name,type,region}=record
+  const preset=modelFor(record)
+  if(!preset||preset.ref)continue
+  const keys=(record.keys||[...preset.base,...preset.mobile,...preset.ligs,...preset.soft]).filter(k=>meshTypes.has(k))
+  if(!keys.length)continue
+  if(record.keys)keys.forEach(k=>covered.add(k))
+  topics.push({name,type,region,keys,preset,record})
+ }
+ const types=['Bones','Cartilage','Ligaments','Muscles','Muscles',null,'Nerves',null,null,null,'Arteries','Veins']
+ for(const [name,mat] of meshTypes){
+  if(name.startsWith('~')||covered.has(name)||!types[mat])continue
+  topics.push({name,type:types[mat],keys:[name]})
+ }
+ return topics.sort((a,b)=>a.name.localeCompare(b.name))
+}
+
+function createPane(root,rotate,scaleFor,syncZoom){
+ const canvas=root.querySelector('canvas'),status=root.querySelector('.modelStatus')
+ const camera={yaw:0,pitch:0,zoom:1,x:0,y:0}
+ const buffer={}
+ let gpu,ctx,items=[],frame,fit,focus,version=0,raf,timer
+ try{gpu=graphics(canvas)}catch(err){console.warn(err)}
+ if(!gpu)ctx=canvas.getContext('2d')
+ canvas.addEventListener('webglcontextlost',e=>e.preventDefault())
+ canvas.addEventListener('webglcontextrestored',()=>{gpu=graphics(canvas);render()})
+
+ function render(fast=false){
+  cancelAnimationFrame(raf)
+  clearTimeout(timer)
+  raf=requestAnimationFrame(()=>draw(fast))
+  if(fast)timer=setTimeout(()=>render(),150)
+ }
+ function scale(){
+  if(!pane.selection.length)return Infinity
+  return Math.min(canvas.clientWidth/fit.width,canvas.clientHeight/fit.height)
+ }
+ function draw(fast){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!items.length||!w||!h)return
+  const ratio=Math.min(2,(fast?(gpu?960:500):1500)/Math.max(w,h))
+  const W=Math.round(w*ratio),H=Math.round(h*ratio)
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  const {yaw,pitch,zoom,x,y}=camera
+  const view={target:fit.target,yaw,pitch,scale:zoom*ratio*scaleFor(pane),ox:x*ratio,oy:y*ratio}
+  if(gpu)frame=gpu(W,H,items,view,fast)
+  else{
+   frame=raster(W,H,items,view,!fast,buffer)
+   ctx.putImageData(new ImageData(frame.pixels,W,H),0,0)
+  }
+ }
+ function highlight(topic){
+  focus=focus===topic?null:topic
+  for(const ob of items)ob.active=!!focus?.keys.includes(ob.name)
+  root.querySelectorAll('.structure').forEach((el,i)=>el.setAttribute('aria-pressed',pane.selection[i]===focus))
+  render()
+ }
+ attachCamera(canvas,camera,fast=>{
+  syncZoom(pane,fast)
+  render(fast)
+ },()=>rotate(pane),e=>{
+  if(!frame)return
+  const x=Math.floor(e.offsetX*canvas.width/canvas.clientWidth),y=Math.floor(e.offsetY*canvas.height/canvas.clientHeight)
+  const hit=items[(frame.read?.()??frame.which)[y*canvas.width+x]-1]
+  const matches=pane.selection.filter(t=>t.keys.includes(hit?.name))
+  highlight(matches.find(t=>t.keys.length===1)||matches[0])
+  root.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+ })
+ function reset(){
+  Object.assign(camera,{yaw:fit?.yaw??0,pitch:fit?.pitch??0,zoom:1,x:0,y:0})
+  rotate(pane)
+  syncZoom(pane)
+  render()
+ }
+ async function load(keys){
+  const id=++version
+  frame=null
+  items=[]
+  canvas.style.visibility='hidden'
+  status.replaceChildren()
+  if(!keys.length)return
+  status.textContent='Preparing model…'
+  try{
+   const data=await Promise.all(keys.map(async name=>({name,mesh:await loadPart(name),show:()=>true,paint:m=>m})))
+   if(id!==version)return
+   items=data
+   status.replaceChildren()
+   canvas.style.visibility='visible'
+   highlight(null)
+  }catch(err){
+   if(id!==version)return
+   console.warn(err)
+   const retry=document.createElement('button')
+   retry.className='secondary'
+   retry.textContent='Retry loading model'
+   retry.onclick=()=>load(keys)
+   status.replaceChildren(retry)
+  }
+ }
+ function select(selection){
+  pane.selection=selection
+  root.classList.toggle('empty',!selection.length)
+  root.querySelector('.count').textContent=selection.length
+  root.querySelector('.chips').replaceChildren(...selection.map(topic=>{
+   const chip=document.createElement('span')
+   const label=document.createElement('button'),remove=document.createElement('button')
+   label.className='structure'
+   label.textContent=topic.name
+   label.title='Highlight '+topic.name
+   label.onclick=()=>highlight(topic)
+   remove.textContent='×'
+   remove.setAttribute('aria-label','Remove '+topic.name)
+   remove.onclick=()=>select(selection.filter(t=>t!==topic))
+   chip.append(label,remove)
+   return chip
+  }))
+  const keys=[...new Set(selection.flatMap(t=>t.keys))]
+  if(keys.length){
+   const {preset,record}=selection[0]
+   const {target,span:[x,y,z]}=bounds(keys)
+   const width=Math.hypot(x,z),height=Math.max(y,width*.45)
+   fit={target,width:width*1.18,height:height*1.18,yaw:preset?.yaw,pitch:preset?.pitch}
+   if(selection.length===1&&(record?.movements||record?.boundaries)){
+    fit={...preset,width:preset.size*.85,height:preset.size}
+   }else if(Math.abs(fit.pitch)>45){
+    fit.height=Math.max(height,z)*1.18
+   }
+   reset()
+  }else syncZoom(pane)
+  load(keys)
+ }
+ const pane={root,camera,selection:[],select,render,scale}
+ root.querySelector('.resetModel').onclick=reset
+ root.querySelector('.clearModel').onclick=()=>select([])
+ root.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
+  camera.zoom=clamp(camera.zoom*Number(b.dataset.zoom),.28,8)
+  syncZoom(pane)
+  render()
+ })
+ return pane
+}
+
+export function comparison(records,icon){
+ let dialog,topics,panes,picker,linked=false,matched=false
+ const tool=(cls,glyph,title,zoom='')=>`<button class="icon ${cls}" aria-label="${title}" title="${title}" ${zoom?'data-zoom="'+zoom+'"':''}>${icon(glyph)}</button>`
+ function rotate(source){
+  if(!linked)return
+  const {yaw,pitch}=source.camera
+  for(const pane of panes)if(pane!==source){
+   Object.assign(pane.camera,{yaw,pitch})
+   pane.render(true)
+  }
+ }
+ function scaleFor(pane){
+  return matched?Math.min(...panes.map(p=>p.scale())):pane.scale()
+ }
+ function syncZoom(source,fast){
+  if(!matched)return
+  for(const pane of panes)if(pane!==source){
+   if(source.selection.length)pane.camera.zoom=source.camera.zoom
+   pane.render(fast)
+  }
+ }
+ function init(){
+  topics=catalog(records)
+  dialog=document.createElement('dialog')
+  dialog.id='compare'
+  dialog.setAttribute('aria-label','Compare anatomy')
+  dialog.innerHTML=`
+   <div class="compareBar">
+    <h2>Compare</h2>
+    <div class="layoutSwitch">
+     <button aria-pressed="false">${icon('square')}Single</button>
+     <button aria-pressed="true">${icon('columns-2')}Split</button>
+    </div>
+    <button class="linkViews" aria-label="Link rotation" aria-pressed="false" title="Match rotation in both views">${icon('link-2')}<span>Link rotation</span></button>
+    <button class="matchScale" aria-label="Match scale" aria-pressed="false" title="Use the same scale and zoom for both models">${icon('ruler')}<span>Match scale</span></button>
+    ${tool('exitCompare','x','Close comparison')}
+   </div>
+   <div class="compareGrid">${['A','B'].map((side,i)=>`
+    <section class="comparePane empty" aria-label="Model ${side}">
+     <div class="paneBar"><b>${side}</b><strong>Model ${side}</strong><small class="count">0</small>
+      <button class="clearModel">Clear</button>
+      <button class="addModel">${icon('plus')}Add structures</button>
+     </div>
+     <div class="modelArea">
+      <canvas class="solid" tabindex="0" aria-label="Model ${side}. Drag or use arrow keys to rotate. Scroll or pinch to zoom."></canvas>
+      <div class="modelStatus" role="status"></div>
+      <div class="emptyModel">
+       ${icon(i?'network':'bone')}
+       <h3>${i?'Compare another group':'Build your model'}</h3>
+       <p>Choose one or more structures to view together.</p>
+       <button class="example">${i?'Try arm nerves':'Try forearm bones'}${icon('arrow-right')}</button>
+      </div>
+      <div class="modelTools">
+       ${tool('','plus','Zoom in',1.25)}
+       ${tool('','minus','Zoom out',0.8)}
+       ${tool('resetModel','rotate-ccw','Reset view')}
+      </div>
+     </div>
+     <div class="chips"></div>
+    </section>`).join('')}</div>
+   <small class="compareHint">Drag to rotate · Scroll or pinch to zoom · Shift + drag to pan · Select a name to highlight</small>`
+  picker=document.createElement('dialog')
+  picker.id='structurePicker'
+  picker.setAttribute('aria-labelledby','pickTitle')
+  picker.innerHTML=`
+   <div class="pickBar"><h2 id="pickTitle"></h2>${tool('cancelPick','x','Cancel selection')}</div>
+   <label class="query">${icon('search')}<input type="search" autofocus placeholder="Search 3D structures" aria-label="Search 3D structures"></label>
+   <select aria-label="Structure type">${['All types','Selected',...new Set(topics.map(t=>t.type).sort())].map(t=>'<option>'+t+'</option>').join('')}</select>
+   <div class="pickResults"></div>
+   <div class="pickBar"><small aria-live="polite"></small><button class="primary">Done</button></div>`
+  document.body.append(dialog,picker)
+  picker.querySelector('.cancelPick').onclick=()=>picker.close()
+  dialog.querySelector('.exitCompare').onclick=()=>dialog.close()
+  const link=dialog.querySelector('.linkViews')
+  link.onclick=()=>{
+   linked=!linked
+   link.setAttribute('aria-pressed',linked)
+   rotate(panes[0])
+  }
+  const match=dialog.querySelector('.matchScale')
+  match.onclick=()=>{
+   matched=!matched
+   match.setAttribute('aria-pressed',matched)
+   for(const p of panes){
+    Object.assign(p.camera,{zoom:1,x:0,y:0})
+    p.render()
+   }
+  }
+  const layouts=dialog.querySelectorAll('.layoutSwitch button')
+  layouts.forEach((button,i)=>button.onclick=()=>{
+   dialog.classList.toggle('single',i===0)
+   layouts.forEach(b=>b.setAttribute('aria-pressed',b===button))
+   if(i===0&&linked)link.click()
+   if(i===0&&matched)match.click()
+   link.disabled=match.disabled=i===0
+  })
+  panes=[...dialog.querySelectorAll('.comparePane')].map((root,i)=>{
+   const pane=createPane(root,rotate,scaleFor,syncZoom)
+   root.querySelector('.addModel').onclick=()=>pick(pane)
+   root.querySelector('.example').onclick=()=>{
+    const names=i?['Median nerve','Ulnar nerve','Radial nerve']:['Radius','Ulna']
+    pane.select(topics.filter(t=>names.includes(t.name)))
+   }
+   return pane
+  })
+ }
+ function pick(pane){
+  const selected=new Set(pane.selection)
+  const query=picker.querySelector('input'),filter=picker.querySelector('select'),results=picker.querySelector('.pickResults')
+  picker.querySelector('h2').textContent=pane.root.getAttribute('aria-label')+' · Structures'
+  query.value=''
+  filter.selectedIndex=0
+  function count(){picker.querySelector('small').textContent=selected.size+' selected'}
+  function list(){
+   const terms=query.value.toLowerCase().trim().split(/\s+/)
+   const matches=topics.filter(t=>{
+    if(filter.value==='Selected'&&!selected.has(t))return false
+    if(filter.selectedIndex>1&&filter.value!==t.type)return false
+    const text=[t.name,t.region,t.record?.group,t.record?.latin].join(' ').toLowerCase()
+    return terms.every(term=>text.includes(term))
+   })
+   results.replaceChildren(...matches.map(t=>{
+    const row=document.createElement('label')
+    row.innerHTML='<input type="checkbox"><span></span><small></small>'
+    row.querySelector('span').textContent=t.name
+    row.querySelector('small').textContent=t.type
+    const box=row.querySelector('input')
+    box.checked=selected.has(t)
+    box.onchange=()=>{
+     if(box.checked)selected.add(t)
+     else selected.delete(t)
+     count()
+     if(filter.value==='Selected'){row.remove();if(!selected.size)list()}
+    }
+    return row
+   }))
+   if(!matches.length)results.textContent='No matching 3D structures. Try another name or filter.'
+   results.scrollTop=0
+  }
+  query.oninput=filter.onchange=list
+  picker.querySelector('.primary').onclick=()=>{
+   picker.close()
+   pane.select([...selected])
+  }
+  count()
+  list()
+  picker.showModal()
+ }
+ return record=>{
+  if(!dialog)init()
+  dialog.showModal()
+  const topic=topics.find(t=>t.record===record)
+  if(topic&&!panes[0].selection.length)panes[0].select([topic])
+  panes.forEach(p=>p.render())
+ }
+}

@@ -8,9 +8,24 @@
 - Explore 19 nerve models with routes, sensory territories and clinical tests.
 - Review the Must know points, write a short answer from memory and check it with Quiz me.
 
+## Compare anatomy
+
+Open **Compare** from the atlas. If Model A is empty, it starts with the current topic when a 3D model is available. Use **Add structures** to search, filter and check several items, then choose **Done**. For example, load the radius, ulna and median nerve in A and the elbow joint in B.
+
+- **Single** shows A alone. **Split** restores B beside it, or below it on a portrait phone. Your selections last until you clear them or reload the page.
+- Drag to rotate, pinch or scroll to zoom, and Shift-drag to pan. **Link rotation** aligns both views. **Match scale** uses the same distance per screen pixel and synchronizes zoom. The reset button restores the default view.
+- Tap a structure or its name to highlight it. Use × to remove a selection. Shared parts appear once and stay visible while another selection includes them.
+- Bones, muscles and nerves use their own meshes. Joints and modeled spaces include their surrounding parts in a static pose. Diagram-only topics and muscles without individual models are omitted. Use the atlas for movement playback.
+
 ## Running locally
 
 A static, interactive anatomy atlas for musculoskeletal revision. Serve the folder from an HTTP server. No build, external API or API key is required. For local use, run `python3 -m http.server 8000` in this folder and open http://localhost:8000 in a recent browser.
+
+### Optional development checks
+
+In Codex Cloud, port 8000 is reserved. Run `python3 -m http.server 3000 --bind 127.0.0.1` instead. With Python Playwright and Chromium installed, run `python3 tests/compare.py` and `python3 tests/compare.py --cpu` against that server to check both rendering paths.
+
+For code review, install Graphify with `uv tool install graphifyy==0.9.134` and run `graphify update .`. Open `graphify-out/graph.html` for the interactive map or run `graphify callers modelFor` for a short list of call sites. The generated index is local and excluded from Git.
 
 ## GitHub Pages
 

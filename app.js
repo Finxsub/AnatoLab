@@ -1,3 +1,4 @@
+import {comparison} from './compare.js'
 import {nerves} from './nerves.js'
 import {install,motionScene,viva} from './movers.js'
 import {whole,templates,regions,systemNames} from './regions.js'
@@ -326,6 +327,8 @@ const actions={
  retry:()=>build(V.c,rec,true),edge:i=>edge(+i),reveal:(_,el)=>{el.textContent=$('.chain').classList.toggle('masked')?'Show names':'Hide names';$$('.chain button').forEach(btn=>btn.classList.remove('show'))},
  chip:(_,e)=>e.classList.toggle('show')
 }
+const openComparison=comparison(all,icon)
+actions.compare=()=>{stop();closePop();openComparison(rec)}
 const views={Anterior:[0,0],Posterior:[180,0],Lateral:[90,0],Medial:[-90,0],Superior:[0,88],Inferior:[0,-88],Oblique:[38,10]}
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]'),act=el?.dataset.act
@@ -335,6 +338,7 @@ document.addEventListener('click',e=>{
  if(el&&actions[act])actions[act](el.dataset.val,el)
 })
 document.addEventListener('keydown',e=>{
+ if($('#compare[open]'))return
  if(e.key==='Escape'&&!modal.open){if(popup.innerHTML)closePop();else if(body.classList.contains('wide'))actions.wide();else body.classList.remove('drawer')}
  if(modal.open||e.target.matches('input,button,select'))return
  if(e.key==='/'){e.preventDefault();actions.search()}

@@ -18,7 +18,8 @@ async function decode(file){
  if(!r.ok)throw Error(file)
  return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
 }
-async function loadPart(name){
+export const meshTypes=new Map(Object.entries(meta).map(([name,data])=>[name,data[3][0][0]]))
+export async function loadPart(name){
  if(cache[name])return cache[name]
  if(name.startsWith('!')){
    let list=await loadPart(lookup(name))
@@ -30,7 +31,8 @@ async function loadPart(name){
   }
  const [f,,,parts]=meta[name]
  files[f]??=decode(f).catch(e=>{delete files[f];throw e})
- return cache[name]=geometry(await files[f],parts)
+ const data=await files[f]
+ return cache[name]??=geometry(data,parts)
 }
 export async function still(names,cn,cam,color){
  let items=await Promise.all(names.map(async n=>({mesh:await loadPart(n),name:n,paint:color})))
@@ -270,30 +272,35 @@ function annotate(w,h,W,H,visible,fast){
  }
  lines.innerHTML=svg
 }
-let drag,pointers=new Map(),gap=0
-const dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
-canvas.onpointerdown=e=>{
- canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);cancelAnimationFrame(V.ease)
- if(pointers.size===2)gap=dist()
- drag={x:e.clientX,y:e.clientY,d:0,pan:e.shiftKey||e.button===2}
-}
-canvas.onpointermove=e=>{
- if(!drag||!pointers.has(e.pointerId))return
- pointers.set(e.pointerId,e)
- let x=e.clientX-drag.x,y=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.d+=Math.abs(x)+Math.abs(y)
- if(pointers.size===2){let d=dist();V.zoom=clamp(V.zoom*d/Math.max(.1,gap),.28,8);gap=d;V.x+=x*.5;V.y+=y*.5;drag.d=99}
- else if(drag.pan){V.x+=x;V.y+=y}
- else {V.yaw+=x*.46;V.pitch=clamp(V.pitch+y*.46,-89,89);V.view='Free view';V.update()}
- render(true)
-}
-canvas.onpointerup=canvas.onpointercancel=e=>{
- if(drag&&drag.d<5&&frame&&!V.loading&&e.type==='pointerup'){
- let b=canvas.getBoundingClientRect(),index=(frame.read?.()??frame.which)[Math.floor((e.clientY-b.y)*scaleFactor)*canvas.width+Math.floor((e.clientX-b.x)*scaleFactor)]
+attachCamera(canvas,V,render,()=>{V.view='Free view';V.update()},e=>{
+ if(!frame||V.loading)return
+ const b=canvas.getBoundingClientRect(),index=(frame.read?.()??frame.which)[Math.floor((e.clientY-b.y)*scaleFactor)*canvas.width+Math.floor((e.clientX-b.x)*scaleFactor)]
  V.pick(useNames[index-1]||'')
+})
+
+export function attachCamera(canvas,camera,render,rotate,pick){
+ let drag,pointers=new Map(),gap=0
+ const dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+ canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);cancelAnimationFrame(camera.ease)
+  if(pointers.size===2)gap=dist()
+  drag={x:e.clientX,y:e.clientY,d:0,pan:e.shiftKey||e.button===2}
  }
- pointers.delete(e.pointerId);let left=[...pointers.values()][0];drag=left?{x:left.clientX,y:left.clientY,d:99,pan:false}:null;render()
+ canvas.onpointermove=e=>{
+  if(!drag||!pointers.has(e.pointerId))return
+  pointers.set(e.pointerId,e)
+  let x=e.clientX-drag.x,y=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.d+=Math.abs(x)+Math.abs(y)
+  if(pointers.size===2){let d=dist();camera.zoom=clamp(camera.zoom*d/Math.max(.1,gap),.28,8);gap=d;camera.x+=x*.5;camera.y+=y*.5;drag.d=99}
+  else if(drag.pan){camera.x+=x;camera.y+=y}
+  else {camera.yaw+=x*.46;camera.pitch=clamp(camera.pitch+y*.46,-89,89);rotate()}
+  render(true)
+ }
+ canvas.onpointerup=canvas.onpointercancel=e=>{
+  if(drag&&drag.d<5&&e.type==='pointerup')pick(e)
+  pointers.delete(e.pointerId);let left=[...pointers.values()][0];drag=left?{x:left.clientX,y:left.clientY,d:99,pan:false}:null;render()
+ }
+ canvas.onwheel=e=>{e.preventDefault();let z=camera.zoom;camera.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,8);camera.x+=(e.offsetX-canvas.clientWidth*.5-camera.x)*(1-camera.zoom/z);camera.y+=(e.offsetY-canvas.clientHeight*.5-camera.y)*(1-camera.zoom/z);render(true)}
+ canvas.oncontextmenu=e=>e.preventDefault()
+ canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();camera.yaw+=e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0;camera.pitch=clamp(camera.pitch+(e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0),-89,89);rotate();render()}
+ new ResizeObserver(()=>render()).observe(canvas)
 }
-canvas.onwheel=e=>{e.preventDefault();let z=V.zoom;V.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,8);V.x+=(e.offsetX-canvas.clientWidth*.5-V.x)*(1-V.zoom/z);V.y+=(e.offsetY-canvas.clientHeight*.5-V.y)*(1-V.zoom/z);render(true)}
-canvas.oncontextmenu=e=>e.preventDefault()
-canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();V.yaw+=e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0;V.pitch=clamp(V.pitch+(e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0),-89,89);V.view='Free view';V.update();render()}
-new ResizeObserver(()=>render()).observe(canvas)
