@@ -1,10 +1,11 @@
-import {modelButtons,scrollButtons} from './vertical.js?v=7'
-import {comparison} from './compare.js?v=7'
+import {dissection} from './dissection.js'
+import {modelButtons,scrollButtons} from './vertical.js?v=8'
+import {comparison} from './compare.js?v=8'
 import {nerves} from './nerves.js'
 import {install,motionScene,viva} from './movers.js'
 import {whole,templates,regions,systemNames,full} from './regions.js'
 import {joints,spaces} from './study.js'
-import {V,cameraState,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds,panVertical} from './viewer.js?v=7'
+import {V,glide,cameraState,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds,panVertical} from './viewer.js?v=8'
 import {clamp} from './render.js'
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const [bones,muscles,bm,mm,practice]=await Promise.all(['bones','muscles','bone-mesh','muscle-mesh','practice'].map(s=>fetch(s+'.json').then(r=>r.json())))
@@ -29,6 +30,11 @@ const groups=a=>[...new Set(a)]
 let rec=whole,category='',tab=0,opened=new Set(),toastTimer,playingFrame,mode,prior=[]
 const info=$('#info'),modal=$('#modal'),popup=$('#float'),body=document.body,rail=$('#rail'),player=$('#player')
 rail.querySelector('.panSlot').append(modelButtons(icon,d=>panVertical($('#viewport canvas'),V,d,render)))
+const peel=dissection($('#stage'),icon,()=>V.hidden,()=>V.pick(''))
+V.hit=name=>{
+ if(name&&peel.active())peel.hide(name)
+ else V.pick(name)
+}
 const listScroll=scrollButtons(icon,$('#list'),'library')
 const infoScroll=scrollButtons(icon,info,'study panel')
 const modalScroll=scrollButtons(icon,modal,'dialog')
@@ -164,13 +170,13 @@ function revealModel(){
   window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
 }
-function choose(r,remember=true,fromStudy=false,previous=null){
+function choose(r,remember=true,fromStudy=false,previous=null,keepLibrary=false){
  if(!r)return
  compare.showAtlas()
  closePop()
  if(modal.open)modal.close()
  body.classList.remove('drawer','collapsed')
- switchPanel(false)
+ switchPanel(keepLibrary)
  if(remember&&r===rec){
   if(r.whole&&category){category='';side()}
   revealModel()
@@ -199,6 +205,7 @@ function choose(r,remember=true,fromStudy=false,previous=null){
   }else build(modelFor(r),r,false,camera)
   controls()
  }
+ peel.setActive(false);peel.refresh()
  panel()
  if(previous)info.querySelectorAll('details').forEach((d,i)=>d.open=previous.openSections[i]??false)
  info.scrollTop=previous?.scroll??0
@@ -402,6 +409,7 @@ function layers(){
  pop('<div class="region">Visible layers</div>'+keys.map(k=>opt('layer',k,k,V.layer[k])).join('')+(V.hidden.size?opt('unhide','Restore hidden ('+V.hidden.size+')'):'')+opt('restore','Reset layers'),'right:68px;bottom:120px')
 }
 function controls(){
+ peel.refresh()
  $('#stage').classList.toggle('overview',!!rec.whole)
  labelButton()
  if(rec.whole&&player.querySelector('[data-act=bodymenu]')){
@@ -512,7 +520,11 @@ const actions={
  isolate:i=>{
   isolated=i==='all'?null:+i;V.pick('');V.hidden.clear();V.layer.Muscles=true
   const c=motionScene(modelFor(rec),rec.movements[V.mode],isolated)
-  build(c,rec,true);panel();render()
+  c.highlight=isolated!==null
+  build(c,rec,true);peel.refresh();panel();render()
+  const pose=c.highlight?modelFor(map[c.drivers[0].name]):c
+  glide(V,{yaw:pose.yaw,pitch:pose.pitch,roll:0,x:0,y:0,zoom:1},render)
+  V.view='Motion view';V.update()
   revealModel()
  },
  atlas:()=>choose(whole),whole:()=>choose(whole),
@@ -539,7 +551,7 @@ const actions={
  study:()=>{compare.showAtlas();body.classList.remove('drawer');switchPanel(false)},
  browse:()=>{switchPanel(true);side()},
  category:k=>{category=k;side(true)},
- goto:(id,el)=>choose(all[id],true,info.contains(el)),
+ goto:(id,el)=>choose(all[id],true,info.contains(el),null,!mobile()&&$('#list').contains(el)),
  back:()=>{const previous=prior.pop();if(previous)choose(previous.rec,false,false,previous)},
  collapse:()=>{
   if(!mobile()){body.classList.toggle('collapsed');return}
@@ -550,14 +562,14 @@ const actions={
  save:()=>{toggle(saved,rec.id);store();$('#info [data-act=save]').classList.toggle('marked',saved.has(rec.id));$('#info [data-act=save]').title=saved.has(rec.id)?'Remove bookmark':'Save structure';toast(saved.has(rec.id)?'Saved for later':'Removed from saved')},
  learn:()=>{toggle(done,rec.id);store();side();panel();if(done.has(rec.id))toast('Reviewed · '+rec.name)},
  lig:i=>{switchPanel(false);tab=2;panel();$$('#info details')[i].open=true},
- hidepart:()=>{V.hidden.add(V.focus);V.pick('');toast('Hidden · Restore from Layers')},
- deselect:()=>{V.pin='';V.marker='';V.pick('')},unhide:()=>{V.hidden.clear();render()},
+ hidepart:()=>peel.hide(V.focus),
+ deselect:()=>{V.pin='';V.marker='';V.pick('')},unhide:()=>{V.hidden.clear();peel.refresh();render()},
  restore:()=>{V.hidden.clear();V.solo=false;Object.keys(V.layer).forEach(k=>V.layer[k]=!['More muscles','Superficial'].includes(k));build(V.c,rec,true);controls()},
  layer:k=>{V.layer[k]=!V.layer[k];if(k==='Context bones'){V.solo=!V.layer[k];controls()}if(k==='More muscles'){V.layer.Muscles=true;build(V.c,rec,true)}else render();layers()},
  view:()=>pop(Object.keys(views).map(n=>opt('angle',n,n,n===V.view)).join('')),
  angle:k=>updateView(...views[k],k),
  wide:()=>{let on=body.classList.toggle('wide');$('#expand').innerHTML=icon(on?'minimize':'maximize');$('#expand').title=on?'Exit expanded view':'Expand viewer'},
- plus:()=>{V.zoom=clamp(V.zoom*1.25,.28,5);render()},minus:()=>{V.zoom=clamp(V.zoom/1.25,.28,5);render()},
+ plus:()=>glide(V,{zoom:clamp(V.zoom*1.25,.28,5)},render,145),minus:()=>glide(V,{zoom:clamp(V.zoom/1.25,.28,5)},render,145),
  labels:()=>{V.labels=!V.labels;labelButton();render()},
  reset:()=>{if(rec.whole||rec.movements||rec.isNerve){choose(rec,false);return}stop();V.pick('');V.marker='';build(V.c,rec);controls();if(tab===1&&rec.movements)panel()},
  layers,play,spin:play,motion:i=>move(+i),
@@ -587,7 +599,7 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('keydown',e=>{
  if($('#compare[open],#structurePicker[open]'))return
- if(e.key==='Escape'&&!modal.open){if(popup.innerHTML)closePop();else if(body.classList.contains('wide'))actions.wide();else closeDrawer()}
+ if(e.key==='Escape'&&!modal.open){if(peel.active())peel.setActive(false);else if(popup.innerHTML)closePop();else if(body.classList.contains('wide'))actions.wide();else closeDrawer()}
  if(modal.open||e.target.matches('input,button,select'))return
  if(e.key==='/'){e.preventDefault();actions.search()}
  if(e.key===' '&&!rec.boundaries&&!body.classList.contains('showSelection')){e.preventDefault();play()}

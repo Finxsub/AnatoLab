@@ -55,24 +55,35 @@ export function resetView(){
  cancelAnimationFrame(V.ease);const c=V.c;Object.assign(V,{yaw:c.yaw,pitch:c.pitch,roll:c.roll||0,view:c.yaw===0?'Anterior':c.yaw===180?'Posterior':'Oblique',zoom:1,x:0,y:0,focus:''})
  V.update()
 }
-export function updateView(yaw,pitch,name){
- let y0=V.yaw,p0=V.pitch,r0=V.roll,start=performance.now(),dy=((yaw-y0)%360+540)%360-180,epoch=generation
- V.view=name;V.update()
- cancelAnimationFrame(V.ease)
+// Interpolate only the requested axes. Direct manipulation cancels the flight.
+export function glide(camera,end,draw,duration=300){
+ cancelAnimationFrame(camera.ease)
+ const start=performance.now()
+ const axes=Object.keys(end).map(key=>{
+  const delta=end[key]-camera[key]
+  return [key,camera[key],key==='yaw'?delta-360*Math.round(delta/360):delta]
+ })
  function tick(now){
-  if(epoch!==generation)return
-  let t=reducedMotion.matches?1:clamp((now-start)/280,0,1),u=t*t*(3-2*t)
-  V.yaw=y0+dy*u;V.pitch=p0+(pitch-p0)*u;V.roll=r0*(1-u)
-  render(t<1)
-  if(t<1)V.ease=requestAnimationFrame(tick)
+  const t=reducedMotion.matches?1:clamp((now-start)/duration,0,1)
+  const u=t*t*(3-2*t)
+  for(const [key,from,delta] of axes)camera[key]=from+delta*u
+  draw(t<1)
+  camera.ease=t<1?requestAnimationFrame(tick):0
+  if(axes.length===1&&axes[0][0]==='y')camera.panFrame=camera.ease
  }
- V.ease=requestAnimationFrame(tick)
+ camera.ease=requestAnimationFrame(tick)
+ if(axes.length===1&&axes[0][0]==='y')camera.panFrame=camera.ease
+}
+export function updateView(yaw,pitch,name){
+ V.view=name;V.update()
+ glide(V,{yaw,pitch,roll:0},render)
 }
 export async function build(c,record,redraw=false,camera=null){
+ cancelAnimationFrame(V.ease)
  const gen=++generation
  V.c=c;V.record=record;V.guide=null
  if(!redraw){
-  V.t=0;V.solo=false;V.marker='';V.pin='';V.peel=false;V.mode=0;V.playing=false;V.hidden.clear();V.layer={Bones:true,Cartilage:true,Ligaments:true,Muscles:true,'More muscles':false,'Context bones':true,Nerves:true,Arteries:true,Veins:true,Superficial:false}
+  V.t=0;V.solo=false;V.marker='';V.pin='';V.mode=0;V.playing=false;V.hidden.clear();V.layer={Bones:true,Cartilage:true,Ligaments:true,Muscles:true,'More muscles':false,'Context bones':true,Nerves:true,Arteries:true,Veins:true,Superficial:false}
   if(camera){cancelAnimationFrame(V.ease);Object.assign(V,camera);V.update()}
   else resetView()
  }
@@ -179,7 +190,7 @@ function paint(fast){
  let visible=items.filter(({name:n})=>!V.hidden.has(n)&&!(c.context&&c.base.includes(n)&&!layer['Context bones'])&&!(mode===-2&&c.id==='Knee'&&n==='Posterior cruciate ligament')&&!(mode===-1&&({Knee:/Anterior cruciate/,Hip:/femoral ligament/,Shoulder:/glenohumeral ligament/,Acromioclavicular:/clavicular ligament|Conoid|Trapezoid/,Ankle:/Anterior talofibular/}[c.id]?.test(n))))
  for(let ob of visible){
   let n=ob.name
-  ob.active=n===V.focus||V.guide?.includes(n)
+  ob.active=n===V.focus||V.guide?.includes(n)||(c.highlight&&c.soft.includes(n))
   ob.move=act?motion(c,act,t,n):undefined
   ob.show=mat=>display(ob,mat)
   ob.paint=mat=>((c.whole&&c.system>=3||c.nerve)&&mat<=2)?12:(c.context&&c.base.includes(n)||(c.whole&&c.system>=3||c.drivers)&&mat===0)?9:mat
@@ -269,16 +280,21 @@ function annotate(w,h,W,H,visible,fast){
   let left=c.system>=2?['~Frontal bone','~Humerus','~Hip bone','~Tibia']:['~Clavicular head of pectoralis major muscle','~Long head of biceps brachii','~Rectus femoris muscle','~Tibialis anterior muscle']
   let right=c.system===1?['!Acromial part of deltoid muscle','!Rectus abdominis muscle','!Vastus lateralis muscle','!Tibialis anterior muscle']:['!Clavicle','!Radius','!Femur','!Fibula']
   const preferred=c.system===3||c.system===5?['~Median nerve','!Ulnar nerve','~Femoral nerve','!Sciatic nerve','~Tibial nerve','!Common fibular nerve']:c.system===4?['~Brachial artery','!Median nerve','~Femoral artery','!Femoral vein','~Tibial nerve','!Great saphenous vein']:left.flatMap((n,i)=>[n,right[i]])
-  let candidates=useNames.filter(n=>!/(tooth|phalanx|disc|intercostal|costal cartilage|cuneiform)/i.test(n)).sort((a,b)=>bounds([lookup(b)]).size-bounds([lookup(a)]).size)
+  const sizes=new Map(useNames.map(n=>[n,bounds([lookup(n)]).size]))
+  let candidates=useNames.filter(n=>!/(tooth|phalanx|disc|intercostal|costal cartilage|cuneiform)/i.test(n)).sort((a,b)=>sizes.get(b)-sizes.get(a))
   defs=[...new Set([...preferred,...candidates])].map((n,i)=>[n,n.startsWith('!')?1:-1,.22+.16*Math.floor(i%8/2),simple(nativeKey(n)).replace(/Clavicular head of pectoralis major/i,'Pectoralis major').replace(/Long head of biceps brachii/i,'Biceps brachii').replace(/Acromial part of deltoid/i,'Deltoid')])
  }else if(c.id==='Cubital fossa'){
   defs=[['Median cubital vein',1,.27],['Long head of biceps brachii',-1,.32,'Biceps tendon',3],['Brachial artery',1,.46],['Median nerve',1,.34],['Radial nerve',-1,.26],['Brachioradialis muscle',-1,.59],['Superficial head of pronator teres',1,.61,'Pronator teres'],['Ulnar artery',1,.64],['Radial artery',-1,.65]]
  }else if(c.region)defs=[...c.extra,...c.order].map((n,i)=>[n,0,.26+(i%5)*.092])
  else if(c.drivers?.length)defs=c.drivers.flatMap((d,i)=>d.keys.map(key=>[key,i%2?1:-1,.28+.09*(i%5),d.label,4]))
- else if(c.nerve)defs=[[record.name,-1,.35]]
+ else if(c.nerve)defs=c.soft.map(n=>[n,-1,.35,record.name])
  else if(c.id==='Knee')defs=[['Femur',-1,.265],['Rectus femoris muscle',1,.21,'Rectus femoris',4],['Patella',1,.408],['Lateral meniscus',-1,.49],['Fibula',-1,.676],['Tibia',1,.675],['Anterior cruciate ligament',1,.39,'ACL'],['Posterior cruciate ligament',-1,.38,'PCL'],['Superficial part of tibial collateral ligament',1,.54,'MCL'],['Vastus lateralis muscle',-1,.195],['Vastus medialis muscle',1,.22]]
  else if(c.context)defs=[...c.soft,...c.base].slice(0,9).map((n,i)=>[n,0,[.38,.61,.28,.63,.51][i%5],c.soft.includes(n)&&c.soft.length===1?record.name:simple(n)])
  else defs=[...c.base,...c.mobile,...c.soft,...c.ligs].slice(0,16).map((n,i)=>[n,0,[.26,.38,.64,.47,.58,.35,.54,.37][i%8]])
+ if(V.focus){
+  const current=defs.find(([key])=>key===V.focus)
+  defs=[current||[V.focus,0,.5],...defs.filter(([key])=>key!==V.focus)]
+ }
  const counts=new Uint32Array(useNames.length+1),xs=new Float64Array(counts.length),ys=new Float64Array(counts.length),d=Math.max(2,Math.floor(r*2.1)),pixels=frame.which
  for(let y=Math.floor(H*.115);y<H*.835;y+=d)for(let x=0,p=y*W;x<W;x+=d,p+=d){
   let id=pixels[p];if(!id)continue
@@ -286,7 +302,7 @@ function annotate(w,h,W,H,visible,fast){
  }
  for(let [key,side,ry,text,mat] of defs){
   let id=useNames.indexOf(key)+1
-  if(!id||(c.drivers||c.whole)&&arr.some(a=>a.name===text))continue
+  if(!id||arr.some(a=>a.name===(text||simple(key))))continue
   let n=counts[id],sx=xs[id]/n,sy=ys[id]/n*.52+H*ry*.48,best=1e8,bx,by
   if(n<(c.region?2:Math.max(4,W*H*.00001)))continue
   for(let y=Math.floor(H*.13);y<H*.81;y+=d)for(let x=0,p=y*W;x<W;x+=d,p+=d)if(pixels[p]===id&&(!mat||frame.types[p]===mat||key===V.focus)){
@@ -305,7 +321,7 @@ function annotate(w,h,W,H,visible,fast){
  }
  const key=JSON.stringify(arr.map(a=>[a.name,a.hot]))
  if(key!==prev){labels.innerHTML=arr.map((a,i)=>'<button class="tag '+(a.hot?'hot':'')+'" data-i="'+i+'">'+a.name+'</button>').join('');prev=key}
- labels.onclick=e=>{if(e.target.dataset.i!=null)V.pick(arr[+e.target.dataset.i].key)}
+ labels.onclick=e=>{if(e.target.dataset.i!=null)V.hit(arr[+e.target.dataset.i].key)}
  let svg=''
  const rail=$('#rail')
  for(let side of [-1,1]){
@@ -330,12 +346,13 @@ attachCamera(canvas,V,render,()=>{
 },e=>{
  if(!frame||V.loading)return
  const b=canvas.getBoundingClientRect(),index=(frame.read?.()??frame.which)[Math.floor((e.clientY-b.y)*scaleFactor)*canvas.width+Math.floor((e.clientX-b.x)*scaleFactor)]
- V.pick(useNames[index-1]||'')
+ V.hit(useNames[index-1]||'')
 })
 
 export function panVertical(canvas,camera,direction,redraw){
- camera.y+=direction*Math.max(18,canvas.clientHeight*.12)
- redraw()
+ const start=camera.ease&&camera.panFrame===camera.ease?camera.panEnd:camera.y
+ camera.panEnd=start+direction*Math.max(18,canvas.clientHeight*.12)
+ glide(camera,{y:camera.panEnd},redraw,115)
 }
 
 export function attachCamera(canvas,camera,render,rotate,pick){
@@ -411,8 +428,8 @@ export function attachCamera(canvas,camera,render,rotate,pick){
   if(!dragging&&!pan&&e.type==='pointerup')pick(e)
   if(!pointers.size&&animation)settling=snapshot()
  }
- canvas.onwheel=e=>{e.preventDefault();let z=camera.zoom;camera.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,8);camera.x+=(e.offsetX-canvas.clientWidth*.5-camera.x)*(1-camera.zoom/z);camera.y+=(e.offsetY-canvas.clientHeight*.5-camera.y)*(1-camera.zoom/z);render(true)}
+ canvas.onwheel=e=>{cancelAnimationFrame(camera.ease);e.preventDefault();let z=camera.zoom;camera.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,8);camera.x+=(e.offsetX-canvas.clientWidth*.5-camera.x)*(1-camera.zoom/z);camera.y+=(e.offsetY-canvas.clientHeight*.5-camera.y)*(1-camera.zoom/z);render(true)}
  canvas.oncontextmenu=e=>e.preventDefault()
- canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();camera.yaw+=e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0;camera.pitch=clamp(camera.pitch+(e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0),-89,89);rotate();render()}
+ canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;cancelAnimationFrame(camera.ease);e.preventDefault();camera.yaw+=e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0;camera.pitch=clamp(camera.pitch+(e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0),-89,89);rotate();render()}
  new ResizeObserver(()=>render()).observe(canvas)
 }

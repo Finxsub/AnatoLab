@@ -11,8 +11,9 @@ def check(page):
     expect(page.locator("#busy")).to_be_hidden(timeout=20000)
     page.evaluate("""async () => {
         const src = performance.getEntriesByType('resource').find(r => r.name.includes('/viewer.js'))
-        const {cameraState} = await import(src.name)
+        const {cameraState,V} = await import(src.name)
         window.readCamera = cameraState
+        window.cameraMoving = () => V.ease
         window.canvasAtStart = document.querySelector('#viewport canvas')
         window.layerAtStart = document.querySelector('.systemGrid')
     }""")
@@ -34,7 +35,9 @@ def check(page):
     expect(page.locator("#part")).to_be_empty()
     page.locator("#viewport canvas").press("ArrowRight")
     page.locator("#rail .panUp").click()
+    page.wait_for_function("readCamera().y > 0 && !window.cameraMoving()")
     page.click("#rail [data-act=plus]")
+    page.wait_for_function("readCamera().zoom === 1.25")
     camera = page.evaluate("readCamera()")
     assert camera["zoom"] > 1 and camera["y"] > 0 and camera["yaw"] != 0
 

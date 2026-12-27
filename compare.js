@@ -1,5 +1,6 @@
-import {modelButtons,scrollButtons} from './vertical.js?v=7'
-import {attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=7'
+import {dissection} from './dissection.js'
+import {modelButtons,scrollButtons} from './vertical.js?v=8'
+import {glide,attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=8'
 import {graphics} from './gpu.js'
 import {clamp,raster} from './render.js'
 
@@ -83,6 +84,45 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
  const markers=root.querySelectorAll('.attachment')
  const camera={yaw:0,pitch:0,zoom:1,x:0,y:0}
  const buffer={}
+ const area=root.querySelector('.modelArea'),hidden=new Set()
+ let visible=[],showLabels=false
+ const peel=dissection(area,icon,()=>hidden,()=>inspect(null))
+ const labels=document.createElement('div')
+ labels.className='partLabels'
+ area.append(labels)
+ const labelToggle=peel.button('tags','Structure labels',()=>{
+  showLabels=!showLabels
+  labelToggle.setAttribute('aria-pressed',showLabels)
+  render()
+ })
+ labelToggle.setAttribute('aria-pressed','false')
+ // Use visible pixels rather than mesh centers, which can be under other tissue.
+ function annotate(W,H,fast){
+  labels.replaceChildren()
+  if(fast||!showLabels)return
+  const ids=frame.read?.()??frame.which,placed=[],named=new Set()
+  for(let y=Math.floor(H*.2);y<H*.82;y+=Math.max(2,Math.floor(H/100))){
+   for(let x=0;x<W;x+=4){
+    const hit=visible[ids[y*W+x]-1]
+    if(!hit)continue
+    const topic=parts.get(hit.name)||pane.selection.find(t=>t.keys.includes(hit.name))
+    if(!topic||named.has(topic))continue
+    const px=x*canvas.clientWidth/W,py=y*canvas.clientHeight/H
+    const left=px>canvas.clientWidth/2
+    if(placed.some(p=>p.left===left&&Math.abs(p.py-py)<34))continue
+    const tag=document.createElement('button')
+    tag.className='meshTag'
+    tag.style.top=py+'px'
+    tag.style[left?'right':'left']=(left?canvas.clientWidth-px:px)+'px'
+    tag.textContent=topic.name
+    tag.title=topic.name
+    tag.onclick=()=>pick(hit)
+    labels.append(tag)
+    named.add(topic);placed.push({left,py})
+    if(named.size>=4)return
+   }
+  }
+ }
  let gpu,ctx,items=[],frame,fit,focus,version=0,raf,timer
  try{gpu=graphics(canvas)}catch(err){console.warn(err)}
  if(!gpu)ctx=canvas.getContext('2d')
@@ -107,12 +147,14 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   const W=Math.round(w*ratio),H=Math.round(h*ratio)
   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
   const {yaw,pitch,zoom,x,y}=camera
-  const view={target:fit.target,yaw,pitch,scale:zoom*ratio*scaleFor(pane),ox:x*ratio,oy:y*ratio}
-  if(gpu)frame=gpu(W,H,items,view,fast)
+  const view={target:[camera.cx,camera.cy,camera.cz],yaw,pitch,scale:zoom*ratio*scaleFor(pane),ox:x*ratio,oy:y*ratio}
+  visible=items.filter(ob=>!hidden.has(ob.name))
+  if(gpu)frame=gpu(W,H,visible,view,fast)
   else{
-   frame=raster(W,H,items,view,!fast,buffer)
+   frame=raster(W,H,visible,view,!fast,buffer)
    ctx.putImageData(new ImageData(frame.pixels,W,H),0,0)
   }
+  annotate(W,H,fast)
   markers.forEach((marker,i)=>{
    const pin=focus?.preset?.pins?.[i]
    if(!pin){marker.hidden=true;return}
@@ -122,7 +164,20 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
    marker.style.top=y/H*100+'%'
   })
  }
+ function aim(topic){
+  const {target:[cx,cy,cz],size}=bounds(topic.keys)
+  const {yaw=0,pitch=0}=topic.preset||{}
+  const zoom=clamp(Math.min(canvas.clientWidth,canvas.clientHeight)/(size*scaleFor(pane)),.4,8)
+  glide(camera,{cx,cy,cz,yaw,pitch,x:0,y:0,zoom},fast=>{
+   rotate(pane);syncZoom(pane,fast);render(fast,true)
+  },360)
+ }
  function inspect(topic,key){
+  cancelAnimationFrame(camera.ease)
+  if(topic){
+   topic.keys.forEach(k=>hidden.delete(k))
+   peel.refresh()
+  }
   focus=topic
   markers.forEach(marker=>marker.hidden=true)
   card.hidden=!topic
@@ -149,6 +204,7 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
     facts.append(note)
    }else facts.classList.remove('hasPins')
    facts.scrollTop=0
+   if(topic.type==='Muscles')aim(topic)
   }
   render()
  }
@@ -162,15 +218,23 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   render(fast,inFrame)
  },()=>rotate(pane),e=>{
   if(!frame)return
-  const hit=items[pickPart(frame,canvas,e)]
+  pick(visible[pickPart(frame,canvas,e)])
+ })
+ function pick(hit){
+  if(hit&&peel.active()){peel.hide(hit.name);return}
   if(!hit){inspect(null);return}
   const name=hit.name
   const topic=parts.get(name)||pane.selection.find(t=>t.keys.includes(name))
   inspect(topic,name)
   root.querySelector('.structure[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
- })
- function reset(){
-  Object.assign(camera,{yaw:fit?.yaw??0,pitch:fit?.pitch??0,zoom:1,x:0,y:0})
+ }
+ function reset(animate=false){
+  if(!fit)return
+  const [cx,cy,cz]=fit.target
+  const end={cx,cy,cz,yaw:fit.yaw??0,pitch:fit.pitch??0,zoom:1,x:0,y:0}
+  if(animate)return glide(camera,end,fast=>{rotate(pane);syncZoom(pane,fast);render(fast,true)})
+  cancelAnimationFrame(camera.ease)
+  Object.assign(camera,end)
   rotate(pane)
   syncZoom(pane)
   render()
@@ -212,6 +276,9 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   const continuing=selection.some(t=>previous.includes(t))
   pane.selection=selection
   const keys=[...new Set(selection.flatMap(t=>t.keys))]
+  for(const name of hidden)if(!keys.includes(name))hidden.delete(name)
+  if(!continuing){peel.setActive(false);hidden.clear();labels.replaceChildren()}
+  peel.refresh()
   if(focus){
    const retained=previous.includes(focus)?selection.includes(focus):focus.keys.some(k=>keys.includes(k))
    if(!retained)inspect(null)
@@ -242,21 +309,30 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
    }else if(Math.abs(fit.pitch)>45){
     fit.height=Math.max(height,z)*1.18
    }
-   if(continuing)syncZoom(pane)
+   if(continuing){
+    if(!focus)[camera.cx,camera.cy,camera.cz]=fit.target
+    syncZoom(pane)
+   }
    else reset()
   }else syncZoom(pane)
   load(keys)
   onSelect()
  }
  const pane={root,camera,selection:[],select,render,scale}
- root.querySelector('.resetModel').onclick=reset
+ root.querySelector('.resetModel').onclick=()=>reset(true)
+ card.querySelector('.hidePart').onclick=()=>{
+  if(!focus)return
+  focus.keys.forEach(k=>hidden.add(k))
+  peel.refresh()
+  inspect(null)
+ }
  root.querySelector('.modelTools').prepend(modelButtons(icon,d=>panVertical(canvas,camera,d,render)))
  card.querySelector('.expandPart').before(scrollButtons(icon,facts,'details'))
  root.querySelector('.clearModel').onclick=()=>select([])
  root.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
-  camera.zoom=clamp(camera.zoom*Number(b.dataset.zoom),.28,8)
-  syncZoom(pane)
-  render()
+  glide(camera,{zoom:clamp(camera.zoom*Number(b.dataset.zoom),.28,8)},fast=>{
+   syncZoom(pane,fast);render(fast,true)
+  },145)
  })
  return pane
 }
@@ -348,6 +424,7 @@ export function comparison(records,icon,onSelection,switchPanel){
      <div class="partCard" hidden>
       <div class="partHeading">
        <div aria-live="polite"><h3></h3><small></small></div>
+       ${tool('hidePart','eye-off','Hide selected structure')}
        ${tool('expandPart','chevron-up','Toggle full details')}
        ${tool('dismissPart','x','Close details')}
       </div>

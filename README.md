@@ -14,6 +14,12 @@ The atlas opens in **Study** with the whole body visible. Switch to **Library** 
 
 Layer changes keep your rotation, zoom and pan. The back arrow in a topic restores your previous view. While comparing structures, you can add to a model without losing your angle or the open study card.
 
+## Reveal underlying structures
+
+Select the eye-off button to enter **Peel** mode. Click a visible muscle or other structure to remove its mesh, then click the newly exposed layer. Use the curved arrow to restore the last mesh, or the eye to restore all. This follows what is visible from your angle. It does not assign anatomical depth groups. Select Peel again to resume inspection.
+
+In isolated view and Compare, use the tag button for labels. Click a muscle name below the model to highlight it and move to its suggested viewing angle. Drag to interrupt the camera. Use the eye-off action on a study card to hide that structure without unchecking it.
+
 ## Compare anatomy
 
 Check the boxes beside topics in the **Library** to isolate them together. The highlighted count at the top right tracks your selection across categories. Tap the count or **Compare** to use that group as Model A. On a phone, open the library with the panel icon, check several items, and tap **View** to return to the isolated model.

@@ -137,3 +137,17 @@
  #part:has(.pickSummary) .icon{position:absolute;right:6px;top:8px}
  #part:has(.pickSummary) button{min-height:30px}
 }
+
+/* Reversible dissection tools, shared by the atlas and comparison panes. */
+.dissection{display:flex;position:absolute;z-index:3;gap:3px;padding:3px;background:#141e2cf5;border:1px solid var(--float-border);border-radius:11px}
+#stage>.dissection{left:14px;top:67px}
+.modelArea .dissection{left:10px;top:10px}
+.empty .dissection,.dissection [hidden]{display:none}
+.dissection .icon{height:32px;width:32px;background:transparent;color:var(--text)}
+.dissection .icon:hover{background:var(--hover)}
+.dissection [aria-pressed=true]{color:var(--aqua);background:#173532}
+.peeling canvas{cursor:crosshair}
+.dissection button:first-child[aria-pressed=true]{width:auto;padding:0 9px;gap:6px}
+.dissection button:first-child[aria-pressed=true]::after{content:'Peel';font-size:.8rem}
+.meshTag{position:absolute;transform:translateY(-50%);max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;padding:6px 9px;background:#101722ed;color:var(--ink);border-radius:7px;font-size:.78rem;border:1px solid #69dfce80}
+.meshTag:hover{color:var(--aqua)}
