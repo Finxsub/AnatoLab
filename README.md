@@ -19,7 +19,7 @@ You can also open **Compare** directly from the atlas. If Model A is empty, it s
 - **Single** shows A alone. **Split** restores B beside it, or below it on a portrait phone. Your selections last until you clear them or reload the page.
 - Drag to rotate, pinch or scroll to zoom, and Shift-drag to pan. **Link rotation** aligns both views. **Match scale** uses the same distance per screen pixel and synchronizes zoom. The reset button restores the default view.
 - Tap a structure or its name to highlight it and open its study card. You can inspect a single bone inside a joint. Muscle cards show origin, insertion, action and nerve supply. Green and coral dots mark representative attachments, including estimated points. Scroll or expand the card for more information.
-- Use the up and down arrows to move a model vertically without rotating it. They also work in the regular and expanded atlas.
+- Click or hold the teal up and down arrows to move a model vertically without rotating it. These controls work in the atlas, expanded and isolated views, both comparison panes and 3D spotter quizzes. Smaller chevrons scroll long lists and study panels.
 - Use × to remove a selection. Shared parts appear once and stay visible while another selection includes them.
 - Bones, muscles and nerves use their own meshes. Joints and modeled spaces include their surrounding parts in a static pose. Diagram-only topics and muscles without individual models are omitted. Use the atlas for movement playback.
 
@@ -29,7 +29,7 @@ A static, interactive anatomy atlas for musculoskeletal revision. Serve the fold
 
 ### Optional development checks
 
-In Codex Cloud, port 8000 is reserved. Run `python3 -m http.server 3000 --bind 127.0.0.1` instead. With Python Playwright and Chromium installed, run `python3 tests/compare.py` and `python3 tests/compare.py --cpu` against that server to check both rendering paths.
+In Codex Cloud, port 8000 is reserved. Run `python3 -m http.server 3000 --bind 127.0.0.1` instead. With Python Playwright and Chromium installed, run `python3 tests/compare.py` and `python3 tests/compare.py --cpu` against that server to check both rendering paths. Run `python3 tests/vertical.py` for model movement and panel scrolling.
 
 For code review, install Graphify with `uv tool install graphifyy==0.9.134` and run `graphify update .`. Open `graphify-out/graph.html` for the interactive map or run `graphify callers modelFor` for a short list of call sites. The generated index is local and excluded from Git.
 

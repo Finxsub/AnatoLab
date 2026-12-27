@@ -1,3 +1,4 @@
+import {modelButtons,scrollButtons} from './vertical.js'
 import {attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=4'
 import {graphics} from './gpu.js'
 import {clamp,raster} from './render.js'
@@ -76,7 +77,7 @@ function pickPart(frame,canvas,event){
  return index-1
 }
 
-function createPane(root,parts,rotate,scaleFor,syncZoom,onSelect){
+function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
  const canvas=root.querySelector('canvas'),status=root.querySelector('.modelStatus')
  const card=root.querySelector('.partCard'),facts=card.querySelector('dl')
  const markers=root.querySelectorAll('.attachment')
@@ -234,8 +235,8 @@ function createPane(root,parts,rotate,scaleFor,syncZoom,onSelect){
  }
  const pane={root,camera,selection:[],select,render,scale}
  root.querySelector('.resetModel').onclick=reset
- root.querySelector('.panUp').onclick=()=>panVertical(canvas,camera,-1,render)
- root.querySelector('.panDown').onclick=()=>panVertical(canvas,camera,1,render)
+ root.querySelector('.modelTools').prepend(modelButtons(icon,d=>panVertical(canvas,camera,d,render)))
+ card.querySelector('.expandPart').before(scrollButtons(icon,facts,'details'))
  root.querySelector('.clearModel').onclick=()=>select([])
  root.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
   camera.zoom=clamp(camera.zoom*Number(b.dataset.zoom),.28,8)
@@ -322,8 +323,6 @@ export function comparison(records,icon,onSelection){
        <button class="example">${i?'Try arm nerves':'Try forearm bones'}${icon('arrow-right')}</button>
       </div>
       <div class="modelTools">
-       ${tool('panUp','arrow-up','Move model up')}
-       ${tool('panDown','arrow-down','Move model down')}
        ${tool('','plus','Zoom in',1.25)}
        ${tool('','minus','Zoom out',0.8)}
        ${tool('resetModel','rotate-ccw','Reset view')}
@@ -350,6 +349,7 @@ export function comparison(records,icon,onSelection){
    <div class="pickResults"></div>
    <div class="pickBar"><small aria-live="polite"></small><button class="primary">Done</button></div>`
   document.body.append(dialog,picker)
+  picker.querySelector('.primary').before(scrollButtons(icon,picker.querySelector('.pickResults'),'structures'))
   picker.querySelector('.cancelPick').onclick=()=>picker.close()
   dialog.querySelector('.exitCompare').onclick=()=>dialog.close()
   dialog.onclose=()=>{if(!dialog.open)updateLibrary()}
@@ -377,7 +377,7 @@ export function comparison(records,icon,onSelection){
    link.disabled=match.disabled=i===0
   })
   panes=[...dialog.querySelectorAll('.comparePane')].map((root,i)=>{
-   const pane=createPane(root,parts,rotate,scaleFor,syncZoom,()=>{
+   const pane=createPane(root,icon,parts,rotate,scaleFor,syncZoom,()=>{
     if(i===0&&!dialog.open)updateLibrary()
    })
    root.querySelector('.addModel').onclick=()=>pick(pane)

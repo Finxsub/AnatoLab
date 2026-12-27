@@ -211,3 +211,6 @@ body.showSelection #stage{grid-column:2/-1!important}
  .comparePane:has(.partCard:not([hidden])) .chips span{flex:none}
  #stage .comparePane:has(.partCard:not([hidden])) .chips{justify-content:safe center}
 }
+.modelTools .panButtons{gap:0}
+.modelTools .panButtons button{color:var(--aqua)}
+.pickBar .scrollButtons{margin:0}
