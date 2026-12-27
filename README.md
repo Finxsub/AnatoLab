@@ -1,5 +1,15 @@
 # AnatoLab
 
+**Created by [Subash](https://github.com/Finxsub)** for MBBS anatomy revision.
+
+[Open the anatomy atlas](https://finxsub.github.io/AnatoLab/)
+
+- Watch joint movements and isolate individual contributing muscles.
+- Explore 19 nerve models with routes, sensory territories and clinical tests.
+- Review the Must know points, write a short answer from memory and check it with Quiz me.
+
+## Running locally
+
 A static, interactive anatomy atlas for musculoskeletal revision. Serve the folder from an HTTP server. No build, external API or API key is required. For local use, run `python3 -m http.server 8000` in this folder and open http://localhost:8000 in a recent browser.
 
 ## GitHub Pages

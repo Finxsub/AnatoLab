@@ -93,3 +93,6 @@ canvas.solid{mask-image:none}
 #categories .allbody svg:first-child{width:17px}
 @media(max-width:1150px){#categories .allbody svg:first-child{display:none}}
 @media(max-width:470px){.tag{max-width:32%;font-size:.72rem;padding:5px}}
+.brand span{display:grid;line-height:1.04;text-align:left}
+.brand small{margin:3px 0 0 1px;font-size:.68rem;letter-spacing:.025em;font-weight:500;color:#abbad1}
+@media(max-width:720px){.brand small{font-size:.625rem;margin-top:2px}}
