@@ -149,8 +149,8 @@ def check(page):
     expect(page.locator(".zoneGrid [aria-pressed=true]")).to_have_text("Upper limb")
     page.locator(".studyLinks > summary").click()
     page.locator(".quickStudy").get_by_text("Shoulder joint").click()
-    page.locator("#info .detailToggle").click()
-    expect(page.locator("#info .detailToggle")).to_have_text("Less")
+    page.get_by_role("button", name="Quick revision").click()
+    expect(page.locator("#info .factMode [aria-pressed=true]")).to_have_text("Quick revision")
     page.locator("#info").get_by_text("Movements", exact=True).click()
     expect(page.locator("#info .stack")).to_be_visible()
     # Test picks on actual rendered geometry, independent of the chip controls.

@@ -1,3 +1,7 @@
+import {meshRows} from './meshFacts.js'
+import {musclePartKey} from './muscleFacts.js'
+import {ligMap,modeSwitch,renderFacts,studyRows} from './facts.js'
+import {separator} from './resize.js'
 import {dissection} from './dissection.js'
 import {modelButtons,scrollButtons} from './vertical.js?v=9'
 import {glide,attachCamera,bounds,loadPart,meshTypes,modelFor,panView} from './viewer.js?v=9'
@@ -45,21 +49,6 @@ function indexParts(topics){
  return parts
 }
 
-function studyRows(topic){
- const a=topic.record
- if(a?.origin)return [['Origin',a.origin],['Insertion',a.insertion],['Action',a.action],['Nerve',a.nerve]]
- if(a?.landmarks)return [['Overview',a.overview],['Articulations',a.articulations],['Landmarks',a.landmarks.map(l=>l.name).join(' · ')]]
- if(a?.isNerve)return [['Roots',a.roots],['Course',a.route],['Motor',a.motor],['Sensory',a.area],['Test',a.clinical]]
- if(a?.movements)return [['Type',a.group],['Surfaces',a.surfaces],['Movement',a.movements.map(m=>m.name).join(' · ')],['Support',a.support]]
- if(a?.boundaries)return [['Location',a.overview],['Contents',a.contents],['Clinical',a.clinical]]
- if(topic.shared)return [['Shared by',topic.shared.join(' and ')]]
- const groups=topic.groups||[]
- const lig=groups.flatMap(t=>t.record?.ligaments||[]).find(([name])=>
-  topic.name.toLowerCase().includes(name.split(' (')[0].toLowerCase()))
- const extent=bounds(topic.keys).span.map(n=>Math.round(n)).join(' × ')
- return [['Structure',topic.type],['Atlas models',groups.map(t=>t.name).join(' · ')],['Support',lig?.[1]],['Model dimensions',extent+' mm (width × height × depth)']]
-}
-
 // Look at the actual frontmost pixel first. Only expand the hit area if
 // the tap landed on background, so narrow nerves are easier to select.
 function pickPart(frame,canvas,event){
@@ -78,14 +67,16 @@ function pickPart(frame,canvas,event){
  return index-1
 }
 
-function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
+function createPane(root,icon,records,parts,rotate,scaleFor,syncZoom,onSelect){
  const canvas=root.querySelector('canvas'),status=root.querySelector('.modelStatus')
  const card=root.querySelector('.partCard'),facts=card.querySelector('dl')
  const markers=root.querySelectorAll('.attachment')
  const camera={yaw:0,pitch:0,zoom:1,x:0,y:0}
  const buffer={}
  const area=root.querySelector('.modelArea'),hidden=new Set()
- let visible=[],showLabels=false
+ const workspace=root.querySelector('.modelWorkspace')
+ const siteLabel=area.querySelector('.siteLabel')
+ let visible=[],showLabels=false,quick=false,site=null
  const peel=dissection(area,icon,()=>hidden,()=>inspect(null))
  const labels=document.createElement('div')
  labels.className='partLabels'
@@ -99,6 +90,18 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
  // Use visible pixels rather than mesh centers, which can be under other tissue.
  function annotate(W,H,fast){
   labels.replaceChildren()
+  siteLabel.hidden=true
+  if(site){
+   if(!site.point)return
+   const [x,y]=frame.project(site.point)
+   if(x<0||x>W||y<0||y>H)return
+   siteLabel.hidden=false
+   siteLabel.style.left=x/W*100+'%'
+   siteLabel.style.top=y/H*100+'%'
+   siteLabel.classList.toggle('left',x>W/2||(canvas.clientWidth<570&&x>W*.45))
+   siteLabel.classList.toggle('moving',fast)
+   return
+  }
   if(fast||!showLabels)return
   const ids=frame.read?.()??frame.which,placed=[],named=new Set()
   for(let y=Math.floor(H*.2);y<H*.82;y+=Math.max(2,Math.floor(H/100))){
@@ -108,28 +111,39 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
     const topic=parts.get(hit.name)||pane.selection.find(t=>t.keys.includes(hit.name))
     if(!topic||named.has(topic))continue
     const px=x*canvas.clientWidth/W,py=y*canvas.clientHeight/H
-    const left=px>canvas.clientWidth/2
-    if(placed.some(p=>p.left===left&&Math.abs(p.py-py)<34))continue
+    const right=px>canvas.clientWidth/2
+    if(placed.some(y=>Math.abs(y-py)<38)||py<68||py>canvas.clientHeight-76)continue
     const tag=document.createElement('button')
     tag.className='meshTag'
     tag.style.top=py+'px'
-    tag.style[left?'right':'left']=(left?canvas.clientWidth-px:px)+'px'
-    tag.textContent=topic.name
+    const gap=Math.min(52,canvas.clientWidth*.09)
+    tag.style[right?'left':'right']=(right?px:canvas.clientWidth-px)+gap+'px'
+    const narrow=canvas.clientWidth<=570
+    const reserve=right&&narrow?(canvas.clientHeight>=278?58:110):10
+    const room=(right?canvas.clientWidth-px:px)-gap-reserve
+    if(room<65)continue
+    tag.style.maxWidth=room+'px'
+    tag.style.setProperty('--leader',gap+'px')
+    tag.classList.toggle('right',right)
+    const caption=document.createElement('span')
+    caption.textContent=topic.name
+    tag.append(caption)
     tag.title=topic.name
     tag.onclick=()=>pick(hit)
     labels.append(tag)
-    named.add(topic);placed.push({left,py})
+    named.add(topic);placed.push(py)
     if(named.size>=4)return
    }
   }
  }
- let gpu,ctx,items=[],frame,fit,focus,version=0,raf,timer
+ let gpu,ctx,items=[],frame,fit,focus,version=0,raf,timer,framing
  try{gpu=graphics(canvas)}catch(err){console.warn(err)}
  if(!gpu)ctx=canvas.getContext('2d')
  canvas.addEventListener('webglcontextlost',e=>e.preventDefault())
  canvas.addEventListener('webglcontextrestored',()=>{gpu=graphics(canvas);render()})
 
  function render(fast=false,inFrame=false){
+  if(!inFrame&&document.querySelector('.grip:active'))fast=true
   cancelAnimationFrame(raf)
   clearTimeout(timer)
   if(inFrame)draw(fast)
@@ -138,7 +152,8 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
  }
  function scale(){
   if(!pane.selection.length)return Infinity
-  return Math.min(canvas.clientWidth/fit.width,canvas.clientHeight/fit.height)
+  const box=framing||fit
+  return Math.min(canvas.clientWidth/box.width,canvas.clientHeight/box.height)
  }
  function draw(fast){
   const w=canvas.clientWidth,h=canvas.clientHeight
@@ -148,7 +163,11 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
   const {yaw,pitch,zoom,x,y}=camera
   const view={target:[camera.cx,camera.cy,camera.cz],yaw,pitch,scale:zoom*ratio*scaleFor(pane),ox:x*ratio,oy:y*ratio}
-  visible=items.filter(ob=>!hidden.has(ob.name))
+  // A mapped landmark temporarily isolates its bone, so the pin can't
+  // appear to sit on overlying tissue. Peeling and selections stay intact.
+  visible=items.filter(ob=>!hidden.has(ob.name)&&(!site?.keys||site.keys.includes(ob.name)))
+  const highlight=focus&&!site&&!focus.record?.movements&&!focus.record?.boundaries
+  for(const ob of visible)ob.active=highlight&&focus.keys.includes(ob.name)
   if(gpu)frame=gpu(W,H,visible,view,fast)
   else{
    frame=raster(W,H,visible,view,!fast,buffer)
@@ -157,68 +176,136 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   annotate(W,H,fast)
   markers.forEach((marker,i)=>{
    const pin=focus?.preset?.pins?.[i]
-   if(!pin){marker.hidden=true;return}
+   if(!pin||site){marker.hidden=true;return}
    const [x,y]=frame.project(pin[0])
    marker.hidden=x<0||x>W||y<0||y>H
    marker.style.left=x/W*100+'%'
    marker.style.top=y/H*100+'%'
   })
  }
+ // Keep zoom relative to the selected object as the workspace is resized.
+ function setFrame(box){
+  const before=scaleFor(pane)
+  framing=box
+  const after=scaleFor(pane)
+  if(before&&after&&Number.isFinite(before/after))camera.zoom*=before/after
+ }
  function aim(topic){
-  const {target:[cx,cy,cz],span}=bounds(topic.keys)
+  const {target,span}=bounds(topic.keys)
+  const regional=topic.record?.movements||topic.record?.boundaries
+  const [cx,cy,cz]=regional?topic.preset.target:target
   const {yaw=0,pitch=0}=topic.preset||{}
   // Project just this structure's bounding box at its default orientation.
   // Measuring after opening the card accounts for the remaining canvas height.
   const matrix=rotation(yaw,pitch)
   const extent=row=>span.reduce((sum,length,i)=>sum+length*Math.abs(matrix[row*3+i]),0)
-  const scale=Math.min(canvas.clientWidth/extent(0),canvas.clientHeight/extent(1))/1.24
-  const zoom=scale/scaleFor(pane)
+  setFrame(regional?{width:topic.preset.size*.85,height:topic.preset.size}:
+   {width:extent(0)*1.24,height:extent(1)*1.24})
+  const zoom=scale()/scaleFor(pane)
   camera.maxZoom=Math.max(8,zoom*3)
   glide(camera,{cx,cy,cz,yaw,pitch,x:0,y:0,zoom},fast=>{
    rotate(pane);syncZoom(pane,fast);render(fast,true)
   },360)
  }
+ function modelSite(label,name,i){
+  if(label==='Origin'||label==='Insertion'){
+   const pin=focus.preset?.pins?.[label==='Origin'?0:1]
+   if(pin)return {name:label,point:pin[0],estimated:!pin[1],attachment:true}
+  }
+  if(label==='Parts'){
+   const key=musclePartKey(focus.record,name)
+   if(key&&pane.selection.some(t=>t.keys.includes(key)))return {name,keys:[key]}
+  }
+  if(label==='Ligaments'){
+   const keys=ligMap[focus.name]?.[i]?.filter(k=>focus.keys.includes(k))
+   if(keys?.length)return {name,keys}
+  }
+ }
+ function locate(next){
+  const previous=site
+  site=next
+  if(!site){
+   if(previous)aim(focus)
+   return
+  }
+  if(site.keys){
+   site.keys.forEach(key=>hidden.delete(key))
+   peel.refresh()
+   aim({keys:site.keys,preset:focus.preset})
+   return
+  }
+  if(!site.attachment)site={...site,keys:focus.keys}
+  siteLabel.querySelector('span').textContent=site.name+(site.estimated?' (approx.)':'')
+  siteLabel.classList.toggle('insertionDot',site.name==='Insertion')
+  const [cx,cy,cz]=site.point
+  const zoom=2.2*scale()/scaleFor(pane)
+  camera.maxZoom=Math.max(8,zoom*2)
+  const posterior=/posterior|olecranon fossa|radial groove|linea aspera|popliteal surface|intercondylar fossa|soleal line|dorsal tubercle|spinous process|median sacral crest/i.test(site.name)
+  const anterior=/anterior|subscapular fossa|coracoid/i.test(site.name)
+  const yaw=posterior?180:anterior?0:focus.preset?.yaw??0
+  glide(camera,{cx,cy,cz,yaw,pitch:focus.preset?.pitch??0,x:0,y:0,zoom},fast=>{
+   rotate(pane);syncZoom(pane,fast);render(fast,true)
+  },320)
+ }
+ function showFacts(){
+  const rows=focus.record?studyRows(focus.record,records,quick):meshRows(focus,quick)
+  renderFacts(card,rows,quick,icon,focus.record,locate,modelSite)
+  facts.classList.toggle('hasPins',!!focus.preset?.pins&&!quick)
+  if(focus.preset?.pins&&!quick){
+   const note=document.createElement('small')
+   note.textContent='Dots show representative attachments. Some are estimated or on the far side.'
+   facts.append(note)
+  }
+ }
+ card.querySelectorAll('.factMode button').forEach((button,i)=>button.onclick=()=>{
+  if(quick===!!i)return
+  quick=!!i
+  locate(null)
+  showFacts()
+ })
  function inspect(topic,key){
   cancelAnimationFrame(camera.ease)
   if(topic){
    topic.keys.forEach(k=>hidden.delete(k))
    peel.refresh()
   }
+  site=null
+  siteLabel.hidden=true
+  if(!topic&&framing){setFrame(null);syncZoom(pane)}
   focus=topic
   markers.forEach(marker=>marker.hidden=true)
   card.hidden=!topic
-  card.classList.remove('expanded')
-  card.querySelector('.expandPart').setAttribute('aria-expanded','false')
-  for(const ob of items)ob.active=!!topic?.keys.includes(ob.name)
   root.querySelectorAll('.structure').forEach((el,i)=>el.setAttribute('aria-pressed',pane.selection[i]===topic))
   if(topic){
    card.querySelector('h3').textContent=topic.name
    const part=key&&topic.keys.length>1?key:null
    card.querySelector('small').textContent=[part,topic.region||topic.type].filter(Boolean).join(' · ')
-   facts.replaceChildren()
-   for(const [label,text] of studyRows(topic)){
-    if(!text)continue
-    const dt=document.createElement('dt'),dd=document.createElement('dd')
-    dt.textContent=label
-    dd.textContent=text
-    facts.append(dt,dd)
-   }
-   if(topic.preset?.pins){
-    facts.classList.add('hasPins')
-    const note=document.createElement('small')
-    note.textContent='Dots show representative attachments. Some are estimated or on the far side.'
-    facts.append(note)
-   }else facts.classList.remove('hasPins')
-   facts.scrollTop=0
-   if(!key||topic.type==='Muscles')aim(topic)
+   showFacts()
+   if(!key||topic.record)aim(topic)
+   else if(framing)setFrame(null)
   }
   render()
  }
  card.querySelector('.dismissPart').onclick=()=>inspect(null)
- card.querySelector('.expandPart').onclick=()=>{
-  const expanded=card.classList.toggle('expanded')
-  card.querySelector('.expandPart').setAttribute('aria-expanded',expanded)
+ const expand=card.querySelector('.expandPart')
+ function expandNotes(on){
+  if(card.classList.contains('expanded')===on)return
+  card.classList.toggle('expanded',on)
+  expand.setAttribute('aria-expanded',on)
+  expand.innerHTML=icon(on?'minimize-2':'maximize-2')
  }
+ expand.setAttribute('aria-expanded','false')
+ expand.onclick=()=>expandNotes(!card.classList.contains('expanded'))
+ separator(card.querySelector('.grip'),workspace,card,()=>{
+  const vertical=getComputedStyle(workspace).flexDirection==='row'
+  const {clientWidth:w,clientHeight:h}=workspace
+  return vertical?{vertical,min:252,max:w*.54,reverse:true}:
+   {vertical,min:h<=225?42:Math.min(148,h*.46),max:Math.min(h*.78,h-82),reverse:true}
+ },(size,vertical)=>{
+  expandNotes(false)
+  if(vertical)card.style.setProperty('--notesWidth',size?size+'px':'')
+  else card.style.setProperty('--notesHeight',size?size/workspace.clientHeight*100+'%':'')
+ })
  attachCamera(canvas,camera,(fast,inFrame)=>{
   syncZoom(pane,fast)
   render(fast,inFrame)
@@ -236,6 +323,8 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
  }
  function reset(animate=false){
   if(!fit)return
+  if(framing)setFrame(null)
+  if(site){site=null;showFacts()}
   const [cx,cy,cz]=fit.target
   const end={cx,cy,cz,yaw:fit.yaw??0,pitch:fit.pitch??0,zoom:1,x:0,y:0}
   if(animate)return glide(camera,end,fast=>{rotate(pane);syncZoom(pane,fast);render(fast,true)})
@@ -264,7 +353,6 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
    items=data
    status.replaceChildren()
    canvas.style.visibility='visible'
-   for(const ob of items)ob.active=!!focus?.keys.includes(ob.name)
    render()
   }catch(err){
    if(id!==version)return
@@ -333,7 +421,14 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   inspect(null)
  }
  root.querySelector('.modelTools').prepend(modelButtons(icon,(d,axis)=>panView(canvas,camera,d,render,axis),true))
- card.querySelector('.expandPart').before(scrollButtons(icon,facts,'details'))
+ card.querySelector('.partActions').prepend(scrollButtons(icon,facts,'details'))
+ const chips=root.querySelector('.chips')
+ chips.addEventListener('wheel',e=>{
+  if(!e.deltaX&&chips.scrollWidth>chips.clientWidth){
+   e.preventDefault()
+   chips.scrollLeft+=e.deltaY
+  }
+ },{passive:false})
  root.querySelector('.clearModel').onclick=()=>select([])
  root.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
   glide(camera,{zoom:clamp(camera.zoom*Number(b.dataset.zoom),.28,camera.maxZoom||8)},fast=>{
@@ -410,10 +505,12 @@ export function comparison(records,icon,onSelection,switchPanel){
       <button class="clearModel">Clear</button>
       <button class="addModel">${icon('plus')}Add structures</button>
      </div>
+     <div class="modelWorkspace">
      <div class="modelArea">
       <canvas class="solid" tabindex="0" aria-label="Model ${side}. Drag to rotate. Arrow keys pan. Shift plus arrow keys rotate. Scroll or pinch to zoom."></canvas>
       <i hidden class="attachment" aria-hidden="true"></i>
       <i hidden class="attachment insertionDot" aria-hidden="true"></i>
+      <div class="siteLabel" hidden><span></span></div>
       <div class="modelStatus" role="status"></div>
       <div class="emptyModel">
        ${icon(i?'network':'bone')}
@@ -427,17 +524,22 @@ export function comparison(records,icon,onSelection,switchPanel){
        ${tool('resetModel','rotate-ccw','Reset view')}
       </div>
      </div>
-     <div class="partCard" hidden>
+     <aside class="partCard" hidden aria-label="Model ${side} details">
+      <div class="grip" aria-label="Resize model ${side} details"></div>
       <div class="partHeading">
        <div aria-live="polite"><h3></h3><small></small></div>
-       ${tool('hidePart','eye-off','Hide selected structure')}
-       ${tool('expandPart','chevron-up','Toggle full details')}
-       ${tool('dismissPart','x','Close details')}
+       <div class="partActions">
+        ${tool('hidePart','eye-off','Hide selected structure')}
+        ${tool('expandPart','maximize-2','Toggle full details')}
+        ${tool('dismissPart','x','Close details')}
+       </div>
       </div>
-      <dl tabindex="0"></dl>
+      ${modeSwitch(icon)}
+      <dl class="studyPoints" tabindex="0"></dl>
+     </aside>
      </div>
      <div class="chips"></div>
-    </section>`).join('')}</div>
+    </section>`).join('<div class="grip splitGrip" aria-label="Resize models"></div>')}</div>
    <small class="compareHint">Drag to rotate · Scroll or pinch to zoom · Shift + drag to pan · Tap a structure or its name for details</small>`
   picker=document.createElement('dialog')
   picker.id='structurePicker'
@@ -482,7 +584,7 @@ export function comparison(records,icon,onSelection,switchPanel){
    link.disabled=match.disabled=i===0
   })
   panes=[...dialog.querySelectorAll('.comparePane')].map((root,i)=>{
-   const pane=createPane(root,icon,parts,rotate,scaleFor,syncZoom,()=>{
+   const pane=createPane(root,icon,records,parts,rotate,scaleFor,syncZoom,()=>{
     if(i===0&&!dialog.open)updateLibrary()
    })
    root.querySelector('.addModel').onclick=()=>pick(pane)
@@ -492,6 +594,14 @@ export function comparison(records,icon,onSelection,switchPanel){
    }
    return pane
   })
+  const grid=dialog.querySelector('.compareGrid')
+  const divider=grid.querySelector('.splitGrip')
+  separator(divider,grid,panes[0].root,()=>{
+   const vertical=getComputedStyle(grid).flexDirection==='row'
+   const size=vertical?grid.clientWidth:grid.clientHeight
+   const min=Math.min(size*.46,vertical?320:300)
+   return {vertical,min,max:size-min-(vertical?divider.offsetWidth:divider.offsetHeight)}
+  },(size,vertical)=>grid.style.setProperty(vertical?'--splitWidth':'--splitHeight',size?size+'px':''))
   // Opening details changes the space available for fitting either model.
   const resize=new ResizeObserver(()=>{
    if(matched&&dialog.open)panes.forEach(p=>p.render())

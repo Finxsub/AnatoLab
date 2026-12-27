@@ -305,6 +305,14 @@
       {
         "name": "Proximal pole",
         "description": "Radius-facing end supplied mainly by retrograde flow."
+      },
+      {
+        "name": "Distal pole",
+        "description": "Faces the trapezium and trapezoid. The palmar tubercle projects from this end."
+      },
+      {
+        "name": "Capitate facet",
+        "description": "Concave surface on the ulnar side that receives the head of the capitate."
       }
     ],
     "articulations": "Radius, lunate, capitate, trapezium and trapezoid.",
@@ -325,6 +333,14 @@
       {
         "name": "Distal concavity",
         "description": "Cradles the capitate head."
+      },
+      {
+        "name": "Scaphoid facet",
+        "description": "Narrow side facing the scaphoid. The scapholunate ligament joins the two bones."
+      },
+      {
+        "name": "Triquetral facet",
+        "description": "Faces the triquetrum. The lunotriquetral ligament bridges this joint."
       }
     ],
     "articulations": "Radius, scaphoid, triquetrum, capitate and sometimes hamate.",
@@ -345,6 +361,14 @@
       {
         "name": "Dorsal ridge",
         "description": "Site of ligament attachments and common chip fractures."
+      },
+      {
+        "name": "Lunate facet",
+        "description": "Flat surface that meets the lunate in the proximal carpal row."
+      },
+      {
+        "name": "Distal surface",
+        "description": "Curved surface that glides against the hamate at the midcarpal joint."
       }
     ],
     "articulations": "Lunate, hamate and pisiform. A disc separates it from the ulna.",
@@ -369,6 +393,10 @@
       {
         "name": "Lateral edge",
         "description": "Marks the ulnar boundary of Guyon’s canal."
+      },
+      {
+        "name": "Distal pole",
+        "description": "The pisohamate ligament runs to the hook of the hamate. The pisometacarpal ligament continues to the fifth metacarpal base."
       }
     ],
     "articulations": "Triquetrum only. Ligaments extend to the hamate hook and fifth metacarpal.",
@@ -393,6 +421,10 @@
       {
         "name": "Palmar groove",
         "description": "Transmits flexor carpi radialis tendon."
+      },
+      {
+        "name": "Medial surface",
+        "description": "The larger facet meets the trapezoid. A smaller facet meets the base of the second metacarpal."
       }
     ],
     "articulations": "Scaphoid, trapezoid and metacarpals I and II.",
@@ -413,6 +445,14 @@
       {
         "name": "Dorsal surface",
         "description": "Broad side of the wedge."
+      },
+      {
+        "name": "Proximal facet",
+        "description": "Concave surface that meets the distal scaphoid."
+      },
+      {
+        "name": "Palmar surface",
+        "description": "Narrow side of the wedge between the trapezium and capitate."
       }
     ],
     "articulations": "Scaphoid, trapezium, capitate and metacarpal II.",
@@ -437,6 +477,10 @@
       {
         "name": "Body",
         "description": "Main distal support of metacarpal III."
+      },
+      {
+        "name": "Ulnar surface",
+        "description": "A long articular facet meets the hamate on the little finger side of the wrist."
       }
     ],
     "articulations": "Scaphoid, lunate, trapezoid, hamate and metacarpals II–IV.",
@@ -457,6 +501,14 @@
       {
         "name": "Distal facets",
         "description": "Support the fourth and fifth metacarpals."
+      },
+      {
+        "name": "Radial surface",
+        "description": "Meets the capitate in the distal carpal row."
+      },
+      {
+        "name": "Proximal ulnar surface",
+        "description": "Curved facet for the triquetrum at the midcarpal joint."
       }
     ],
     "articulations": "Capitate, triquetrum, metacarpals IV and V, sometimes lunate.",
@@ -476,11 +528,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Long segment between base and neck."
+        "description": "Opponens pollicis inserts along the radial side. It draws and rotates the first metacarpal across the palm."
       },
       {
         "name": "Head",
         "description": "Rounded knuckle at the metacarpophalangeal joint."
+      },
+      {
+        "name": "Palmar aspect of head",
+        "description": "Two sesamoids lie against the metacarpal head in the tendons of the short thumb muscles."
       }
     ],
     "articulations": "Trapezium proximally. Meets the thumb proximal phalanx distally.",
@@ -500,11 +556,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Long segment between base and neck."
+        "description": "The first dorsal interosseous takes part of its origin from the radial side. The index palmar interosseous arises on the ulnar side."
       },
       {
         "name": "Head",
         "description": "Rounded knuckle at the metacarpophalangeal joint."
+      },
+      {
+        "name": "Neck",
+        "description": "Narrow segment just proximal to the knuckle. The head widens distal to this segment."
       }
     ],
     "articulations": "Trapezium, trapezoid, capitate and metacarpal III proximally. Meets the index finger proximal phalanx distally.",
@@ -524,11 +584,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Long segment between base and neck."
+        "description": "The transverse head of adductor pollicis arises from the palmar aspect and passes toward the thumb."
       },
       {
         "name": "Head",
         "description": "Rounded knuckle at the metacarpophalangeal joint."
+      },
+      {
+        "name": "Neck",
+        "description": "Narrow segment just proximal to the knuckle. The head widens distal to this segment."
       }
     ],
     "articulations": "Capitate and metacarpals II and IV proximally. Meets the middle finger proximal phalanx distally.",
@@ -548,11 +612,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Long segment between base and neck."
+        "description": "The ring finger palmar interosseous arises on the radial side and draws the ring finger toward the middle finger."
       },
       {
         "name": "Head",
         "description": "Rounded knuckle at the metacarpophalangeal joint."
+      },
+      {
+        "name": "Neck",
+        "description": "Narrow segment just proximal to the knuckle. The head widens distal to this segment."
       }
     ],
     "articulations": "Capitate, hamate and metacarpals III and V proximally. Meets the ring finger proximal phalanx distally.",
@@ -572,11 +640,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Long segment between base and neck."
+        "description": "Opponens digiti minimi inserts along the ulnar border and helps cup the palm."
       },
       {
         "name": "Head",
         "description": "Rounded knuckle at the metacarpophalangeal joint."
+      },
+      {
+        "name": "Neck",
+        "description": "Narrow segment just proximal to the knuckle. A fracture here can flatten the prominence of the little finger knuckle."
       }
     ],
     "articulations": "Hamate and metacarpal IV proximally. Meets the little finger proximal phalanx distally.",
@@ -596,11 +668,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The tendon of flexor pollicis longus passes along the palmar aspect to the distal phalanx."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metacarpal."
       }
     ],
     "articulations": "Metacarpal I proximally and the distal phalanx distally.",
@@ -625,6 +701,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the proximal phalanx."
       }
     ],
     "articulations": "Proximal phalanx at the single interphalangeal joint.",
@@ -644,11 +724,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The palmar side is concave along its length. The flexor tendons glide along this side within a fibrous sheath."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metacarpal."
       }
     ],
     "articulations": "Metacarpal II proximally and the middle phalanx distally.",
@@ -673,6 +757,10 @@
       {
         "name": "Head",
         "description": "Articulates with the distal phalanx."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "Two shallow concavities meet the condyles of the proximal phalanx. The central ridge fits the groove between them."
       }
     ],
     "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
@@ -697,6 +785,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the middle phalanx."
       }
     ],
     "articulations": "Middle phalanx at the distal interphalangeal joint.",
@@ -716,11 +808,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The palmar side is concave along its length. The flexor tendons glide along this side within a fibrous sheath."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metacarpal."
       }
     ],
     "articulations": "Metacarpal III proximally and the middle phalanx distally.",
@@ -745,6 +841,10 @@
       {
         "name": "Head",
         "description": "Articulates with the distal phalanx."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "Two shallow concavities meet the condyles of the proximal phalanx. The central ridge fits the groove between them."
       }
     ],
     "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
@@ -769,6 +869,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the middle phalanx."
       }
     ],
     "articulations": "Middle phalanx at the distal interphalangeal joint.",
@@ -788,11 +892,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The palmar side is concave along its length. The flexor tendons glide along this side within a fibrous sheath."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metacarpal."
       }
     ],
     "articulations": "Metacarpal IV proximally and the middle phalanx distally.",
@@ -817,6 +925,10 @@
       {
         "name": "Head",
         "description": "Articulates with the distal phalanx."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "Two shallow concavities meet the condyles of the proximal phalanx. The central ridge fits the groove between them."
       }
     ],
     "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
@@ -841,6 +953,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the middle phalanx."
       }
     ],
     "articulations": "Middle phalanx at the distal interphalangeal joint.",
@@ -860,11 +976,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The palmar side is concave along its length. The flexor tendons glide along this side within a fibrous sheath."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metacarpal."
       }
     ],
     "articulations": "Metacarpal V proximally and the middle phalanx distally.",
@@ -889,6 +1009,10 @@
       {
         "name": "Head",
         "description": "Articulates with the distal phalanx."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "Two shallow concavities meet the condyles of the proximal phalanx. The central ridge fits the groove between them."
       }
     ],
     "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
@@ -913,6 +1037,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the middle phalanx."
       }
     ],
     "articulations": "Middle phalanx at the distal interphalangeal joint.",
@@ -1305,6 +1433,10 @@
       {
         "name": "Distal facets",
         "description": "Meet the three cuneiforms."
+      },
+      {
+        "name": "Dorsal surface",
+        "description": "The dorsal talonavicular ligament bridges the talar neck and this surface of the navicular."
       }
     ],
     "articulations": "Talus, all three cuneiforms and sometimes cuboid.",
@@ -1329,6 +1461,10 @@
       {
         "name": "Proximal facet",
         "description": "Meets the anterior calcaneus."
+      },
+      {
+        "name": "Distal facets",
+        "description": "The medial facet meets the fourth metatarsal. The lateral facet meets the fifth metatarsal."
       }
     ],
     "articulations": "Calcaneus, lateral cuneiform, metatarsals IV and V and sometimes navicular.",
@@ -1353,6 +1489,10 @@
       {
         "name": "Lateral surface",
         "description": "Lisfranc ligament runs to the base of metatarsal II."
+      },
+      {
+        "name": "Distal facet",
+        "description": "Large surface for the base of the first metatarsal. This joint supports the medial side of the forefoot."
       }
     ],
     "articulations": "Navicular, intermediate cuneiform and metatarsals I and II.",
@@ -1373,6 +1513,14 @@
       {
         "name": "Distal facet",
         "description": "Meets the recessed second metatarsal base."
+      },
+      {
+        "name": "Proximal facet",
+        "description": "Meets the middle of the three cuneiform facets on the navicular."
+      },
+      {
+        "name": "Plantar apex",
+        "description": "The narrow edge points toward the sole, opposite the broad dorsal base."
       }
     ],
     "articulations": "Navicular, medial and lateral cuneiforms and metatarsal II.",
@@ -1397,6 +1545,10 @@
       {
         "name": "Lateral surface",
         "description": "Meets cuboid and fourth metatarsal."
+      },
+      {
+        "name": "Proximal facet",
+        "description": "Faces the lateral portion of the navicular, just medial to the cuboid."
       }
     ],
     "articulations": "Navicular, intermediate cuneiform, cuboid and metatarsals II–IV.",
@@ -1421,6 +1573,10 @@
       {
         "name": "Head",
         "description": "Has two plantar grooves for sesamoids in the flexor hallucis brevis tendons."
+      },
+      {
+        "name": "Plantar crest of head",
+        "description": "Ridge separating the two sesamoid grooves. The tendon of flexor hallucis longus runs between the sesamoids."
       }
     ],
     "articulations": "Medial cuneiform and sometimes metatarsal II proximally. Meets the great toe proximal phalanx distally.",
@@ -1445,6 +1601,10 @@
       {
         "name": "Head",
         "description": "Forms a condyloid joint with the proximal phalanx."
+      },
+      {
+        "name": "Medial side of base",
+        "description": "The Lisfranc ligament crosses from the medial cuneiform to this surface, helping stabilize the first and second rays."
       }
     ],
     "articulations": "All three cuneiforms, metatarsal III and sometimes I proximally. Meets the second toe proximal phalanx distally.",
@@ -1469,6 +1629,10 @@
       {
         "name": "Head",
         "description": "Forms a condyloid joint with the proximal phalanx."
+      },
+      {
+        "name": "Medial side of shaft",
+        "description": "Origin of the first plantar interosseous. Its pull draws the third toe toward the second toe."
       }
     ],
     "articulations": "Lateral cuneiform and metatarsals II and IV proximally. Meets the third toe proximal phalanx distally.",
@@ -1493,6 +1657,10 @@
       {
         "name": "Head",
         "description": "Forms a condyloid joint with the proximal phalanx."
+      },
+      {
+        "name": "Medial side of shaft",
+        "description": "Origin of the second plantar interosseous. Its pull draws the fourth toe toward the second toe."
       }
     ],
     "articulations": "Cuboid, lateral cuneiform and metatarsals III and V proximally. Meets the fourth toe proximal phalanx distally.",
@@ -1517,6 +1685,10 @@
       {
         "name": "Head",
         "description": "Forms a condyloid joint with the proximal phalanx."
+      },
+      {
+        "name": "Tuberosity",
+        "description": "Palpable prominence on the lateral foot. A sudden pull from fibularis brevis can avulse a fragment here."
       }
     ],
     "articulations": "Cuboid and metatarsal IV proximally. Meets the little toe proximal phalanx distally.",
@@ -1536,11 +1708,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "Flexor hallucis longus crosses the plantar side on its way to the distal phalanx."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metatarsal."
       }
     ],
     "articulations": "Metatarsal I proximally and the distal phalanx distally.",
@@ -1565,6 +1741,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the proximal phalanx."
       }
     ],
     "articulations": "Proximal phalanx at the single interphalangeal joint.",
@@ -1584,11 +1764,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The flexor tendons run along the plantar side. The extensor expansion crosses the dorsal side."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metatarsal."
       }
     ],
     "articulations": "Metatarsal II proximally and the middle phalanx distally.",
@@ -1613,6 +1797,10 @@
       {
         "name": "Head",
         "description": "Articulates with the distal phalanx."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "Two shallow concavities meet the condyles of the proximal phalanx. The central ridge fits the groove between them."
       }
     ],
     "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
@@ -1637,6 +1825,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the middle phalanx."
       }
     ],
     "articulations": "Middle phalanx at the distal interphalangeal joint.",
@@ -1656,11 +1848,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The flexor tendons run along the plantar side. The extensor expansion crosses the dorsal side."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metatarsal."
       }
     ],
     "articulations": "Metatarsal III proximally and the middle phalanx distally.",
@@ -1685,6 +1881,10 @@
       {
         "name": "Head",
         "description": "Articulates with the distal phalanx."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "Two shallow concavities meet the condyles of the proximal phalanx. The central ridge fits the groove between them."
       }
     ],
     "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
@@ -1709,6 +1909,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the middle phalanx."
       }
     ],
     "articulations": "Middle phalanx at the distal interphalangeal joint.",
@@ -1728,11 +1932,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The flexor tendons run along the plantar side. The extensor expansion crosses the dorsal side."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metatarsal."
       }
     ],
     "articulations": "Metatarsal IV proximally and the middle phalanx distally.",
@@ -1757,6 +1965,10 @@
       {
         "name": "Head",
         "description": "Articulates with the distal phalanx."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "Two shallow concavities meet the condyles of the proximal phalanx. The central ridge fits the groove between them."
       }
     ],
     "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
@@ -1781,6 +1993,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the middle phalanx."
       }
     ],
     "articulations": "Middle phalanx at the distal interphalangeal joint.",
@@ -1800,11 +2016,15 @@
       },
       {
         "name": "Shaft",
-        "description": "Middle part of the bone."
+        "description": "The flexor tendons run along the plantar side. The extensor expansion crosses the dorsal side."
       },
       {
         "name": "Head",
         "description": "Pulley-shaped distal end forms a hinge."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A single concavity receives the rounded head of the metatarsal."
       }
     ],
     "articulations": "Metatarsal V proximally and the middle phalanx distally.",
@@ -1829,6 +2049,10 @@
       {
         "name": "Head",
         "description": "Articulates with the distal phalanx."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "Two shallow concavities meet the condyles of the proximal phalanx. The central ridge fits the groove between them."
       }
     ],
     "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
@@ -1853,6 +2077,10 @@
       {
         "name": "Tuft",
         "description": "Expanded end supports the soft pad."
+      },
+      {
+        "name": "Proximal articular surface",
+        "description": "A central ridge separates two facets that receive the head of the middle phalanx."
       }
     ],
     "articulations": "Middle phalanx at the distal interphalangeal joint.",
@@ -2261,6 +2489,10 @@
       {
         "name": "Inferior margin",
         "description": "Supports upper lateral nasal cartilage."
+      },
+      {
+        "name": "Lateral border",
+        "description": "Joins the frontal process of the maxilla at the nasomaxillary suture."
       }
     ],
     "articulations": "Frontal, ethmoid, maxilla and opposite nasal bone.",
@@ -2285,6 +2517,10 @@
       {
         "name": "Descending part",
         "description": "Contributes to the nasolacrimal canal."
+      },
+      {
+        "name": "Lacrimal hamulus",
+        "description": "Small hook at the lower end of the posterior lacrimal crest. It helps form the upper opening of the nasolacrimal canal."
       }
     ],
     "articulations": "Frontal, ethmoid, maxilla and inferior nasal concha.",
@@ -2341,6 +2577,10 @@
       {
         "name": "Posterior border",
         "description": "Free edge separating the two choanae."
+      },
+      {
+        "name": "Anterior border",
+        "description": "Meets the perpendicular plate of the ethmoid above and the septal cartilage below."
       }
     ],
     "articulations": "Sphenoid, ethmoid, maxillae and palatines. Also joins septal cartilage anteriorly.",
@@ -2393,6 +2633,10 @@
       {
         "name": "Lateral process",
         "description": "Creates a prominence visible on otoscopy."
+      },
+      {
+        "name": "Neck",
+        "description": "Narrow part between the head and handle. The chorda tympani passes medial to the neck."
       }
     ],
     "articulations": "Incus at the incudomalleolar joint. Its handle attaches to the tympanic membrane.",
@@ -2416,7 +2660,11 @@
       },
       {
         "name": "Long process",
-        "description": "Ends in a lenticular process contacting the stapes head."
+        "description": "Descends nearly parallel to the handle of the malleus, behind it."
+      },
+      {
+        "name": "Lenticular process",
+        "description": "Small projection at the end of the long process. It articulates with the head of the stapes."
       }
     ],
     "articulations": "Malleus and stapes.",
@@ -2469,6 +2717,10 @@
       {
         "name": "Lesser horns",
         "description": "Small upper projections attaching to stylohyoid ligaments."
+      },
+      {
+        "name": "Junction of body and greater horn",
+        "description": "The stylohyoid muscle inserts near this junction after splitting around the intermediate tendon of digastric."
       }
     ],
     "articulations": "No direct bony articulation. Stylohyoid ligaments suspend it from the temporal bones.",
@@ -3845,6 +4097,10 @@
       {
         "name": "Posterior end",
         "description": "No distinct neck or tubercle."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Terminates in a short costal cartilage within the abdominal wall. It does not reach the costal margin."
       }
     ],
     "articulations": "T11 posteriorly. No costotransverse joint or anterior sternal connection.",

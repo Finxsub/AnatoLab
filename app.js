@@ -1,8 +1,10 @@
 import {dissection} from './dissection.js'
 import {modelButtons,scrollButtons} from './vertical.js?v=9'
-import {comparison} from './compare.js?v=9'
+import {comparison} from './compare.js?v=10'
+import {ligMap,modeSwitch,renderFacts,splitFacts,studyRows} from './facts.js'
+import {separator} from './resize.js'
 import {nerves} from './nerves.js'
-import {install,motionScene,viva} from './movers.js'
+import {install,motionScene} from './movers.js'
 import {whole,templates,regions,systemNames,full} from './regions.js'
 import {joints,spaces} from './study.js'
 import {V,glide,cameraState,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds,panView} from './viewer.js?v=9'
@@ -45,6 +47,10 @@ function setInfo(html){
  if(heading.classList.contains('layerTitle'))heading.append(infoScroll)
  else heading.lastElementChild.before(infoScroll)
 }
+const main=$('main')
+separator($('.libraryGrip'),main,$('#library'),
+ ()=>({vertical:true,min:290,max:Math.min(560,main.clientWidth*.46)}),
+ width=>main.style.setProperty('--libraryWidth',width?width+'px':''))
 const mobile=()=>matchMedia('(max-width:720px)').matches
 function toast(text){clearTimeout(toastTimer);$('#toast').textContent=text;toastTimer=setTimeout(()=>$('#toast').textContent='',2100)}
 function progress(){
@@ -161,7 +167,7 @@ function side(scroll=false){
 // navigation history of camera and controls, never copies of the meshes.
 function currentTopic(){
  const {c,mode,t,solo,layer,hidden,guide,labels}=V
- return {rec,category,tab,expanded,isolated,scroll:info.scrollTop,
+ return {rec,category,tab,quickReview,isolated,scroll:info.scrollTop,
   openSections:[...info.querySelectorAll('details')].map(d=>d.open),
   view:{...cameraState(),c:c.whole?full(c.system,c.zone):c,mode,t,solo,labels,guide,layer:{...layer},hidden:new Set(hidden)}}
 }
@@ -188,7 +194,7 @@ function choose(r,remember=true,fromStudy=false,previous=null,keepLibrary=false)
  $('#part').replaceChildren()
  V.marker='';V.focus='';V.pin=''
  rec=r
- expanded=previous?.expanded??false
+ quickReview=previous?.quickReview??quickReview
  isolated=previous?.isolated??null
  tab=previous?.tab??0
  category=previous?.category??(r.whole?'':fromStudy?category:r.type)
@@ -245,42 +251,11 @@ function bodyPanel(){
  }
 }
 const drafts=new Map()
-let expanded=false,isolated=null
-const splitFacts=t=>String(t||'').split(/(?<=[.?!])\s+(?=[A-Z])|;\s+/).filter(Boolean)
+let quickReview=false,isolated=null
 const factList=items=>'<ul class="facts">'+items.filter(Boolean).map(t=>'<li>'+t+'</li>').join('')+'</ul>'
 function must(a){
- let rows=[],more=[]
- const first=t=>splitFacts(t)[0]
- if(a.movements){
- const [surfaces,support,motion,clinical]=viva[a.name.split(' ')[0]]
- rows=[['Type',a.group+' joint'],['Surfaces',surfaces],['Stability',support],['Movement',motion],['Applied',clinical]]
- more=[['Articulation',a.surfaces],['Support',a.support],['Supply',a.supply],...a.movements.map(m=>[m.name,m.muscles]),['Clinical',a.clinical]]
- }else if(a.landmarks){
- rows=[['Identify',first(a.overview)],['Articulates with',first(a.articulations)],['Point out',a.landmarks.slice(0,5).map(l=>l.name).join(' · ')],['Applied',first(a.clinical)]]
- more=[['Features',a.overview],['Articulations',a.articulations],...a.landmarks.map(l=>[l.name,l.description]),['Clinical',a.clinical]]
- }else if(a.origin){
- rows=[['Origin',a.origin],['Insertion',a.insertion],['Nerve',a.nerve],['Action',first(a.action)]]
- more=[['Group',a.group],['Actions',a.action],['Also in this group',muscles.filter(x=>x.group===a.group&&x!==a).map(x=>x.name).join(' · ')]]
- }else if(a.isNerve){
- rows=[['Roots',a.roots],['Motor',first(a.motor)],['Sensory',a.area],['Test',first(a.clinical)]]
- more=[['Course',a.route],['Motor',a.motor],['Lesion',a.clinical]]
- }else{
- rows=[['Location',first(a.overview)],...a.boundaries.map(([n,t])=>[n,first(t)]),['Contents',first(a.contents)],['Applied',first(a.clinical)]]
- more=[['Relations',a.overview],...a.boundaries,['Contents',a.contents],['Clinical',a.clinical]]
- }
- if(!a.isNerve)more.push(['Recall',a.tip])
- const seen=new Set()
- let rowsShown=0
- const renderRows=items=>items.map(([title,t])=>{
-  const parts=splitFacts(t).filter(v=>!seen.has(v)&&seen.add(v))
-  if(!parts.length)return ''
-  const text=parts.join('<br>')
-  if(!rowsShown++)return '<div class="leadFact"><strong>'+title+'</strong><p>'+text+'</p></div>'
-  return '<details class="factRow" name="keyFact"><summary>'+title+icon('chevron-down')+'</summary><p>'+text+'</p></details>'
- }).join('')
- const short=renderRows(rows),detail=renderRows(more)
- return '<div class="keyFacts">'+short+'</div>'+
-  (detail?'<button class="detailToggle" data-act="detail">More</button><div class="extraFacts">'+detail+(a.origin?relatedMotion(a):'')+'</div>':'')+
+ return modeSwitch(icon)+'<dl class="studyPoints"></dl>'+
+  (a.origin?'<div class="related">'+relatedMotion(a)+'</div>':'')+
   '<details class="notes"><summary>'+icon('pencil')+'Write from memory'+icon('chevron-down')+'</summary><textarea id="written" aria-label="My answer" placeholder="Write the points you remember…"></textarea><small id="noteState">Saved on this browser only</small></details>'
 }
 function driverList(){
@@ -320,7 +295,7 @@ function panel(){
  const content=info.querySelector('.studyBody')
  const refresh=changed||content.dataset.tab!==String(tab)
  // Reuse open facts, typed notes and focus while toggling controls.
- if(!refresh&&!tab)return toggleFacts(content)
+ if(!refresh&&!tab)return
  let html=''
  if(!tab){
  if(m&&!a.keys.length)html+='<small>Regional reference only</small>'
@@ -345,7 +320,7 @@ function panel(){
  content.dataset.tab=tab
  if(refresh&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
   content.animate([{opacity:.45,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:160,easing:'ease-out'})
- if(!tab)toggleFacts(content)
+ if(!tab)showFacts(content)
  const written=$('#written')
  if(written){
  const key='anatolab.answer.'+a.name
@@ -355,12 +330,20 @@ function panel(){
  }
  if(b&&tab===1)$$('#info details').forEach((el,i)=>el.ontoggle=()=>{if(el.open&&a.points[b[i].name]){V.marker=b[i].name;V.labels=true;labelButton();focusPoint(a.points[b[i].name]);render()}})
 }
-function toggleFacts(content){
- const toggleDetail=content.querySelector('.detailToggle')
- if(!toggleDetail)return
- toggleDetail.setAttribute('aria-expanded',expanded)
- toggleDetail.innerHTML=(expanded?'Less':'More')+icon(expanded?'chevron-up':'chevron-down')
- content.querySelector('.extraFacts').hidden=!expanded
+function showFacts(content){
+ renderFacts(content,studyRows(rec,all,quickReview),quickReview,icon,rec,site=>{
+  V.marker=site?.name||''
+  if(site){V.labels=true;labelButton();focusPoint(site.point)}
+  render()
+ })
+ const related=content.querySelector('.related')
+ if(related)related.hidden=quickReview
+ content.querySelectorAll('.factMode button').forEach((button,i)=>button.onclick=()=>{
+  if(quickReview===!!i)return
+  quickReview=!!i
+  if(V.marker){V.marker='';render()}
+  showFacts(content)
+ })
 }
 function relatedMotion(a){
  let js=joints.filter(j=>j.movements.some(m=>m.drivers.some(d=>d.name===a.name)))
@@ -510,7 +493,6 @@ function edge(i){
  if($('#outlineText'))$('#outlineText').innerHTML='<p class="fade">'+rec.boundaries[i][1]+'</p>'
 }
 const actions={
- detail:()=>{expanded=!expanded;panel()},
  jointOnly:()=>{
   stop();V.pick('');isolated=null
   build(modelFor(rec),rec,true)
@@ -604,13 +586,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'){e.preventDefault();actions.search()}
  if(e.key===' '&&!rec.boundaries&&!body.classList.contains('showSelection')){e.preventDefault();play()}
 })
-const ligMap={
- 'Knee joint':[['Anterior cruciate ligament'],['Posterior cruciate ligament'],['Superficial part of tibial collateral ligament'],['Fibular collateral ligament']],
- 'Shoulder joint':[['Superior glenohumeral ligament','Middle glenohumeral ligament','Inferior glenohumeral ligament'],['Coracohumeral ligament'],['Coraco-acromial ligament'],['Transverse humeral ligament']],
- 'Hip joint':[['Descending part of iliofemoral ligament','Transverse part of iliofemoral ligament'],['Pubofemoral ligament'],['Ischiofemoral ligament'],['Ligament of head of femur']],
- 'Ankle joint':[['Anterior talofibular ligament'],['Calcaneofibular ligament'],['Posterior talofibular ligament']],
- 'Elbow joint':[['Ulnar collateral ligament'],['Radial collateral ligament'],['Annular ligament of radius']]
-}
 actions.highlight=i=>{
  stop();V.pick('');build(modelFor(rec),rec);resetView();V.guide=ligMap[rec.name][+i];V.mode=0;V.t=0
  V.layer.Ligaments=true;V.layer.Bones=true;V.hidden=new Set([...V.c.soft,...V.c.extra,...V.c.ligs.filter(n=>!V.guide.includes(n))])
@@ -657,7 +632,7 @@ function sources(){
  return '<h3 class="sectiontitle">Course alignment</h3><p>The '+link(curriculum,'TU IOM MBBS curriculum')+' hosted by Maharajgunj Medical Campus is the 2008 revision, reprinted in 2011. See musculoskeletal objectives on pp. 59–62 and practical anatomy on p. 113. The '+link(lesson,'campus anatomy lesson plan')+' includes identification, grouping, boundaries, diagrams and MCQs. '+link('https://doi.org/10.3126/jmcjms.v6i02.22092','IOM assessment training')+' also covers short answers and structured practical exams.</p><p class="note">These are original practice questions. Topic selection follows course objectives and examples of teaching assessments. Past-paper frequency and your current exam pattern are unverified.</p>'
 }
 function guide(){
- show('Using AnatoLab','<p>Created by '+link('https://github.com/Finxsub','Subash')+' for MBBS anatomy revision.</p><p>Choose a topic in the library or press <b>/</b> to search. Drag the model to rotate, pinch or scroll to zoom, and use Shift + drag to pan. Click or hold the teal arrows to pan the view. Up looks higher and moves the specimen down. Smaller chevrons scroll lists and study panels. Tap a label to inspect or hide a structure. Use Layers to restore it.</p>'+block('Movement and injury','Choose a movement, then select a muscle to isolate it. Pause to see labels. With several contributors, the whole muscle may represent a specific fibre group. The return stroke resets the model. Open the movement menu for a clinical demonstration. Angles illustrate the movement shown and do not define normal range. Soft tissue movement and injury displacement are simplified. The models do not simulate full joint biomechanics.')+block('Coverage','The standard adult skeleton is grouped into 120 entries covering 206 bones. Paired structures use a right-sided example. Map pins indicate linked landmarks. The library includes 220 muscle and group entries, with individual models for 194. For others the viewer shows a regional reference. The whole-body model uses mirrored paired anatomy. The 3D spaces show selected structures, with separate recall diagrams. Origin and insertion pins are representative points on the muscle surface, not full attachment areas. Atlas sites use source markers projected onto the muscle, and approximate sites are manually estimated. Multi-head and grouped structures may show only one example. Nerve root descriptions can vary by text.')+block('Progress','Bookmarks, reviewed topics and missed questions stay in this browser. Mark reviewed after recalling a structure without hints. This is a study aid. Confirm details against your course text and dissection manual.')+sources()+'<h3 class="sectiontitle">Movement references</h3>'+['upper-limb/joints/shoulder','upper-limb/joints/elbow-joint','upper-limb/joints/wrist-joint','lower-limb/joints/hip-joint','lower-limb/joints/knee-joint','lower-limb/joints/ankle-joint','upper-limb/joints/sternoclavicular','upper-limb/joints/acromioclavicular','head/joints/temporomandibular'].map((s,i)=>link('https://teachmeanatomy.info/'+s+'/',joints[i].name)).join(' · ')+' · '+link('https://www.kenhub.com/en/library/anatomy/sacroiliac-joint','Sacroiliac joint')+' · '+link('https://www.kenhub.com/en/library/anatomy/scapulothoracic-joint','Scapular motion')+'<h3 class="sectiontitle">Atlas sources & credits</h3><p>'+link('https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system','OpenStax Anatomy and Physiology 2e, chapters 7–11')+' · '+link('https://teachmeanatomy.info/upper-limb/','TeachMeAnatomy upper limb')+' · '+link('https://teachmeanatomy.info/lower-limb/','lower limb')+'.</p><p>3D meshes adapted from '+link('https://github.com/Z-Anatomy/Models-of-human-anatomy','Z-Anatomy — The libre 3D atlas of anatomy')+' by Gauthier Kervyn and collaborators. BodyParts3D — The Database Center for Life Science, Kousaku Okubo, CC BY-SA 2.1 Japan. Cranial Nerves and Foramina by University of Dundee, CAHID, CC BY 4.0. Meshes selected, subdivided, reduced, recolored and animated for this site. Adapted model data and views under '+link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')+'.</p><p>'+link('lucide-license.txt','Lucide icons')+' · '+link('font-license.txt','DM Sans')+'</p>','3D atlas · Study guide')
+ show('Using AnatoLab','<p>Created by '+link('https://github.com/Finxsub','Subash')+' for MBBS anatomy revision.</p><p>Choose a topic in the library or press <b>/</b> to search. Drag the model to rotate, pinch or scroll to zoom, and use Shift + drag to pan. Click or hold the teal arrows to pan the view. Up looks higher and moves the specimen down. Smaller chevrons scroll lists and study panels. Tap a label to inspect or hide a structure. Use Layers to restore it.</p>'+block('Study controls','Choose Detailed to open individual points or Quick revision for a short review. In Isolated view or Compare, pins open a 3D view and books open text. Select a point again to return. Drag a divider to resize a panel or double-click to reset it.')+block('Movement and injury','Choose a movement, then select a muscle to isolate it. Pause to see labels. With several contributors, the whole muscle may represent a specific fibre group. The return stroke resets the model. Open the movement menu for a clinical demonstration. Angles illustrate the movement shown and do not define normal range. Soft tissue movement and injury displacement are simplified. The models do not simulate full joint biomechanics.')+block('Coverage','The standard adult skeleton is grouped into 120 entries covering 206 bones. Paired structures use a right-sided example. Map pins indicate linked landmarks. The library includes 220 muscle and group entries, with individual models for 194. For others the viewer shows a regional reference. The whole-body model uses mirrored paired anatomy. The 3D spaces show selected structures, with separate recall diagrams. Origin and insertion pins are representative points on the muscle surface, not full attachment areas. Atlas sites use source markers projected onto the muscle, and approximate sites are manually estimated. Multi-head and grouped structures may show only one example. Nerve root descriptions can vary by text.')+block('Progress','Bookmarks, reviewed topics and missed questions stay in this browser. Mark reviewed after recalling a structure without hints. This is a study aid. Confirm details against your course text and dissection manual.')+sources()+'<h3 class="sectiontitle">Movement references</h3>'+['upper-limb/joints/shoulder','upper-limb/joints/elbow-joint','upper-limb/joints/wrist-joint','lower-limb/joints/hip-joint','lower-limb/joints/knee-joint','lower-limb/joints/ankle-joint','upper-limb/joints/sternoclavicular','upper-limb/joints/acromioclavicular','head/joints/temporomandibular'].map((s,i)=>link('https://teachmeanatomy.info/'+s+'/',joints[i].name)).join(' · ')+' · '+link('https://www.kenhub.com/en/library/anatomy/sacroiliac-joint','Sacroiliac joint')+' · '+link('https://www.kenhub.com/en/library/anatomy/scapulothoracic-joint','Scapular motion')+'<h3 class="sectiontitle">Atlas sources & credits</h3><p>'+link('https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system','OpenStax Anatomy and Physiology 2e, chapters 7–11')+' · '+link('https://teachmeanatomy.info/upper-limb/','TeachMeAnatomy upper limb')+' · '+link('https://teachmeanatomy.info/lower-limb/','lower limb')+'.</p><p>3D meshes adapted from '+link('https://github.com/Z-Anatomy/Models-of-human-anatomy','Z-Anatomy — The libre 3D atlas of anatomy')+' by Gauthier Kervyn and collaborators. BodyParts3D — The Database Center for Life Science, Kousaku Okubo, CC BY-SA 2.1 Japan. Cranial Nerves and Foramina by University of Dundee, CAHID, CC BY 4.0. Meshes selected, subdivided, reduced, recolored and animated for this site. Adapted model data and views under '+link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')+'.</p><p>'+link('lucide-license.txt','Lucide icons')+' · '+link('font-license.txt','DM Sans')+'</p>','3D atlas · Study guide')
 }
 function start(arr,title,limit=10){
  if(!arr.length){show(title,'<p>This deck is empty. Bookmark topics in the atlas or mark questions for review during a round.</p>'+btn('close','Return to atlas','secondary full'));return}

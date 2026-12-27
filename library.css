@@ -91,7 +91,7 @@
 #library #info .studyHeading{top:-12px}
 #library:has(#catalog[hidden]) #viewSelection{display:none}
 @media(min-width:721px){
- body:not(.wide) main{grid-template-columns:clamp(302px,25vw,366px) minmax(0,1fr)}
+ body:not(.wide) main{grid-template-columns:clamp(290px,var(--libraryWidth,clamp(302px,25vw,366px)),min(46vw,560px)) minmax(0,1fr)}
  body.collapsed:not(.wide) main{grid-template-columns:0 minmax(0,1fr)}
  body:not(.wide,.collapsed) #library{display:flex}
  body:not(.wide,.collapsed) #drawer,body:not(.collapsed) #stage .browseSelection{display:none}
@@ -149,5 +149,5 @@
 .peeling canvas{cursor:crosshair}
 .dissection button:first-child[aria-pressed=true]{width:auto;padding:0 9px;gap:6px}
 .dissection button:first-child[aria-pressed=true]::after{content:'Peel';font-size:.8rem}
-.meshTag{position:absolute;transform:translateY(-50%);max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;padding:6px 9px;background:#101722ed;color:var(--ink);border-radius:7px;font-size:.78rem;border:1px solid #69dfce80}
+.meshTag{position:absolute;transform:translateY(-50%);display:block;padding:6px 9px;background:#101722ed;color:var(--ink);border-radius:7px;font-size:.78rem;border:1px solid #69dfce80}
 .meshTag:hover{color:var(--aqua)}

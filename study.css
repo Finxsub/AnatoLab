@@ -36,23 +36,13 @@
 #info .tabs button{height:34px;font-size:.8rem;font-weight:550;border-radius:8px}
 #info .tabs button:hover{color:var(--ink)}
 #info .tabs button.active{color:var(--ink);background:var(--hover)}
-#info .leadFact{margin:12px 0;background:var(--surface);padding:13px 15px;border-radius:12px}
-#info .leadFact strong{font-size:.78rem;color:var(--aqua);font-weight:600}
-#info .leadFact p,#info details p,#info .facts{font-size:.91rem;line-height:1.52;color:var(--text)}
-#info .leadFact p{margin-top:3px}
+#info details p,#info .facts{font-size:.91rem;line-height:1.52;color:var(--text)}
 #info summary{gap:9px;min-height:44px;font-size:.88rem;font-weight:550;transition:color .16s}
 #info summary:hover{color:var(--aqua)}
 #info summary svg{width:16px;height:16px}
 #info details[open]>summary svg:last-child{color:var(--aqua)}
 #info details p{padding-bottom:13px}
 #info .regionPicker>summary,#info .studyLinks>summary{min-height:52px;font-size:.93rem}
-#info .detailToggle{
- display:flex;justify-content:flex-start;width:100%;padding:10px 0;min-height:43px;
- border:0;border-radius:0;color:var(--red);font-size:.85rem;background:none
-}
-#info .detailToggle:hover{color:var(--ink)}
-#info .extraFacts{padding:0 10px;margin-bottom:12px;background:var(--surface);border-radius:12px}
-#info .extraFacts details:last-child{border-bottom:none}
 #info .notes summary{color:var(--text);font-size:.84rem}
 #info .footact{margin-top:16px;gap:8px}
 #info .footact button{min-height:40px;border-color:transparent}
@@ -75,8 +65,7 @@
   transition:block-size .22s var(--ease-out),content-visibility .22s allow-discrete
  }
  #info details[open]::details-content{block-size:auto}
- #info .extraFacts{animation:revealStudy .18s var(--ease-out)}
- @keyframes revealStudy{from{opacity:.35;transform:translateY(-3px)}}
+
 }
 @media(max-width:720px){
  #info .studyHeading{box-shadow:0 4px var(--sheet)}
@@ -84,3 +73,82 @@
  #info .systemGrid button{padding-block:10px;gap:6px}
  #info .tabs button{height:38px}
 }
+
+/* Drag targets have a larger hit area than the visible grip. */
+.grip{
+ display:grid;place-items:center;cursor:col-resize;touch-action:none;
+ user-select:none;z-index:5;outline:none
+}
+.grip:before{
+ content:'';width:4px;height:42px;border-radius:4px;background:#52637a;
+ transition:background-color .15s
+}
+.grip:is(:hover,:active,:focus-visible):before{background:var(--aqua)}
+.splitGrip{flex:none;flex-basis:var(--gap)}
+.libraryGrip,.partCard .grip{position:absolute;inset:0 auto 0 -7px;width:14px}
+.libraryGrip{left:auto;right:0;width:10px;height:100px;margin-block:auto}
+@media(max-width:720px){
+ .libraryGrip{display:none}
+}
+@media(max-width:720px) and (orientation:portrait){
+ .splitGrip{cursor:row-resize}
+ .splitGrip:before{width:42px;height:4px}
+}
+@container model (max-width:609px){
+ .partCard .grip{inset:-7px 0 auto;width:auto;height:14px;cursor:row-resize}
+ .partCard .grip:before{width:42px;height:4px}
+}
+
+.factMode{
+ display:flex;gap:3px;padding:3px;background:#0b131f;border-radius:10px;
+ margin-bottom:9px;flex:none
+}
+.factMode button{
+ flex:1;gap:5px;min-height:34px;font-size:.82rem;font-weight:580;
+ color:var(--muted);border-radius:8px;padding:0 5px;white-space:nowrap
+}
+.factMode button+button{flex:1.35}
+.factMode svg.lucide{width:14px;height:14px}
+.factMode button:hover{color:var(--ink)}
+.factMode [aria-pressed=true]{background:#29374a;color:var(--ink)}
+.factMode button+button[aria-pressed=true]{background:#163c3a;color:var(--aqua)}
+.studyPoints{margin:0;font-size:.89rem;line-height:1.55;color:var(--text);overflow-wrap:anywhere}
+.studyPoints dt{border-top:1px solid var(--line);color:var(--ink);font-weight:630}
+.studyPoints dt:first-child{border:0}
+.studyPoints dt:not(:has(button)){padding:13px 0 6px;color:var(--aqua);font-size:.82rem}
+.studyPoints dd{margin:0;padding-bottom:14px}
+.studyPoints ul,.studyPoints ol{margin:0;padding-left:19px}
+.studyPoints li{padding-left:3px}
+.studyPoints li+li{margin-top:7px}
+.studyPoints li::marker{color:#65ccbf;font-size:.84em}
+.studyPoints small{display:block;line-height:1.45;font-size:.77rem;margin:10px 0 6px}
+.studyPoints .factButton{
+ width:100%;min-height:45px;gap:8px;padding:7px 0;text-align:left;
+ font-weight:inherit;font-size:.9rem;line-height:1.35;color:inherit;justify-content:flex-start
+}
+.factButton span{flex:1;min-width:0}
+.factButton svg.lucide{width:16px;height:16px;color:var(--muted);flex:none}
+.factButton svg:first-child{color:#79bcb6;width:15px}
+.factButton small{margin:0}
+.factButton[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.studyPoints .factButton:hover,.studyPoints .factItems button[aria-expanded=true]{color:var(--aqua)}
+.studyPoints .factItems button{
+ font-size:.85rem;font-weight:520;min-height:38px;border-radius:8px;padding:8px
+}
+.factItems button:hover,.factItems button[aria-expanded=true]{background:#203342}
+.factItems ul{margin:9px 4px 15px}
+.hasPins dt:first-of-type{color:var(--aqua)}
+.hasPins dt:nth-of-type(2){color:#ff9887}
+.hasPins dt:nth-of-type(-n+2) button:before{
+ content:'';width:8px;height:8px;border-radius:50%;background:currentColor
+}
+@media(prefers-reduced-motion:no-preference){
+ .studyPoints dd,.factItems ul,.siteLabel span{animation:fadeIn .17s ease-out}
+ .factButton svg:last-child{transition:transform .18s}
+}
+.studyPoints .showSite{
+ margin:9px 0 0 18px;gap:6px;padding:6px 9px;background:#1c303b;color:var(--aqua);
+ font-size:.8rem;border-radius:8px
+}
+.studyPoints .showSite svg{width:15px;height:15px}
+.studyPoints .showSite:hover,.studyPoints .showSite[aria-pressed=true]{background:#20504f;color:white}

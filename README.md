@@ -10,7 +10,7 @@
 
 ## Using the atlas
 
-The atlas opens in **Study** with the whole body visible. Switch to **Library** in the same panel to browse by category. On a laptop, click a structure for a quick fact beside the model. In **Study**, choose a layer, then open **Region** to move closer or **Quick study** to explore a topic. Use **Labels** to show names on the model. Topic panels start with one key fact. Open a row or choose **More** for details.
+The atlas opens in **Study** with the whole body visible. Switch to **Library** in the same panel to browse by category. On a laptop, click a structure for a quick fact beside the model. In **Study**, choose a layer, then open **Region** to move closer or **Quick study** to explore a topic. Use **Labels** to show names on the model. Choose **Detailed** to open individual points or **Quick revision** to review a few essential facts. This switch is also available in Isolated view and Compare.
 
 Layer changes keep your rotation, zoom and pan. The back arrow in a topic restores your previous view. While comparing structures, you can add to a model without losing your angle or the open study card.
 
@@ -19,6 +19,12 @@ Layer changes keep your rotation, zoom and pan. The back arrow in a topic restor
 Select the eye-off button to enter **Peel** mode. Click a visible muscle or other structure to remove its mesh, then click the newly exposed layer. Use the curved arrow to restore the last mesh, or the eye to restore all. This follows what is visible from your angle. It does not assign anatomical depth groups. Select Peel again to resume inspection.
 
 In isolated view and Compare, use the tag button for labels. Click any structure name below the model to highlight it, center it and fit it at its default angle. Click again to recenter after moving. Drag to interrupt the camera. Use the eye-off action on a study card to hide that structure without unchecking it.
+
+## Adjust the workspace
+
+Drag the divider next to Study or Library, between Model A and B, or along the edge of the details panel. Focus a divider and use the arrow keys for smaller adjustments. Double-click it or press Enter to reset the size. In a narrow pane, drag the handle above the notes vertically. On very short screens, use **Details** to open the panel.
+
+Open a bone’s **Landmarks** or a muscle’s **Parts** to explore one item at a time. A pin indicates an available 3D view. A book opens notes only. In Isolated view and Compare, choose the same item again to return to the structure. **Show origin** and **Show insertion** focus the corresponding muscle attachment.
 
 ## Compare anatomy
 
@@ -41,7 +47,7 @@ A static, interactive anatomy atlas for musculoskeletal revision. Serve the fold
 
 ### Optional development checks
 
-In Codex Cloud, port 8000 is reserved. Run `python3 -m http.server 3000 --bind 127.0.0.1` instead. With Python Playwright and Chromium installed, run `python3 tests/compare.py` and `python3 tests/compare.py --cpu` against that server to check both rendering paths. Run `python3 tests/vertical.py` for model movement and panel scrolling. Run `python3 tests/continuity.py` to check that study actions keep the same page, canvas and camera.
+In Codex Cloud, port 8000 is reserved. Run `python3 -m http.server 3000 --bind 127.0.0.1` instead. With Python Playwright and Chromium installed, run `python3 tests/compare.py` and `python3 tests/compare.py --cpu` against that server to check both rendering paths. Run `python3 tests/inspector.py` for resizing, revision and 3D focus, and `python3 tests/bone_data.py` for landmark coverage. Run `python3 tests/vertical.py` for model movement and panel scrolling. Run `python3 tests/continuity.py` to check that study actions keep the same page, canvas and camera.
 
 For code review, install Graphify with `uv tool install graphifyy==0.9.134` and run `graphify update .`. Open `graphify-out/graph.html` for the interactive map or run `graphify callers modelFor` for a short list of call sites. The generated index is local and excluded from Git.
 
