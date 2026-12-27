@@ -1,4 +1,4 @@
-import {attachCamera,bounds,loadPart,meshTypes,modelFor} from './viewer.js'
+import {attachCamera,bounds,loadPart,meshTypes,modelFor} from './viewer.js?v=2'
 import {graphics} from './gpu.js'
 import {clamp,raster} from './render.js'
 
@@ -24,7 +24,7 @@ function catalog(records){
  return topics.sort((a,b)=>a.name.localeCompare(b.name))
 }
 
-function createPane(root,rotate,scaleFor,syncZoom){
+function createPane(root,rotate,scaleFor,syncZoom,onSelect){
  const canvas=root.querySelector('canvas'),status=root.querySelector('.modelStatus')
  const camera={yaw:0,pitch:0,zoom:1,x:0,y:0}
  const buffer={}
@@ -137,6 +137,7 @@ function createPane(root,rotate,scaleFor,syncZoom){
    reset()
   }else syncZoom(pane)
   load(keys)
+  onSelect()
  }
  const pane={root,camera,selection:[],select,render,scale}
  root.querySelector('.resetModel').onclick=reset
@@ -149,11 +150,31 @@ function createPane(root,rotate,scaleFor,syncZoom){
  return pane
 }
 
-export function comparison(records,icon){
- let dialog,topics,panes,picker,linked=false,matched=false
+export function comparison(records,icon,onSelection){
+ const topics=catalog(records)
+ const byRecord=new Map(topics.filter(t=>t.record).map(t=>[t.record,t]))
+ let dialog,panes,picker,linked=false,matched=false
+ const stage=document.querySelector('#stage')
+ // Model A is shared by the library and Compare. Move its canvas so the
+ // current camera, meshes and selection survive opening and closing Compare.
+ function dock(inAtlas){
+  if(!panes)return
+  const a=panes[0]
+  document.body.classList.toggle('showSelection',inAtlas)
+  if(inAtlas){
+   if(a.root.parentElement!==stage)stage.append(a.root)
+  }else if(a.root.parentElement===stage)dialog.querySelector('.compareGrid').prepend(a.root)
+  a.render()
+ }
+ function updateLibrary(){
+  const selection=panes[0].selection
+  onSelection(selection)
+  dock(selection.length>0)
+ }
+
  const tool=(cls,glyph,title,zoom='')=>`<button class="icon ${cls}" aria-label="${title}" title="${title}" ${zoom?'data-zoom="'+zoom+'"':''}>${icon(glyph)}</button>`
  function rotate(source){
-  if(!linked)return
+  if(!dialog.open||!linked)return
   const {yaw,pitch}=source.camera
   for(const pane of panes)if(pane!==source){
    Object.assign(pane.camera,{yaw,pitch})
@@ -161,17 +182,16 @@ export function comparison(records,icon){
   }
  }
  function scaleFor(pane){
-  return matched?Math.min(...panes.map(p=>p.scale())):pane.scale()
+  return dialog.open&&matched?Math.min(...panes.map(p=>p.scale())):pane.scale()
  }
  function syncZoom(source,fast){
-  if(!matched)return
+  if(!dialog.open||!matched)return
   for(const pane of panes)if(pane!==source){
    if(source.selection.length)pane.camera.zoom=source.camera.zoom
    pane.render(fast)
   }
  }
  function init(){
-  topics=catalog(records)
   dialog=document.createElement('dialog')
   dialog.id='compare'
   dialog.setAttribute('aria-label','Compare anatomy')
@@ -188,7 +208,10 @@ export function comparison(records,icon){
    </div>
    <div class="compareGrid">${['A','B'].map((side,i)=>`
     <section class="comparePane empty" aria-label="Model ${side}">
-     <div class="paneBar"><b>${side}</b><strong>Model ${side}</strong><small class="count">0</small>
+     <div class="paneBar">
+      <button class="icon browseSelection" data-act="collapse" aria-label="Browse library">${icon('panel-left-open')}</button>
+      <span class="isolatedTitle">Isolated view</span><b>${side}</b><strong>Model ${side}</strong><small class="count">0</small>
+      <button class="openSplit" data-act="compare">${icon('columns-2')}Compare</button>
       <button class="clearModel">Clear</button>
       <button class="addModel">${icon('plus')}Add structures</button>
      </div>
@@ -222,6 +245,7 @@ export function comparison(records,icon){
   document.body.append(dialog,picker)
   picker.querySelector('.cancelPick').onclick=()=>picker.close()
   dialog.querySelector('.exitCompare').onclick=()=>dialog.close()
+  dialog.onclose=()=>{if(!dialog.open)updateLibrary()}
   const link=dialog.querySelector('.linkViews')
   link.onclick=()=>{
    linked=!linked
@@ -246,7 +270,9 @@ export function comparison(records,icon){
    link.disabled=match.disabled=i===0
   })
   panes=[...dialog.querySelectorAll('.comparePane')].map((root,i)=>{
-   const pane=createPane(root,rotate,scaleFor,syncZoom)
+   const pane=createPane(root,rotate,scaleFor,syncZoom,()=>{
+    if(i===0&&!dialog.open)updateLibrary()
+   })
    root.querySelector('.addModel').onclick=()=>pick(pane)
    root.querySelector('.example').onclick=()=>{
     const names=i?['Median nerve','Ulnar nerve','Radial nerve']:['Radius','Ulna']
@@ -297,11 +323,27 @@ export function comparison(records,icon){
   list()
   picker.showModal()
  }
- return record=>{
-  if(!dialog)init()
-  dialog.showModal()
-  const topic=topics.find(t=>t.record===record)
-  if(topic&&!panes[0].selection.length)panes[0].select([topic])
-  panes.forEach(p=>p.render())
+ return {
+  available:record=>byRecord.has(record),
+  checked:record=>panes?.[0].selection.includes(byRecord.get(record)),
+  check(record,checked){
+   const topic=byRecord.get(record)
+   if(!topic)return
+   if(!dialog)init()
+   const a=panes[0],next=new Set(a.selection)
+   if(checked)next.add(topic)
+   else next.delete(topic)
+   a.select([...next])
+  },
+  showSelection:()=>dock(true),
+  showAtlas:()=>dock(false),
+  open(record){
+   if(!dialog)init()
+   dock(false)
+   dialog.showModal()
+   const topic=byRecord.get(record)
+   if(topic&&!panes[0].selection.length)panes[0].select([topic])
+   panes.forEach(p=>p.render())
+  }
  }
 }

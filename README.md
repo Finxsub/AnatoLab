@@ -10,7 +10,11 @@
 
 ## Compare anatomy
 
-Open **Compare** from the atlas. If Model A is empty, it starts with the current topic when a 3D model is available. Use **Add structures** to search, filter and check several items, then choose **Done**. For example, load the radius, ulna and median nerve in A and the elbow joint in B.
+Check the boxes beside topics in the **Library** to isolate them together. The highlighted count at the top right tracks your selection across categories. Tap the count or **Compare** to use that group as Model A. On a phone, open the library with the panel icon, check several items, and tap **View** to return to the isolated model.
+
+Click a topic name to study it without losing your checked items. Use **Clear** to deselect the whole group. A disabled checkbox means the atlas has no separate 3D model for that topic.
+
+You can also open **Compare** directly from the atlas. If Model A is empty, it starts with the current topic when a 3D model is available. Use **Add structures** to search, filter and check several items, then choose **Done**. For example, load the radius, ulna and median nerve in A and the elbow joint in B.
 
 - **Single** shows A alone. **Split** restores B beside it, or below it on a portrait phone. Your selections last until you clear them or reload the page.
 - Drag to rotate, pinch or scroll to zoom, and Shift-drag to pan. **Link rotation** aligns both views. **Match scale** uses the same distance per screen pixel and synchronizes zoom. The reset button restores the default view.

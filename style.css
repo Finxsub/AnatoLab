@@ -96,3 +96,44 @@ canvas.solid{mask-image:none}
 .brand span{display:grid;line-height:1.04;text-align:left}
 .brand small{margin:3px 0 0 1px;font-size:.68rem;letter-spacing:.025em;font-weight:500;color:#abbad1}
 @media(max-width:720px){.brand small{font-size:.625rem;margin-top:2px}}
+
+/* Compact atlas controls and study cards */
+#info{padding:17px clamp(14px,1.45vw,26px) 28px}
+#info .titleline{margin:5px 0;align-items:center}
+#info .titleline h1{font-size:clamp(1.28rem,1.65vw,1.6rem);overflow-wrap:anywhere}
+#info .icon{width:32px;height:32px;border:0;background:var(--raised)}
+#info .icon svg{width:17px;height:17px}
+#info .sectiontitle.eyebrow{margin:18px 0 8px;font-size:.72rem;letter-spacing:.11em}
+.optionsGrid,.quickStudy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.systemGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.optionsGrid button,#info .quickStudy button,.detailToggle,#info .footact button{
+ background:#182231;border:1px solid #2b3749;border-radius:9px;padding:8px;
+ min-height:38px;color:var(--text);font-size:.82rem;font-weight:550;line-height:1.25;gap:6px
+}
+.optionsGrid button:hover,#info .quickStudy button:hover,.detailToggle:hover,#info .footact button:hover{background:#222f42;color:white}
+.optionsGrid button[aria-pressed=true]{background:var(--tint);color:var(--red);border-color:#864744}
+.systemGrid button{flex-direction:column;text-align:center;padding:9px 2px;font-size:.8rem}
+.zoneGrid button{justify-content:start;padding-inline:10px}
+.optionsGrid svg.lucide,#info .footact svg.lucide{width:17px;height:17px}
+.systemCaption{font-size:.8rem;margin:8px 0 0;text-align:center;line-height:1.35}
+#info .quickStudy button{background:transparent;border-color:var(--line);justify-content:space-between}
+#info .quickStudy svg.lucide{width:14px;height:14px}
+#info .tabs{margin:13px 0;gap:3px;background:#0b111b;padding:4px;border:none;border-radius:10px}
+#info .tabs button{flex:1;padding:0 3px;height:32px;font-size:.8rem;border-radius:7px}
+#info .tabs button.active{background:#263345;color:var(--ink);box-shadow:var(--shadow)}
+#info .tabs button.active:after{display:none}
+#info .latin,#info .crumb{font-size:.8rem}
+#info .revhead strong{font-size:.93rem}
+.detailToggle{padding:4px 9px;min-height:30px;font-size:.78rem}
+.detailToggle svg.lucide{width:14px;height:14px}
+#info .facts{font-size:.9rem;line-height:1.45}
+#info .revhead+.facts{list-style:none;padding:0;margin:6px 0 8px}
+#info .revhead+.facts li{margin:0;padding:6px 0}
+#info .revhead+.facts b{display:inline;color:#f0f4fb;font-size:.86rem;margin-right:3px}
+#info .revhead+.facts b:after{content:" ·";color:#7f92ac}
+#info summary{padding:11px 0;font-size:.87rem}
+#info .footact{margin-top:12px}
+#info .footact button.done{color:var(--aqua)}
+#info .pinGuide{gap:8px;margin-bottom:10px}
+#info .pinGuide button{flex:1;background:var(--raised);border-radius:8px;font-size:.8rem;min-height:34px}
+@media(max-width:720px){#info{padding-bottom:calc(85px + env(safe-area-inset-bottom))}}

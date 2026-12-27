@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><meta name="author" content="Subash"><title>AnatoLab · 3D Anatomy Atlas by Subash</title><link rel="icon" href="brand.svg"><link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="compare.css"><script src="lucide.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><meta name="author" content="Subash"><title>AnatoLab · 3D Anatomy Atlas by Subash</title><link rel="icon" href="brand.svg"><link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="compare.css?v=2"><script src="lucide.js"></script></head>
 <body>
 <header>
 <button class="brand" data-act="atlas"><img src="brand.svg" alt=""><span>AnatoLab<small>by Subash</small></span></button>
 <nav><button data-act="atlas" class="current"><i data-lucide="box"></i>3D Atlas</button><button data-act="compare"><i data-lucide="columns-2"></i>Compare</button><button data-act="test"><i data-lucide="circle-help"></i>Quiz me</button><button data-act="saved"><i data-lucide="bookmark"></i>Saved</button></nav>
-<div id="tools"><button data-act="search" class="search"><i data-lucide="search"></i><span>Search anatomy</span><kbd>/</kbd></button><button data-act="help" class="icon" aria-label="Guide and references"><i data-lucide="circle-help"></i></button></div>
+<div id="tools"><button data-act="search" class="search"><i data-lucide="search"></i><span>Search anatomy</span><kbd>/</kbd></button><button data-act="help" class="icon" aria-label="Guide and references"><i data-lucide="circle-help"></i></button><button id="selectionCount" data-act="compare" aria-live="polite" title="Compare selected structures" disabled>0 selected</button></div>
 </header>
 <main>
 <aside id="library">
-<div class="libtitle"><h2>Library</h2><button class="icon" data-act="collapse" title="Collapse library"><i data-lucide="panel-left-close"></i></button></div>
+<div class="libtitle"><h2>Library</h2><button id="viewSelection" data-act="selection" hidden></button><button class="icon" data-act="collapse" title="Collapse library"><i data-lucide="panel-left-close"></i></button></div>
 <div id="categories"></div><div id="list"></div>
 <div id="progress"></div>
 </aside>
@@ -24,5 +24,5 @@
 <aside id="info"></aside>
 </main>
 <dialog id="modal"></dialog><div id="toast" role="status"></div>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body></html>
