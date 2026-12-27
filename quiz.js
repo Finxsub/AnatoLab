@@ -27,7 +27,9 @@ export function questions(a){
  let common={topic:a.name,cue:a.tip,type:'Recall'}
  let q=[]
  const add=(prompt,answer)=>q.push({...common,prompt,answer,id:'q'+a.id+'-'+q.length})
- if(a.origin){
+ if(a.isNerve){
+  for(let [prompt,ans] of [['Give the roots or cranial nerve number.',a.roots],['Trace the course.',a.route],['Describe the motor supply.',a.motor],['Give the sensory territory.',a.area],['Give a clinical test or lesion.',a.clinical]])add(a.name+' · '+prompt,ans)
+ }else if(a.origin){
   for(let [s,t] of [['Where does it originate?',a.origin],['Where does it insert?',a.insertion],['Which nerve supplies it?',a.nerve],['What action does it produce?',a.action],['Which muscle group does it belong to?',a.group]])add(a.name+' · '+s,t)
  }else if(a.landmarks){
   add('Which bones articulate with the '+a.name.toLowerCase()+'?',a.articulations)

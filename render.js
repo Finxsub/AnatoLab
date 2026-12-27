@@ -20,7 +20,7 @@ export function rotation(yaw,pitch,roll=0){
  return [a*e-b*d*f,-c*f,b*e+a*d*f,a*f+b*d*e,c*e,b*f-a*d*e,-b*c,d,a*c]
 }
 export function rotate(m,x,y,z){return [x*m[0]+y*m[1]+z*m[2],x*m[3]+y*m[4]+z*m[5],x*m[6]+y*m[7]+z*m[8]]}
-export const colors=[[245,219,185],[131,190,211],[219,213,184],[241,221,207],[204,65,55],[255,112,80],[235,185,86],[166,135,247],[59,169,157],[209,222,229],[208,54,58],[99,157,212]]
+export const colors=[[245,219,185],[131,190,211],[219,213,184],[241,221,207],[204,65,55],[255,112,80],[235,185,86],[166,135,247],[59,169,157],[209,222,229],[208,54,58],[99,157,212],[95,115,143]]
 export function raster(W,H,items,view,hi=true,buffer={}){
  const {target,scale:S,yaw,pitch,roll=0,ox=0,oy=0}=view,M=rotation(yaw,pitch,roll),X=W/2+ox,Y=H/2+oy
  let L=W*H

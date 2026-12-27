@@ -32,7 +32,7 @@ space('Midpalmar space',[-259,799,36],116,-14,-8,wrist,'Palmar interossei muscle
 space('Thenar space',[-285,802,41],113,4,-6,wrist,'Oblique head of adductor pollicis|Transverse head of adductor pollicis|Dorsal interossei muscles of hand|Lumbrical muscles of hand','Median nerve',fds)
 space('Anterior triangle of neck',[-27,1480,20],224,35,0,neck,'Sternocleidomastoid muscle|Anterior belly of digastric muscle|Posterior belly of digastric muscle|Omohyoid muscle|Sternohyoid muscle','Right common carotid artery|Internal jugular vein|Thyroid gland','Platysma')
 space('Carotid triangle',[-31,1495,5],140,50,0,neck,'Sternocleidomastoid muscle|Posterior belly of digastric muscle|Omohyoid muscle','Right common carotid artery|Internal carotid artery|External carotid artery|Internal jugular vein|Hypoglossal nerve (XII)|Vagus nerve (X)','Platysma')
-export const systemNames=['Split view','Muscular','Skeletal','Nerves & vessels']
+export const systemNames=['Split view','Muscular','Skeletal','Nerves','Vessels','Nerves only']
 export const regions={
  'Whole body':[[0,850,0],2180,0,0],
  'Head & neck':[[0,1555,10],398,18,2],
@@ -42,7 +42,7 @@ export const regions={
  'Lower limb':[[-82,470,0],1170,6,3]
 }
 export function full(system=0,region='Whole body'){
- let [target,size,yaw,pitch]=regions[region],base=[]
+ let [target,size,yaw,pitch]=regions[region],base=['Vagus nerve (X)','Hypoglossal nerve (XII)']
  for(let [n,pair] of Object.entries(sides)){
   base.push('~'+n)
   if(pair)base.push('!'+n)

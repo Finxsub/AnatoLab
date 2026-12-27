@@ -87,6 +87,14 @@ export function modelFor(rec){
  const k=rec.name.split(' ')[0]
  if(rec.movements)return {...configs[k],roll:k==='Knee'?6:0}
  let base=rec.keys||[],c={base,mobile:[],ligs:[],extra:[],soft:[],yaw:12,pitch:4,roll:0,...bounds(base)}
+ if(rec.isNerve){
+  const bones=rec.region==='Upper limb'?['Scapula','Humerus','Clavicle','Radius','Ulna',...configs.Wrist.mobile]:rec.region==='Lower limb'?['Hip bone','Sacrum','Femur','Tibia','Fibula','Patella',...configs.Ankle.mobile]:['Hyoid bone','Mandible','Temporal bone','Atlas (C1)','Clavicle','First rib']
+  c.base=bones.filter(n=>meta[n]&&meta[n][1].every((p,i)=>p<c.target[i]+c.size*.55&&meta[n][2][i]>c.target[i]-c.size*.55))
+  c.soft=base;c.context=true;c.nerve=true
+  c.yaw=/Radial|Ulnar|Axillary|Sciatic|Tibial|gluteal|Pudendal|Common fibular/.test(rec.name)?148:rec.region==='Head & neck'?71:18
+  if(rec.name.includes('plantar'))c.pitch=-79
+  return c
+ }
  if(rec.landmarks){if(/Scapula|Hip bone/.test(rec.name))c.yaw=rec.name==='Scapula'?173:54;return c}
  if(!base.length){
  const fallback=rec.name.includes('Palmaris')?'Wrist':rec.name==='Articularis genus'?'Knee':rec.region==='Head & neck'?'Temporomandibular':'Hip'
@@ -124,7 +132,8 @@ function paint(fast){
  const display=(ob,mat)=>{
   if(c.whole){
    if(mat===3||mat===4)return selectedSystem===1||selectedSystem===0&&ob.name[0]!=='!'
-   if(mat===6||mat===10||mat===11)return selectedSystem===3
+   if(selectedSystem===5)return mat===6
+   if(mat===6)return selectedSystem===3; if(mat===10||mat===11)return selectedSystem===4
    if(ob.name.includes('Sclera')||ob.name.includes('Iris'))return selectedSystem===1||selectedSystem===0&&ob.name[0]!=='!'
    return true
   }
@@ -141,18 +150,18 @@ function paint(fast){
   ob.active=n===V.focus||V.guide?.includes(n)
   ob.move=act?motion(c,act,t,n):undefined
   ob.show=mat=>display(ob,mat)
-  ob.paint=mat=>(c.context&&c.base.includes(n)||c.whole&&c.system===3&&mat===0)?9:mat
+  ob.paint=mat=>((c.whole&&c.system>=3||c.nerve)&&mat<=2)?12:(c.context&&c.base.includes(n)||(c.whole&&c.system>=3||c.drivers)&&mat===0)?9:mat
   useNames.push(n)
  }
  const view={target:c.target,yaw,pitch,roll,scale,ox:x*r,oy:y*r-(c.whole||c.context||record.landmarks?16*r:Math.min(30*r,H*.04))}
  if(gpu){
   frame=gpu(W,H,visible,view,fast)
-  if(!fast&&V.labels&&!c.context&&!record.landmarks)frame.read()
+  if(!fast&&V.labels&&(!c.context||c.nerve)&&!record.landmarks)frame.read()
  }else{
   frame=raster(W,H,visible,view,!fast,buffer)
   ctx.putImageData(new ImageData(frame.pixels,W,H),0,0)
  }
- let skip=fast&&!c.context&&!record.landmarks
+ let skip=fast&&(!c.context||c.nerve)&&!record.landmarks
  labels.hidden=skip;lines.style.visibility=skip?'hidden':''
  if(!skip)annotate(cw,ch,W,H,visible,fast)
 }
@@ -205,14 +214,16 @@ function annotate(w,h,W,H,visible,fast){
  }else{
  let r=scaleFactor, defs
  if(c.whole){
-  let left=c.system===2||c.system===3?['~Frontal bone','~Humerus','~Hip bone','~Tibia']:['~Clavicular head of pectoralis major muscle','~Long head of biceps brachii','~Rectus femoris muscle','~Tibialis anterior muscle']
+  let left=c.system>=2?['~Frontal bone','~Humerus','~Hip bone','~Tibia']:['~Clavicular head of pectoralis major muscle','~Long head of biceps brachii','~Rectus femoris muscle','~Tibialis anterior muscle']
   let right=c.system===1?['!Acromial part of deltoid muscle','!Rectus abdominis muscle','!Vastus lateralis muscle','!Tibialis anterior muscle']:['!Clavicle','!Radius','!Femur','!Fibula']
-  const preferred=c.system===3?['~Brachial artery','!Median nerve','~Femoral artery','!Femoral vein','~Tibial nerve','!Great saphenous vein']:left.flatMap((n,i)=>[n,right[i]])
+  const preferred=c.system===3||c.system===5?['~Median nerve','!Ulnar nerve','~Femoral nerve','!Sciatic nerve','~Tibial nerve','!Common fibular nerve']:c.system===4?['~Brachial artery','!Median nerve','~Femoral artery','!Femoral vein','~Tibial nerve','!Great saphenous vein']:left.flatMap((n,i)=>[n,right[i]])
   let candidates=useNames.filter(n=>!/(tooth|phalanx|disc|intercostal|costal cartilage|cuneiform)/i.test(n)).sort((a,b)=>bounds([lookup(b)]).size-bounds([lookup(a)]).size)
   defs=[...new Set([...preferred,...candidates])].map((n,i)=>[n,n.startsWith('!')?1:-1,.22+.16*Math.floor(i%8/2),simple(nativeKey(n)).replace(/Clavicular head of pectoralis major/i,'Pectoralis major').replace(/Long head of biceps brachii/i,'Biceps brachii').replace(/Acromial part of deltoid/i,'Deltoid')])
  }else if(c.id==='Cubital fossa'){
   defs=[['Median cubital vein',1,.27],['Long head of biceps brachii',-1,.32,'Biceps tendon',3],['Brachial artery',1,.46],['Median nerve',1,.34],['Radial nerve',-1,.26],['Brachioradialis muscle',-1,.59],['Superficial head of pronator teres',1,.61,'Pronator teres'],['Ulnar artery',1,.64],['Radial artery',-1,.65]]
  }else if(c.region)defs=[...c.extra,...c.order].map((n,i)=>[n,0,.26+(i%5)*.092])
+ else if(c.drivers?.length)defs=c.drivers.flatMap((d,i)=>d.keys.map(key=>[key,i%2?1:-1,.28+.09*(i%5),d.label,4]))
+ else if(c.nerve)defs=[[record.name,-1,.35]]
  else if(c.id==='Knee')defs=[['Femur',-1,.265],['Rectus femoris muscle',1,.21,'Rectus femoris',4],['Patella',1,.408],['Lateral meniscus',-1,.49],['Fibula',-1,.676],['Tibia',1,.675],['Anterior cruciate ligament',1,.39,'ACL'],['Posterior cruciate ligament',-1,.38,'PCL'],['Superficial part of tibial collateral ligament',1,.54,'MCL'],['Vastus lateralis muscle',-1,.195],['Vastus medialis muscle',1,.22]]
  else if(c.context)defs=[...c.soft,...c.base].slice(0,9).map((n,i)=>[n,0,[.38,.61,.28,.63,.51][i%5],c.soft.includes(n)&&c.soft.length===1?record.name:simple(n)])
  else defs=[...c.base,...c.mobile,...c.soft,...c.ligs].slice(0,16).map((n,i)=>[n,0,[.26,.38,.64,.47,.58,.35,.54,.37][i%8]])
@@ -223,7 +234,7 @@ function annotate(w,h,W,H,visible,fast){
  }
  for(let [key,side,ry,text,mat] of defs){
   let id=useNames.indexOf(key)+1
-  if(!id)continue
+  if(!id||(c.drivers||c.whole)&&arr.some(a=>a.name===text))continue
   let n=counts[id],sx=xs[id]/n,sy=ys[id]/n*.52+H*ry*.48,best=1e8,bx,by
   if(n<(c.region?2:Math.max(4,W*H*.00001)))continue
   for(let y=Math.floor(H*.13);y<H*.81;y+=d)for(let x=0,p=y*W;x<W;x+=d,p+=d)if(pixels[p]===id&&(!mat||frame.types[p]===mat||key===V.focus)){
@@ -231,9 +242,9 @@ function annotate(w,h,W,H,visible,fast){
    if(score<best){best=score;bx=x;by=y}
   }
   if(bx===undefined)continue
-  if(compact&&!c.whole&&by/r>h*.5&&bx/r>w*.54){if(c.region)side=-1;else continue}
+  if(compact&&!c.whole&&!c.nerve&&!c.drivers&&by/r>h*.5&&bx/r>w*.54){if(c.region)side=-1;else continue}
   let dir=side|| (bx<W*.5?-1:1)
-  if(c.whole)dir=bx<W*.5?-1:1
+  if(c.whole||c.drivers)dir=bx<W*.5?-1:1
   if(arr.filter(a=>a.side===dir).length>=(compact?2:3)){if(c.whole)continue;dir*=-1}
   arr.push({name:text||simple(key),key,x:bx/r,y:by/r,side:dir,hot:key===V.focus})
   if(arr.length>=(compact?4:6))break

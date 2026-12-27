@@ -58,7 +58,8 @@ export function motion(c,act,t,part){
  else if(kind==='Flexion'||kind==='Extension')a=kind==='Flexion'?-deg:deg
  else g=kind==='Abduction'?-deg:id==='Hip'?deg:deg-act.max
  if(!a&&!b&&!g&&!dx&&!dy&&!dz)return
- const m=b&&distal[id]?longAxis(c,b):rotation(b,a,g), isKnee=id==='Knee',isPat=part==='Patella',rigid=mobile.includes(part),lig=ligs.includes(part), pat=rotation(b*.2,a*.58,0)
+ const driven=c.drivers&&c.soft.includes(part),quad=/vastus|rectus femoris/i.test(part)
+ const m=b&&distal[id]?longAxis(c,b):rotation(b,a,g), isKnee=id==='Knee',isPat=isKnee&&part==='Patella',rigid=mobile.includes(part),lig=ligs.includes(part), pat=rotation(b*.2,a*.58,0)
  return (x,y,z,nx,ny,nz,mat)=>{
   let u=x-px,v=y-py,w=z-pz,weight=1
   if(!rigid&&act.caseName!=='Trendelenburg sign'){
@@ -67,15 +68,61 @@ export function motion(c,act,t,part){
    else if(id==='Ankle')weight=clamp((88-y)/44,0,1)
    else weight=clamp((py+18-y)/38,0,1)
   }
+  if(driven)weight=driverWeight(id,part,x,y,z)
   if(isKnee&&part.includes('meniscus'))weight=.94
   const A=isPat?pat:m
   let X=A[0]*u+A[1]*v+A[2]*w,Y=A[3]*u+A[4]*v+A[5]*w,Z=A[6]*u+A[7]*v+A[8]*w
   if(isKnee&&isPat){Y+=9*a/110;Z-=5*a/110+dz}
-  if(isKnee&&!lig&&!rigid&&y>409){
+  if(isKnee&&quad&&y>409){
    const f=clamp((y-409)/21,0,1),gain=clamp((532-y)/77,0,1)
    X=u+(X-u)*(1-f);Y=v+(Y-v)*(1-f)+(pat[4]*v+pat[5]*w-v+9*a/110)*f*gain;Z=w+(Z-w)*(1-f)+(pat[7]*v+pat[8]*w-w-5*a/110)*f*gain-dz*f
    weight=1
   }
   return [x+(X-u+dx)*weight,y+(Y-v+dy)*weight,z+(Z-w+dz)*weight,nx+weight*(A[0]*nx+A[1]*ny+A[2]*nz-nx),ny+weight*(A[3]*nx+A[4]*ny+A[5]*nz-ny),nz+weight*(A[6]*nx+A[7]*ny+A[8]*nz-nz)]
  }
+}
+
+// Blend fixed and moving attachment regions in anatomical space.
+// This illustrates tendon travel rather than solving muscle force or wrapping.
+function driverWeight(id,n,x,y,z){
+ let w
+ switch(id){
+ case 'Knee':
+  if(/gastrocnemius/i.test(n))w=(478-y)/84
+  else if(/popliteus/i.test(n))w=(x+112)/48
+  else w=(559-y)/142
+  break
+ case 'Hip':
+  if(/piriformis|gemellus|obturator|quadratus femoris/i.test(n))w=(-x-57)/53
+  else if(/gluteus (minimus|medius)/i.test(n))w=(961-y)/110
+  else if(/psoas|iliacus/i.test(n))w=(928-y)/129
+  else if(/gluteus maximus/i.test(n))w=((918-y)+(-x-60)*.65)/156
+  else w=(866-y)/171
+  break
+ case 'Shoulder':
+  if(/deltoid|biceps|triceps|coracobrachialis/i.test(n))w=(1398-y)/115
+  else if(/subscapularis|teres major|latissimus/i.test(n))w=(z+79)/59
+  else w=(-x-111)/65
+  break
+ case 'Elbow':
+  w=/triceps/i.test(n)?(1202-y)/96:/brachioradialis/i.test(n)?(1170-y)/130:(1184-y)/118
+  break
+ case 'Wrist':w=(939-y)/121;break
+ case 'Ankle':w=(180-y)/125;break
+ case 'Sternoclavicular':case 'Acromioclavicular':
+  if(/serratus/i.test(n))w=(-z+22)/101
+  else if(/pectoralis|subclavius/i.test(n))w=(y-1300)/86
+  else if(/levator/i.test(n))w=(1489-y)/92
+  else w=(-x-13)/98
+  break
+ case 'Temporomandibular':
+  if(/posterior belly|intermediate tendon/i.test(n))return 0
+  if(/hyoid|digastric/i.test(n))w=(z-36)/30
+  else if(/lateral pterygoid/i.test(n))w=(-x-23)/26
+  else w=(1596-y)/65
+  break
+ default:return 0
+ }
+ w=clamp(w,0,1)
+ return w*w*(3-2*w)
 }
