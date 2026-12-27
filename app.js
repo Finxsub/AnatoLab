@@ -1,10 +1,10 @@
-import {modelButtons,scrollButtons} from './vertical.js'
-import {comparison} from './compare.js?v=5'
+import {modelButtons,scrollButtons} from './vertical.js?v=6'
+import {comparison} from './compare.js?v=6'
 import {nerves} from './nerves.js'
 import {install,motionScene,viva} from './movers.js'
-import {whole,templates,regions,systemNames} from './regions.js'
+import {whole,templates,regions,systemNames,full} from './regions.js'
 import {joints,spaces} from './study.js'
-import {V,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds,panVertical} from './viewer.js?v=4'
+import {V,cameraState,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds,panVertical} from './viewer.js?v=6'
 import {clamp} from './render.js'
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const [bones,muscles,bm,mm,practice]=await Promise.all(['bones','muscles','bone-mesh','muscle-mesh','practice'].map(s=>fetch(s+'.json').then(r=>r.json())))
@@ -14,7 +14,7 @@ const library={Bones:bones,Muscles:muscles,Joints:joints,Spaces:spaces,Nerves:ne
 for(const [type,records] of Object.entries(library))for(let a of records){a.type=type;a.id=all.length;all.push(a);map[a.name]=a}
 const glyphs={},icon=(n)=>glyphs[n]??=lucide.createElement(lucide.icons[n.replace(/(^|-)(\w)/g,(m,d,l)=>l.toUpperCase())]||lucide.icons.Circle).outerHTML.replace('<svg ','<svg class="lucide" ')
 lucide.createIcons()
-const btn=(act,txt,cl='',val='',title='')=>'<button class="'+cl+'" data-act="'+act+'" data-val="'+val+'" '+(title?'title="'+title+'"':'')+'>'+txt+'</button>'
+const btn=(act,txt,cl='',val='',title='')=>'<button type="button" class="'+cl+'" data-act="'+act+'" data-val="'+val+'" '+(title?'title="'+title+'"':'')+'>'+txt+'</button>'
 const ib=(act,i,t,val='')=>btn(act,icon(i),'icon',val,t)
 const tip=t=>'<div class="tip"><h4>'+icon('lightbulb')+'Memory trick</h4><p>'+t+'</p></div>'
 const pill=(t,i='shapes')=>'<div class="pill">'+icon(i)+t+'</div>'
@@ -36,14 +36,19 @@ function setInfo(html){
  info.innerHTML=html
  const heading=info.firstElementChild
  heading.classList.add('studyHeading')
- heading.lastElementChild.before(infoScroll)
+ if(heading.classList.contains('layerTitle'))heading.append(infoScroll)
+ else heading.lastElementChild.before(infoScroll)
 }
 const mobile=()=>matchMedia('(max-width:1000px)').matches
 function toast(text){clearTimeout(toastTimer);$('#toast').textContent=text;toastTimer=setTimeout(()=>$('#toast').textContent='',2100)}
 function progress(){
- let f=Math.round(100*done.size/all.length)
- $('#progress').innerHTML=btn('progress','<span class="row" style="gap:8px">'+icon('chart-no-axes-column')+'<span>Study progress</span></span><b>'+f+'%</b>','spread')+'<div class="meter"><div style="width:'+f+'%"></div></div>'
- $('#progress').append(listScroll)
+ const el=$('#progress'),value=Math.round(100*done.size/all.length)+'%'
+ if(!el.childElementCount){
+  el.innerHTML=btn('progress','Progress<b></b>','spread','','Study progress')+'<div class="meter"><div></div></div>'
+  el.append(listScroll)
+ }
+ el.querySelector('b').textContent=value
+ el.querySelector('.meter div').style.width=value
 }
 const symbols={Bones:'bone',Muscles:'biceps-flexed',Joints:'waypoints',Spaces:'scan',Nerves:'network'}
 function updateSelection(selection){
@@ -68,61 +73,153 @@ $('#list').addEventListener('change',e=>{
  compare.check(all[box.dataset.select],box.checked)
 })
 function side(scroll=false){
- $('#categories').innerHTML=btn('whole',icon('person-standing')+'Whole body'+icon('box'),'allbody '+(rec.whole&&!browsing?'chosen':''))+Object.keys(library).map(k=>btn('category',icon(symbols[k])+k,k===category&&(!rec.whole||browsing)?'chosen':'',k)).join('')
- const entry=(a,big=false)=>{
-  const available=compare.available(a)
-  const check='<label class="selectBox" title="'+(available?'Select '+a.name:'No individual 3D model')+'"><input type="checkbox" data-select="'+a.id+'" aria-label="Select '+a.name+'" '+(available?'':'disabled ')+(compare.checked(a)?'checked':'')+'></label>'
-  return '<div class="libraryEntry">'+check+btn('goto',(big?'<img src="img/'+a.name.split(' ')[0]+'.png" alt="">':'')+'<span>'+a.name+'</span>'+(rec===a?icon('chevron-right'):done.has(a.id)?icon('check'):''),'entry '+(big?'big ':'')+(rec===a?'active':''),a.id)+'</div>'
+ const tabs=$('#categories'),ls=$('#list')
+ if(!tabs.childElementCount){
+  tabs.innerHTML=btn('whole','Body','allbody','','Whole body')+Object.keys(library).map(k=>btn('category',k,'',k)).join('')
+  ls.addEventListener('toggle',({target})=>{
+   if(!target.matches('details')||!ls.contains(target))return
+   const key=target.dataset.group
+   if(target.open)opened.add(key)
+   else opened.delete(key)
+  },true)
  }
- let out='',ls=$('#list'),old=ls.scrollTop
- for(let r of ['Upper limb','Lower limb','Head & neck','Trunk']){
-  let items=library[category].filter(x=>x.region===r)
-  if(!items.length)continue
-  out+='<div class="region">'+r+'</div>'
-  if(category==='Joints')out+=items.filter(x=>!x.name.includes('clavicular')).map(x=>entry(x,true)).join('')+(r==='Upper limb'?'<div class="more">'+btn('toggleGroup',(opened.has('girdle')?'Hide':'More')+' shoulder girdle joints'+icon(opened.has('girdle')?'chevron-up':'chevron-down'),'group','girdle')+(opened.has('girdle')?items.filter(x=>x.name.includes('clavicular')).map(x=>entry(x,true)).join(''):'')+'</div>':'')
-  else if(category==='Spaces')out+=items.map(x=>entry(x)).join('')
-  else for(let g of groups(items.map(x=>x.group))){
-   let arr=items.filter(x=>x.group===g),open=opened.has(g)
-   out+=btn('toggleGroup','<span>'+g+'</span><small>'+arr.length+'</small>'+icon(open?'chevron-up':'chevron-down'),'group',g)+(open?'<div class="sub">'+arr.map(x=>entry(x)).join('')+'</div>':'')
+ const selected=rec.whole&&!browsing?'':category
+ for(const button of tabs.children)button.classList.toggle('chosen',button.dataset.val===selected)
+
+ // Retain the library while studying individual topics, including focus,
+ // open sections and scroll position. Only rebuild when changing categories.
+ const changed=ls.dataset.category!==category
+ if(changed){
+  const entry=a=>{
+   const available=compare.available(a)
+   const check='<label class="selectBox" title="'+(available?'Select '+a.name:'No individual 3D model')+'"><input type="checkbox" data-select="'+a.id+'" aria-label="Select '+a.name+'" '+(available?'':'disabled ')+(compare.checked(a)?'checked':'')+'></label>'
+   const thumb=category==='Joints'?'<img src="img/'+a.name.split(' ')[0]+'.png" alt="">':''
+   return '<div class="libraryEntry">'+check+btn('goto',thumb+'<span>'+a.name+'</span>','entry',a.id)+'</div>'
   }
+  const section=(key,label,content,region=false)=>{
+   const open=opened.has(key)||(region&&key===initial)
+   return '<details class="'+(region?'libRegion':'libGroup')+'" data-group="'+key+'" '+(open?'open':'')+'><summary data-val="'+key+'">'+label+icon('chevron-down')+'</summary><div>'+content+'</div></details>'
+  }
+  const regions=['Upper limb','Lower limb','Head & neck','Trunk']
+  const initial=category+' · '+(!browsing&&rec.region?rec.region:regions[0])
+  let out=''
+  for(const region of regions){
+   const items=library[category].filter(x=>x.region===region)
+   if(!items.length)continue
+   let content=''
+   if(category==='Joints'){
+    const girdle=items.filter(a=>a.name.includes('clavicular'))
+    content=items.filter(a=>!girdle.includes(a)).map(entry).join('')
+    if(girdle.length)content+=section('girdle','Shoulder girdle',girdle.map(entry).join(''))
+   }else if(category==='Spaces')content=items.map(entry).join('')
+   else for(const g of groups(items.map(x=>x.group))){
+    content+=section(g,g,items.filter(a=>a.group===g).map(entry).join(''))
+   }
+   out+=section(category+' · '+region,region,content,true)
+  }
+  ls.dataset.category=category
+  ls.innerHTML=out
+  ls.scrollTop=0
  }
- ls.innerHTML=out;ls.scrollTop=scroll?0:old
- if(scroll&&$('#list .active')){
- let a=$('#list .active').getBoundingClientRect(),p=ls.getBoundingClientRect()
- if(a.bottom>p.bottom-1)ls.scrollTop=a.bottom-p.bottom+14
+ const active=ls.querySelector('.entry[data-val="'+rec.id+'"]')
+ for(const button of ls.querySelectorAll('.entry')){
+  button.classList.toggle('active',button===active)
+  if(button===active)button.setAttribute('aria-current','true')
+  else button.removeAttribute('aria-current')
+  button.classList.toggle('reviewed',done.has(+button.dataset.val))
+ }
+ if(scroll&&active&&!browsing){
+  for(let node=active.closest('details');node;node=node.parentElement.closest('details'))node.open=true
+  const a=active.getBoundingClientRect(),p=ls.getBoundingClientRect()
+  if(a.bottom>p.bottom||a.top<p.top)ls.scrollTop+=a.top-p.top-ls.clientHeight*.32
  }
  progress()
 }
-function choose(r,remember=true){
+// The study panel is part of the current atlas session. Keep a small
+// navigation history of camera and controls, never copies of the meshes.
+function currentTopic(){
+ const {c,mode,t,solo,layer,hidden,guide,labels}=V
+ return {rec,category,browsing,tab,expanded,isolated,scroll:info.scrollTop,
+  openSections:[...info.querySelectorAll('details')].map(d=>d.open),
+  view:{...cameraState(),c:c.whole?full(c.system,c.zone):c,mode,t,solo,labels,guide,layer:{...layer},hidden:new Set(hidden)}}
+}
+function revealModel(){
+ if(window.innerWidth<=720&&$('#stage').getBoundingClientRect().bottom<window.innerHeight*.42){
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+}
+function choose(r,remember=true,fromStudy=false,previous=null){
  if(!r)return
  compare.showAtlas()
- if(remember&&rec!==r){prior.push(rec);if(prior.length>30)prior.shift()}
- stop();closePop();modal.close();body.classList.remove('drawer');$('.diagram')?.remove()
- $('#part').innerHTML='';V.marker='';V.focus='';expanded=false;isolated=null;rec=r;browsing=false;category=r.type;tab=0
- if(r.group)opened.add(r.group)
- if(r.name.includes('clavicular'))opened.add('girdle')
- side(true);V.solo=false;V.pin='';info.scrollTop=0
- if(r.boundaries&&!templates[r.name]){V.record=r;V.loading=true;$('#viewport').style.opacity=0;$('#busy').style.display='none';diagram(r)}
- else{stageControls(true);build(modelFor(rec),r);controls()}
+ closePop()
+ if(modal.open)modal.close()
+ body.classList.remove('drawer')
+ if(remember&&r===rec){
+  if(browsing){browsing=false;category=r.type;side(true)}
+  revealModel()
+  return
+ }
+ const camera=fromStudy?cameraState():null
+ if(remember&&V.c){prior.push(currentTopic());if(prior.length>30)prior.shift()}
+ stop()
+ $('#part').replaceChildren()
+ V.marker='';V.focus='';V.pin=''
+ rec=r
+ expanded=previous?.expanded??false
+ isolated=previous?.isolated??null
+ tab=previous?.tab??0
+ browsing=previous?.browsing??fromStudy
+ category=previous?.category??(fromStudy?category:r.type)
+ side(!fromStudy)
+ if(r.boundaries&&!templates[r.name]){
+  V.record=r;V.loading=true;stageControls(false);$('#busy').style.display='none';diagram(r)
+ }else{
+  stageControls(true)
+  if(previous){
+   Object.assign(V,previous.view)
+   build(V.c,r,true)
+   V.guide=previous.view.guide
+   V.update()
+  }else build(modelFor(r),r,false,camera)
+  controls()
+ }
  panel()
- if(mobile()&&window.innerWidth<=720)window.scrollTo(0,0)
+ if(previous)info.querySelectorAll('details').forEach((d,i)=>d.open=previous.openSections[i]??false)
+ info.scrollTop=previous?.scroll??0
+ revealModel()
 }
 function bodyPanel(){
- const c=V.c
- const layers=['columns-2','biceps-flexed','bone','network','activity','unplug']
- const zones=['person-standing','scan-face','hand','heart-pulse','torus','footprints']
- const controls=(action,names,icons,selected)=>'<div class="optionsGrid '+action+'Grid">'+names.map((name,i)=>
-  '<button data-act="'+action+'" data-val="'+(action==='system'?i:name)+'" aria-pressed="'+(name===selected)+'">'+icon(icons[i])+name+'</button>'
- ).join('')+'</div>'
- const captions=['Right muscles · Left skeleton','Select a muscle to see its attachments.','Select a bone to study its right side.','Select a gold nerve to isolate it.','Red arteries · Blue veins','Peripheral nerves without the skeleton.']
- const showNerves=c.system===3||c.system===5
- let html='<div class="titleline"><h1>Whole body</h1>'+ib('help','circle-help','Atlas guide')+'</div>'
- html+='<h3 class="eyebrow sectiontitle">Layers</h3>'+controls('system',systemNames,layers,systemNames[c.system])
- html+='<p class="systemCaption">'+captions[c.system]+'</p>'
- html+='<h3 class="eyebrow sectiontitle">Region</h3>'+controls('zone',Object.keys(regions),zones,c.zone)
- html+='<h3 class="eyebrow sectiontitle">'+(showNerves?'Nerves':'Quick study')+'</h3>'
- html+='<div class="quickStudy">'+list(showNerves?nerves:['Shoulder joint','Hip joint','Knee joint','Cubital fossa'].map(n=>map[n]))+'</div>'
- setInfo(html)
+ const {system,zone}=V.c
+ const showNerves=system===3||system===5
+ if(!info.querySelector('.systemGrid')){
+  const layers=['columns-2','biceps-flexed','bone','network','activity','unplug']
+  const captions=['Right muscles · Left skeleton','Muscles on both sides','Bones on both sides','Nerves with skeleton','Red arteries · Blue veins','Peripheral nerves without skeleton']
+  const zones=['person-standing','scan-face','hand','heart-pulse','torus','footprints']
+  const controls=(action,names,icons)=>'<div class="optionsGrid '+action+'Grid">'+names.map((name,i)=>
+   '<button data-act="'+action+'" data-val="'+(action==='system'?i:name)+'" title="'+(action==='system'?captions[i]:name)+'">'+icon(icons[i])+'<span>'+name+'</span></button>'
+  ).join('')+'</div>'
+  setInfo('<div class="titleline layerTitle"><h1>Layers</h1></div>'+
+   controls('system',systemNames,layers)+
+   '<details class="regionPicker" name="atlasOptions"><summary>Region<span></span>'+icon('chevron-down')+'</summary>'+
+   controls('zone',Object.keys(regions),zones)+'</details>'+
+   '<details class="studyLinks" name="atlasOptions"><summary><span></span>'+icon('chevron-down')+'</summary><div class="quickStudy"></div></details>')
+ }
+ // Keep the controls in place as the camera or visible layers change.
+ for(const el of info.querySelectorAll('[data-act=system],[data-act=zone]')){
+  const active=el.dataset.act==='system'?+el.dataset.val===system:el.dataset.val===zone
+  el.setAttribute('aria-pressed',active)
+ }
+ const picker=info.querySelector('.regionPicker')
+ picker.querySelector('summary span').textContent=zone
+ if(picker.open){
+  picker.open=false
+  picker.querySelector('summary').focus({preventScroll:true})
+ }
+ const links=info.querySelector('.studyLinks'),heading=showNerves?'Nerves':'Quick study'
+ if(links.querySelector('summary span').textContent!==heading){
+  links.querySelector('summary span').textContent=heading
+  links.querySelector('.quickStudy').innerHTML=list(showNerves?nerves:['Shoulder joint','Hip joint','Knee joint','Cubital fossa'].map(n=>map[n]))
+ }
 }
 const drafts=new Map()
 let expanded=false,isolated=null
@@ -149,19 +246,25 @@ function must(a){
  more=[['Relations',a.overview],...a.boundaries,['Contents',a.contents],['Clinical',a.clinical]]
  }
  if(!a.isNerve)more.push(['Recall',a.tip])
- let seen=new Set()
+ const seen=new Set()
+ let rowsShown=0
  const renderRows=items=>items.map(([title,t])=>{
   const parts=splitFacts(t).filter(v=>!seen.has(v)&&seen.add(v))
-  return parts.length?'<li><b>'+title+'</b> '+parts.join('<br>')+'</li>':''
+  if(!parts.length)return ''
+  const text=parts.join('<br>')
+  if(!rowsShown++)return '<div class="leadFact"><strong>'+title+'</strong><p>'+text+'</p></div>'
+  return '<details class="factRow" name="keyFact"><summary>'+title+icon('chevron-down')+'</summary><p>'+text+'</p></details>'
  }).join('')
  const short=renderRows(rows),detail=renderRows(more)
- return '<div class="revhead"><strong>Short answer</strong>'+btn('detail',(expanded?'Less':'More')+icon(expanded?'chevron-up':'chevron-down'),'detailToggle')+'</div><ul class="facts">'+short+(expanded?detail:'')+'</ul>'+(expanded&&a.origin?relatedMotion(a):'')+'<details class="notes"><summary>'+icon('pencil')+'Write from memory'+icon('chevron-down')+'</summary><textarea id="written" aria-label="My answer" placeholder="Write the points you remember…"></textarea><small id="noteState">Saved on this browser only</small></details>'
+ return '<div class="keyFacts">'+short+'</div>'+
+  (detail?'<button class="detailToggle" data-act="detail">More</button><div class="extraFacts">'+detail+(a.origin?relatedMotion(a):'')+'</div>':'')+
+  '<details class="notes"><summary>'+icon('pencil')+'Write from memory'+icon('chevron-down')+'</summary><textarea id="written" aria-label="My answer" placeholder="Write the points you remember…"></textarea><small id="noteState">Saved on this browser only</small></details>'
 }
 function driverList(){
  const m=rec.movements[V.mode]
  if(!m)return ''
  let html='<section class="drivers"><div class="revhead"><strong>'+m.name+'</strong>'+btn('jointOnly','Joint close-up','textlink')+'</div>'
- if(m.drivers.length)html+='<small>Select one muscle to isolate it. Pause for labels.</small><div class="choices">'+btn('isolate','All',isolated===null?'on':'','all')+m.drivers.map((d,i)=>btn('isolate',d.label,i===isolated?'on':'',i)).join('')+'</div>'
+ if(m.drivers.length)html+='<div class="choices" aria-label="Isolate a muscle">'+btn('isolate','All',isolated===null?'on':'','all')+m.drivers.map((d,i)=>btn('isolate',d.label,i===isolated?'on':'',i)).join('')+'</div>'
  if(isolated!==null){
  let a=map[m.drivers[isolated].name]
  html+=btn('goto',a.nerve+icon('chevron-right'),'listbtn',a.id)
@@ -171,15 +274,37 @@ function driverList(){
 function panel(){
  if(rec.whole)return bodyPanel()
  let a=rec,j=a.movements,b=a.landmarks,m=a.origin,s=a.boundaries,tabs=['Must know',...(j?['Movements','Ligaments']:b?['Landmarks','Clinical']:m?['Function','Group']:s?['Boundaries','Contents']:['Course','Supply'])]
- let html='<div class="spread"><div class="crumb"><span>'+a.type+'</span>'+icon('chevron-right')+a.region+'</div>'+(prior.length?ib('back','arrow-left','Back to previous topic'):'')+'</div><div class="titleline"><h1>'+a.name+'</h1>'+btn('save',icon('bookmark'),'icon '+(saved.has(a.id)?'marked':''),'',saved.has(a.id)?'Remove bookmark':'Save structure')+'</div><div class="latin">'+(a.latin?'<em>'+a.latin+'</em>':a.group)+'</div><div class="tabs">'+tabs.map((t,i)=>btn('tab',t,i===tab?'active':'',i)).join('')+'</div><div class="fade">'
+ const changed=info.dataset.record!==String(a.id)||!info.querySelector('.studyBody')
+ if(changed){
+  const back=prior.length?ib('back','arrow-left','Back to previous topic'):''
+  const save=ib('save','bookmark',saved.has(a.id)?'Remove bookmark':'Save structure')
+  const header='<div class="spread topicBar"><div class="crumb">'+back+'<span>'+a.type+'</span></div>'+save+'</div>'+
+   '<div class="titleline"><h1>'+a.name+'</h1></div><div class="latin">'+(a.latin?'<em>'+a.latin+'</em>':a.group)+' · '+a.region+'</div>'
+  setInfo(header+'<div class="tabs">'+tabs.map((t,i)=>btn('tab',t,'',i)).join('')+'</div><div class="studyBody"></div>'+
+   '<div class="footact">'+btn('test',icon('circle-help')+'Quiz me','secondary')+btn('learn','','secondary checkrow')+'</div>')
+  info.dataset.record=a.id
+  info.querySelector('[data-act=save]').classList.toggle('marked',saved.has(a.id))
+ }
+ for(const el of info.querySelectorAll('.tabs button')){
+  const active=+el.dataset.val===tab
+  el.classList.toggle('active',active)
+  el.setAttribute('aria-pressed',active)
+ }
+ const reviewed=done.has(a.id),learn=info.querySelector('.checkrow')
+ learn.classList.toggle('done',reviewed)
+ learn.setAttribute('aria-pressed',reviewed)
+ learn.innerHTML=icon(reviewed?'circle-check-big':'circle')+(reviewed?'Reviewed':'Mark reviewed')
+ const content=info.querySelector('.studyBody')
+ const refresh=changed||content.dataset.tab!==String(tab)
+ // Reuse open facts, typed notes and focus while toggling controls.
+ if(!refresh&&!tab)return toggleFacts(content)
+ let html=''
  if(!tab){
- if(a.isNerve)html+=btn('solo',icon('scan')+(V.solo?'Show bones':'Isolate nerve'),'secondary full')
- if(m&&a.keys.length)html+='<div class="pinGuide">'+btn('pin','<i></i>Origin','origin',0)+btn('pin','<i></i>Insertion','insertion',1)+'</div>'
  if(m&&!a.keys.length)html+='<small>Regional reference only</small>'
  html+=must(a)
  if(s&&templates[a.name])html+='<div class="legend"><span>Nerve</span><span>Artery</span><span>Vein</span></div><small>'+(templates[a.name].notes||'Selected structures shown.')+'</small>'
  }else if(j){
- if(tab===1)html+=(V.c.drivers?driverList():'')+'<div class="stack">'+j.map((o,i)=>btn('motion',icon('circle-play')+o.name+icon('chevron-right'),'listbtn '+(i===V.mode&&V.c.drivers?'on':''),i)).join('')+'</div><h3 class="sectiontitle">Clinical cases</h3>'+a.cases.map((c,i)=>btn('motion',icon('circle-play')+c.name,'listbtn '+(V.mode===-1-i?'on':''),-i-1)+(V.mode===-1-i?factList(splitFacts(c.text)):'')).join('')
+ if(tab===1)html+=(V.c.drivers?driverList():'')+'<div class="stack">'+j.map((o,i)=>btn('motion',icon('circle-play')+o.name+icon('chevron-right'),'listbtn '+(i===V.mode&&V.c.drivers?'on':''),i)).join('')+'</div><details '+(V.mode<0?'open':'')+'><summary>Clinical cases'+icon('chevron-down')+'</summary>'+a.cases.map((c,i)=>btn('motion',icon('circle-play')+c.name,'listbtn '+(V.mode===-1-i?'on':''),-i-1)+(V.mode===-1-i?factList(splitFacts(c.text)):'')).join('')+'</details>'
  else html+=a.ligaments.map(([n,t],i)=>details(n,t,'link-2',ligMap[a.name]?.[i]?.length?btn('highlight',icon('focus')+'Show on model','textlink',i):'')).join('')+factList(splitFacts(a.support))
  }else if(b){
  html+=tab===1?b.map(({name,description},i)=>details(name,description,a.points[name]?'map-pin':'book-open','',''+i)).join(''):factList(splitFacts(a.clinical))
@@ -189,12 +314,15 @@ function panel(){
  }else if(a.isNerve){
  html+=tab===1?factList(a.route.split(' → '))+'<small>Selected nerve segment shown. Fine branches and some continuations are omitted.</small>':factList([a.motor,a.area,a.clinical])+list(muscles.filter(x=>x.nerve.toLowerCase().includes(a.name.toLowerCase())))
  }else{
- if(tab===1)html+=a.boundaries.map(([n,t])=>block(n,t)).join('')
+ if(tab===1)html+=a.boundaries.map(([n,t])=>details(n,t)).join('')
  else html+=factList(splitFacts(a.contents))+(templates[a.name]?'<div class="region">Explore structures</div>'+V.c.order.map((n,i)=>btn('inspect',icon('focus')+(a.name==='Cubital fossa'&&n==='Long head of biceps brachii'?'Biceps brachii and tendon':n),'listbtn',i)).join(''):'')
  }
- if(s)html+=btn('recallmap',icon('layers-2')+'Recall diagram','secondary full')
- html+='<div class="footact">'+btn('test',icon('circle-help')+'Quiz me','secondary')+btn('learn',icon(done.has(a.id)?'circle-check-big':'circle')+(done.has(a.id)?'Reviewed':'Mark reviewed'),'secondary checkrow '+(done.has(a.id)?'done':''))+'</div></div>'
- setInfo(html)
+ if(s&&!templates[a.name])html+=btn('recallmap',icon('layers-2')+'Recall diagram','secondary full')
+ content.innerHTML=html
+ content.dataset.tab=tab
+ if(refresh&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  content.animate([{opacity:.45,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:160,easing:'ease-out'})
+ if(!tab)toggleFacts(content)
  const written=$('#written')
  if(written){
  const key='anatolab.answer.'+a.name
@@ -204,6 +332,13 @@ function panel(){
  }
  if(b&&tab===1)$$('#info details').forEach((el,i)=>el.ontoggle=()=>{if(el.open&&a.points[b[i].name]){V.marker=b[i].name;V.labels=true;labelButton();focusPoint(a.points[b[i].name]);render()}})
 }
+function toggleFacts(content){
+ const toggleDetail=content.querySelector('.detailToggle')
+ if(!toggleDetail)return
+ toggleDetail.setAttribute('aria-expanded',expanded)
+ toggleDetail.innerHTML=(expanded?'Less':'More')+icon(expanded?'chevron-up':'chevron-down')
+ content.querySelector('.extraFacts').hidden=!expanded
+}
 function relatedMotion(a){
  let js=joints.filter(j=>j.movements.some(m=>m.drivers.some(d=>d.name===a.name)))
  return js.length?'<div class="region">Related joint motions</div>'+list(js):''
@@ -212,7 +347,14 @@ function stageControls(show){
  for(let s of ['#viewport','#topleft','#topright','#rail','#player'])$(s).hidden=!show
 }
 function labelButton(){$('#labelToggle').setAttribute('aria-pressed',V.labels)}
-V.update=()=>{$('#view').innerHTML=icon('box')+V.view+icon('chevron-down');labelButton()}
+V.update=()=>{
+ const view=$('#view')
+ if(view.dataset.angle!==V.view){
+  view.dataset.angle=V.view
+  view.innerHTML=V.view+icon('chevron-down')
+ }
+ labelButton()
+}
 V.pick=(n)=>{
  if(V.guide){V.guide=null;V.hidden.clear()}
  V.pin='';const box=$('#part')
@@ -240,11 +382,17 @@ function layers(){
  pop('<div class="region">Visible layers</div>'+keys.map(k=>opt('layer',k,k,V.layer[k])).join('')+(V.hidden.size?opt('unhide','Restore hidden ('+V.hidden.size+')'):'')+opt('restore','Reset layers'),'right:68px;bottom:120px')
 }
 function controls(){
+ $('#stage').classList.toggle('overview',!!rec.whole)
  labelButton()
+ if(rec.whole&&player.querySelector('[data-act=bodymenu]')){
+  player.querySelector('[data-act=bodymenu] span').textContent=systemNames[V.c.system]
+  player.querySelector('[data-act=zones] span').textContent=V.c.zone
+  return
+ }
  player.className=''
  if(rec.whole||V.c.context||V.c.region){
-  let center=rec.whole?btn('bodymenu',icon('layers')+systemNames[V.c.system]+icon('chevron-down'),'action'):V.c.context?btn('solo',icon(V.solo?'layers':'focus')+(V.solo?'Show bones':V.c.nerve?'Solo nerve':'Solo muscle'),'action '+(V.solo?'marked':'')):btn('layers',icon('layers')+'Layers','action')
-  let right=rec.whole?btn('zones',V.c.zone+icon('chevron-down'),'action'):V.c.nerve?btn('test','Quiz me','action'):V.c.context?btn('pin','<i></i>Origin','origin',0)+btn('pin','<i></i>Insertion','insertion',1):btn('recallmap',icon('brain')+'Recall','action')
+  let center=rec.whole?btn('bodymenu',icon('layers')+'<span>'+systemNames[V.c.system]+'</span>'+icon('chevron-down'),'action'):V.c.context?btn('solo',icon(V.solo?'layers':'focus')+(V.solo?'Show bones':V.c.nerve?'Solo nerve':'Solo muscle'),'action '+(V.solo?'marked':'')):btn('layers',icon('layers')+'Layers','action')
+  let right=rec.whole?btn('zones','<span>'+V.c.zone+'</span>'+icon('chevron-down'),'action'):V.c.nerve?btn('test','Quiz me','action'):V.c.context?btn('pin','<i></i>Origin','origin',0)+btn('pin','<i></i>Insertion','insertion',1):btn('recallmap',icon('brain')+'Recall','action')
   player.className='compactPlayer'
   player.innerHTML=btn('spin',icon(V.playing?'pause':'rotate-3d'),'play spin','','Rotate model')+center+'<div class="divider"></div>'+right
   return
@@ -254,10 +402,10 @@ function controls(){
   player.innerHTML=btn('play',icon(V.playing?'pause':'play'),'play','',V.playing?'Pause movement':'Play movement')+btn('actions',a+icon('chevron-down'),'action')+'<input id="scrub" type="range" aria-label="Movement position" min="0" max="1000" value="0"><span class="angle"></span>'+btn('speed',V.speed+'×','speed','','Change speed')
   $('#scrub').oninput=e=>{stop()
   if(V.mode>=0&&!V.c.drivers){
-   isolated=null;tab=1;V.pick('');build(motionScene(modelFor(rec),rec.movements[V.mode]),rec);panel()
+   isolated=null;tab=1;V.pick('');build(motionScene(modelFor(rec),rec.movements[V.mode]),rec,true);panel()
   }
   V.t=e.target.value/1000;sync();render(true)};sync()
- }else player.innerHTML=btn('spin',icon(V.playing?'pause':'rotate-3d')+(V.playing?'Pause':'Rotate'),'secondary')+'<span class="hint">'+icon('move')+'Drag to rotate</span><span class="hint">'+icon('zoom-in')+'Scroll to zoom</span>'
+ }else {player.className='compactPlayer rotateOnly';player.innerHTML=btn('spin',icon(V.playing?'pause':'rotate-3d'),'play spin','','Rotate model')}
 }
 function sync(){
  if(!$('#scrub'))return
@@ -265,11 +413,24 @@ function sync(){
  if((m?.name==='Extension'&&['Knee','Elbow'].includes(V.c.id))||m?.name==='Adduction'&&V.c.id==='Shoulder'||m?.name==='Elevation'&&V.c.id==='Temporomandibular')d=m.max-d
  $('#scrub').value=V.t*1000;$('#scrub').style.setProperty('--v',V.t*100+'%');$('.angle').textContent=Math.round(d)+(m?'°':'%')
 }
-function stop(){if(V.playing)render();V.playing=false;cancelAnimationFrame(playingFrame);let b=$('.play');if(b){b.innerHTML=icon('play');b.title=rec.movements?'Play movement':'Rotate model'}if($('[data-act=spin]'))$('[data-act=spin]').innerHTML=icon('rotate-3d')+(player.className?'':'Rotate')}
+function stop(){
+ if(!V.playing)return
+ V.playing=false
+ cancelAnimationFrame(playingFrame)
+ const button=player.querySelector('.play')
+ if(button){
+  button.innerHTML=icon(rec.movements?'play':'rotate-3d')
+  button.title=rec.movements?'Play movement':'Rotate model'
+ }
+ render()
+}
 function play(){
  if(!V.playing&&rec.movements&&V.mode>=0&&!V.c.drivers)return move(V.mode,true)
  if(V.playing){stop();render();return}
- let start=performance.now(),phase=Math.acos(1-2*V.t);V.playing=true;controls()
+ let start=performance.now(),phase=Math.acos(1-2*V.t)
+ V.playing=true
+ const button=player.querySelector('.play')
+ if(button){button.innerHTML=icon('pause');button.title='Pause'}
  function animate(now){
   if(!V.playing)return
   const elapsed=Math.min(150,now-start);start=now
@@ -283,9 +444,9 @@ function move(i,keep=false){
  if(i>=0){
   let pos=keep?V.t:0
   stop();closePop();V.pick('');isolated=null;tab=1
-  build(motionScene(modelFor(rec),rec.movements[i]),rec)
+  build(motionScene(modelFor(rec),rec.movements[i]),rec,false,V.view==='Free view'||V.zoom!==1||V.x||V.y?cameraState():null)
   V.mode=i;V.t=pos;panel();controls();info.scrollTop=0
-  if(mobile())window.scrollTo(0,0)
+  revealModel()
   play();return
  }
  build(modelFor(rec),rec)
@@ -322,42 +483,51 @@ function edge(i){
 }
 const actions={
  detail:()=>{expanded=!expanded;panel()},
- jointOnly:()=>{choose(rec,false);tab=1;panel()},
+ jointOnly:()=>{
+  stop();V.pick('');isolated=null
+  build(modelFor(rec),rec,true)
+  panel();controls()
+  revealModel()
+ },
  isolate:i=>{
   isolated=i==='all'?null:+i;V.pick('');V.hidden.clear();V.layer.Muscles=true
   const c=motionScene(modelFor(rec),rec.movements[V.mode],isolated)
   build(c,rec,true);panel();render()
-  if(mobile())window.scrollTo(0,0)
+  revealModel()
  },
  atlas:()=>choose(whole),whole:()=>choose(whole),
  soloTarget:id=>{choose(all[id]);actions.solo()},
- solo:()=>{V.solo=!V.solo;V.layer['Context bones']=!V.solo;V.hidden.clear();V.pick('');controls();if(rec.isNerve){panel();if(mobile())window.scrollTo(0,0)}render()},
+ solo:()=>{V.solo=!V.solo;V.layer['Context bones']=!V.solo;V.hidden.clear();V.pick('');controls();render()},
  pin:i=>{
   if(!V.c.pins)return
   stop();V.labels=true;labelButton();V.c.soft.forEach(n=>V.hidden.delete(n))
   let name=+i?'Insertion':'Origin',pt=V.c.pins[i]
-  V.pin=name;V.focus='';revealPin(pt[0]);if(mobile())window.scrollTo(0,0)
+  V.pin=name;V.focus='';revealPin(pt[0]);revealModel()
   $('#part').innerHTML='<div class="pinInfo"><strong class="'+name.toLowerCase()+'">'+name+' · '+(pt[1]?'Atlas site':'Approximate site')+'</strong><div>'+(+i?rec.insertion:rec.origin)+'</div></div>'+ib('deselect','x','Close')
   render()
  },
- system:i=>{V.c.system=+i;V.hidden.clear();V.pick('');bodyPanel();controls();render();if(mobile())window.scrollTo(0,0)},
- zone:z=>{stop();V.pick('');regionView(z);bodyPanel();controls();window.scrollTo(0,0)},
+ system:i=>{
+  if(V.c.system===+i)return
+  V.c.system=+i;V.pick('');bodyPanel();controls();revealModel()
+ },
+ zone:z=>{stop();V.pick('');regionView(z);bodyPanel();controls();revealModel()},
  zones:()=>pop(Object.keys(regions).map(n=>opt('zone',n,n,V.c.zone===n)).join(''),'right:12%;bottom:100px'),
  bodymenu:()=>pop(systemNames.map((n,i)=>opt('system',n,i,V.c.system===i)).join(''),'left:12%;bottom:100px'),
  recallmap:()=>diagram(rec),
- inspect:i=>{V.hidden.delete(V.c.order[i]);V.pick(V.c.order[i]);window.scrollTo(0,0)},
+ inspect:i=>{V.hidden.delete(V.c.order[i]);V.pick(V.c.order[i]);revealModel()},
 
- category:k=>{browsing=true;category=k;side(true)},toggleGroup:g=>{toggle(opened,g);side()},
- goto:id=>choose(all[id]),back:()=>choose(prior.pop(),false),
+ category:k=>{browsing=true;category=k;side(true)},
+ goto:(id,el)=>choose(all[id],true,info.contains(el)),
+ back:()=>{const previous=prior.pop();if(previous)choose(previous.rec,false,false,previous)},
  collapse:()=>body.classList.toggle(mobile()?'drawer':'collapsed'),
- tab:n=>{tab=+n;panel();info.scrollTop=0},
+ tab:n=>{if(tab===+n)return;tab=+n;panel();info.scrollTop=0},
  save:()=>{toggle(saved,rec.id);store();$('#info [data-act=save]').classList.toggle('marked',saved.has(rec.id));$('#info [data-act=save]').title=saved.has(rec.id)?'Remove bookmark':'Save structure';toast(saved.has(rec.id)?'Saved for later':'Removed from saved')},
  learn:()=>{toggle(done,rec.id);store();side();panel();if(done.has(rec.id))toast('Reviewed · '+rec.name)},
  lig:i=>{tab=2;panel();$$('#info details')[i].open=true},
  hidepart:()=>{V.hidden.add(V.focus);V.pick('');toast('Hidden · Restore from Layers')},
  deselect:()=>{V.pin='';V.marker='';V.pick('')},unhide:()=>{V.hidden.clear();render()},
- restore:()=>{V.hidden.clear();V.solo=false;Object.keys(V.layer).forEach(k=>V.layer[k]=!['More muscles','Superficial'].includes(k));build(V.c,rec,true);controls();if(rec.isNerve)panel()},
- layer:k=>{V.layer[k]=!V.layer[k];if(k==='Context bones'){V.solo=!V.layer[k];controls();if(rec.isNerve)panel()}if(k==='More muscles'){V.layer.Muscles=true;build(V.c,rec,true)}else render();layers()},
+ restore:()=>{V.hidden.clear();V.solo=false;Object.keys(V.layer).forEach(k=>V.layer[k]=!['More muscles','Superficial'].includes(k));build(V.c,rec,true);controls()},
+ layer:k=>{V.layer[k]=!V.layer[k];if(k==='Context bones'){V.solo=!V.layer[k];controls()}if(k==='More muscles'){V.layer.Muscles=true;build(V.c,rec,true)}else render();layers()},
  view:()=>pop(Object.keys(views).map(n=>opt('angle',n,n,n===V.view)).join('')),
  angle:k=>updateView(...views[k],k),
  wide:()=>{let on=body.classList.toggle('wide');$('#expand').innerHTML=icon(on?'minimize':'maximize');$('#expand').title=on?'Exit expanded view':'Expand viewer'},
@@ -374,7 +544,7 @@ const actions={
 actions.selection=()=>{
  stop();closePop();body.classList.remove('drawer')
  compare.showSelection()
- if(mobile())window.scrollTo(0,0)
+ revealModel()
 }
 actions.compare=()=>{
  stop();closePop();body.classList.remove('drawer')
@@ -383,6 +553,7 @@ actions.compare=()=>{
 const views={Anterior:[0,0],Posterior:[180,0],Lateral:[90,0],Medial:[-90,0],Superior:[0,88],Inferior:[0,-88],Oblique:[38,10]}
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]'),act=el?.dataset.act
+ if(el?.matches('button'))e.preventDefault()
  if(e.target===modal){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}
  if(popup.innerHTML){let same=mode===act&&!popup.contains(el);closePop();if(same)return}
  mode=act

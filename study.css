@@ -1,0 +1,86 @@
+/* Atlas and study inspector */
+#info{--sheet:var(--bg);background:var(--sheet);scroll-padding-top:60px}
+#info .studyHeading{
+ background:var(--sheet);box-shadow:0 -18px var(--sheet),0 5px var(--sheet);
+ margin:0 0 13px;min-height:34px
+}
+#info .studyHeading .icon{background:transparent}
+#info .studyHeading .icon:hover{background:var(--raised)}
+#info .layerTitle h1{order:-1;font-size:1.16rem;letter-spacing:-.02em}
+#info .systemGrid{margin-bottom:20px;gap:7px}
+#info .systemGrid button{
+ background:var(--surface);border:1px solid transparent;border-radius:13px;
+ color:var(--text);font-size:.79rem;gap:8px;padding:14px 2px 11px
+}
+#info .systemGrid svg{width:22px;height:22px;stroke-width:1.65}
+#info .systemGrid button:hover,#info .zoneGrid button:hover,#info .quickStudy button:hover{
+ background:var(--hover);color:var(--ink)
+}
+#info .optionsGrid button[aria-pressed=true]{
+ color:var(--red);background:#ff716515;border-color:#ff71654d
+}
+#info .zoneGrid,#info .quickStudy{gap:4px;padding-bottom:10px;grid-template-columns:1fr}
+#info .zoneGrid button,#info .quickStudy button{
+ font-size:.85rem;background:transparent;border:none;padding:9px 11px;gap:10px
+}
+#info .zoneGrid button[aria-pressed=true]{background:#163430;color:var(--aqua)}
+#info .regionPicker{border-top:1px solid var(--line)}
+#info .regionPicker summary span{margin-left:auto;font-weight:450;font-size:.82rem;color:var(--muted)}
+#info .regionPicker summary svg{margin-left:0}
+#info .topicBar{margin-bottom:9px}
+#info .topicBar .crumb span{color:var(--muted);font-size:.81rem;font-weight:550}
+#info .topicBar [data-act=back]{margin-left:-6px}
+#info .titleline h1{letter-spacing:-.04em;font-weight:680}
+#info .latin{color:var(--muted);margin-bottom:14px}
+#info .tabs{background:#0b111a;gap:0;padding:3px;border-radius:11px;margin:14px 0 16px}
+#info .tabs button{height:34px;font-size:.8rem;font-weight:550;border-radius:8px}
+#info .tabs button:hover{color:var(--ink)}
+#info .tabs button.active{color:var(--ink);background:var(--hover)}
+#info .leadFact{margin:12px 0;background:var(--surface);padding:13px 15px;border-radius:12px}
+#info .leadFact strong{font-size:.78rem;color:var(--aqua);font-weight:600}
+#info .leadFact p,#info details p,#info .facts{font-size:.91rem;line-height:1.52;color:var(--text)}
+#info .leadFact p{margin-top:3px}
+#info summary{gap:9px;min-height:44px;font-size:.88rem;font-weight:550;transition:color .16s}
+#info summary:hover{color:var(--aqua)}
+#info summary svg{width:16px;height:16px}
+#info details[open]>summary svg:last-child{color:var(--aqua)}
+#info details p{padding-bottom:13px}
+#info .regionPicker>summary,#info .studyLinks>summary{min-height:52px;font-size:.93rem}
+#info .detailToggle{
+ display:flex;justify-content:flex-start;width:100%;padding:10px 0;min-height:43px;
+ border:0;border-radius:0;color:var(--red);font-size:.85rem;background:none
+}
+#info .detailToggle:hover{color:var(--ink)}
+#info .extraFacts{padding:0 10px;margin-bottom:12px;background:var(--surface);border-radius:12px}
+#info .extraFacts details:last-child{border-bottom:none}
+#info .notes summary{color:var(--text);font-size:.84rem}
+#info .footact{margin-top:16px;gap:8px}
+#info .footact button{min-height:40px;border-color:transparent}
+#info .footact [data-act=test]{color:var(--red);background:#ff716513}
+#info .footact [data-act=test]:hover{background:#ff716524}
+#info .stack,#info .choices{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#info .stack .listbtn,#info .choices button{padding:9px;font-size:.84rem;overflow-wrap:anywhere}
+#info .stack .listbtn:not(.on){background:var(--surface)}
+#info .stack .listbtn:hover{background:var(--hover)}
+#info .stack .listbtn svg:first-child{width:16px}
+#info .stack .listbtn svg:last-child{display:none}
+#info .listbtn{font-size:.87rem}
+#info .listbtn svg{width:16px}
+#info .legend{margin:8px 0}
+#info .legend span{font-size:.8rem}
+@media(prefers-reduced-motion:no-preference){
+ #info summary svg:last-child{transition:transform .2s var(--ease-out),color .18s}
+ #info details::details-content{
+  interpolate-size:allow-keywords;block-size:0;overflow:clip;
+  transition:block-size .22s var(--ease-out),content-visibility .22s allow-discrete
+ }
+ #info details[open]::details-content{block-size:auto}
+ #info .extraFacts{animation:revealStudy .18s var(--ease-out)}
+ @keyframes revealStudy{from{opacity:.35;transform:translateY(-3px)}}
+}
+@media(max-width:720px){
+ #info .studyHeading{box-shadow:0 4px var(--sheet)}
+ #info .zoneGrid,#info .quickStudy{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #info .systemGrid button{padding-block:10px;gap:6px}
+ #info .tabs button{height:38px}
+}

@@ -8,6 +8,12 @@
 - Explore 19 nerve models with routes, sensory territories and clinical tests.
 - Review the Must know points, write a short answer from memory and check it with Quiz me.
 
+## Using the atlas
+
+Open a region in the **Library** to browse structures. Choose a layer on the right, then open **Region** to move closer or **Quick study** to explore a topic. Use **Labels** to show names on the model. Topic panels start with one key fact. Open a row or choose **More** for details.
+
+Layer changes keep your rotation, zoom and pan. The back arrow in a topic restores your previous view. While comparing structures, you can add to a model without losing your angle or the open study card.
+
 ## Compare anatomy
 
 Check the boxes beside topics in the **Library** to isolate them together. The highlighted count at the top right tracks your selection across categories. Tap the count or **Compare** to use that group as Model A. On a phone, open the library with the panel icon, check several items, and tap **View** to return to the isolated model.
@@ -29,7 +35,7 @@ A static, interactive anatomy atlas for musculoskeletal revision. Serve the fold
 
 ### Optional development checks
 
-In Codex Cloud, port 8000 is reserved. Run `python3 -m http.server 3000 --bind 127.0.0.1` instead. With Python Playwright and Chromium installed, run `python3 tests/compare.py` and `python3 tests/compare.py --cpu` against that server to check both rendering paths. Run `python3 tests/vertical.py` for model movement and panel scrolling.
+In Codex Cloud, port 8000 is reserved. Run `python3 -m http.server 3000 --bind 127.0.0.1` instead. With Python Playwright and Chromium installed, run `python3 tests/compare.py` and `python3 tests/compare.py --cpu` against that server to check both rendering paths. Run `python3 tests/vertical.py` for model movement and panel scrolling. Run `python3 tests/continuity.py` to check that study actions keep the same page, canvas and camera.
 
 For code review, install Graphify with `uv tool install graphifyy==0.9.134` and run `graphify update .`. Open `graphify-out/graph.html` for the interactive map or run `graphify callers modelFor` for a short list of call sites. The generated index is local and excluded from Git.
 

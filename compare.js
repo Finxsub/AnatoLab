@@ -1,5 +1,5 @@
-import {modelButtons,scrollButtons} from './vertical.js'
-import {attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=4'
+import {modelButtons,scrollButtons} from './vertical.js?v=6'
+import {attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=6'
 import {graphics} from './gpu.js'
 import {clamp,raster} from './render.js'
 
@@ -176,19 +176,25 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
  }
  async function load(keys){
   const id=++version
-  frame=null
-  items=[]
-  canvas.style.visibility='hidden'
   status.replaceChildren()
-  if(!keys.length)return
-  status.textContent='Preparing model…'
+  if(!keys.length){
+   frame=null
+   items=[]
+   canvas.style.visibility='hidden'
+   return
+  }
+  if(!items.length){
+   canvas.style.visibility='hidden'
+   status.textContent='Preparing model…'
+  }
   try{
    const data=await Promise.all(keys.map(async name=>({name,mesh:await loadPart(name),show:()=>true,paint:m=>m})))
    if(id!==version)return
    items=data
    status.replaceChildren()
    canvas.style.visibility='visible'
-   inspect(focus)
+   for(const ob of items)ob.active=!!focus?.keys.includes(ob.name)
+   render()
   }catch(err){
    if(id!==version)return
    console.warn(err)
@@ -200,14 +206,22 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   }
  }
  function select(selection){
+  const previous=pane.selection
+  if(previous.length===selection.length&&selection.every((t,i)=>previous[i]===t))return
+  const continuing=selection.some(t=>previous.includes(t))
   pane.selection=selection
-  inspect(null)
+  const keys=[...new Set(selection.flatMap(t=>t.keys))]
+  if(focus){
+   const retained=previous.includes(focus)?selection.includes(focus):focus.keys.some(k=>keys.includes(k))
+   if(!retained)inspect(null)
+  }
   root.classList.toggle('empty',!selection.length)
   root.querySelector('.count').textContent=selection.length
   root.querySelector('.chips').replaceChildren(...selection.map(topic=>{
    const chip=document.createElement('span')
    const label=document.createElement('button'),remove=document.createElement('button')
    label.className='structure'
+   label.setAttribute('aria-pressed',focus===topic)
    label.textContent=topic.name
    label.title='Inspect '+topic.name
    label.onclick=()=>inspect(focus===topic?null:topic)
@@ -217,7 +231,6 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
    chip.append(label,remove)
    return chip
   }))
-  const keys=[...new Set(selection.flatMap(t=>t.keys))]
   if(keys.length){
    const {preset,record}=selection[0]
    const {target,span:[x,y,z]}=bounds(keys)
@@ -228,7 +241,8 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
    }else if(Math.abs(fit.pitch)>45){
     fit.height=Math.max(height,z)*1.18
    }
-   reset()
+   if(continuing)syncZoom(pane)
+   else reset()
   }else syncZoom(pane)
   load(keys)
   onSelect()
@@ -249,7 +263,7 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
 export function comparison(records,icon,onSelection){
  const topics=catalog(records),parts=indexParts(topics)
  const byRecord=new Map(topics.filter(t=>t.record).map(t=>[t.record,t]))
- let dialog,panes,picker,linked=false,matched=false
+ let dialog,panes,picker,initialA,wasIsolated,linked=false,matched=false
  const stage=document.querySelector('#stage')
  // Model A is shared by the library and Compare. Move its canvas so the
  // current camera, meshes and selection survive opening and closing Compare.
@@ -352,7 +366,12 @@ export function comparison(records,icon,onSelection){
   picker.querySelector('.primary').before(scrollButtons(icon,picker.querySelector('.pickResults'),'structures'))
   picker.querySelector('.cancelPick').onclick=()=>picker.close()
   dialog.querySelector('.exitCompare').onclick=()=>dialog.close()
-  dialog.onclose=()=>{if(!dialog.open)updateLibrary()}
+  dialog.onclose=()=>{
+   if(dialog.open)return
+   // Inspecting B or just looking around should return to the current atlas.
+   if(wasIsolated||initialA!==panes[0].selection)updateLibrary()
+   else onSelection(panes[0].selection)
+  }
   const link=dialog.querySelector('.linkViews')
   link.onclick=()=>{
    linked=!linked
@@ -451,10 +470,12 @@ export function comparison(records,icon,onSelection){
   showAtlas:()=>dock(false),
   open(record){
    if(!dialog)init()
+   wasIsolated=document.body.classList.contains('showSelection')
    dock(false)
    dialog.showModal()
    const topic=byRecord.get(record)
    if(topic&&!panes[0].selection.length)panes[0].select([topic])
+   initialA=panes[0].selection
    panes.forEach(p=>p.render())
   }
  }

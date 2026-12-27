@@ -1,0 +1,80 @@
+/* Keep category shortcuts and the active section visible at a glance. */
+#library .libtitle{padding:14px 14px 12px 19px;gap:6px}
+#library .libtitle h2{font-size:1.08rem;letter-spacing:-.025em;margin-right:auto}
+#library .libtitle .icon{width:32px;height:32px}
+#library .libtitle .icon svg{width:17px}
+#library #categories{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:3px;padding:4px;margin:0 13px 12px;border:1px solid var(--line);
+ border-radius:13px;background:#0c131e
+}
+#library #categories button{
+ height:34px;justify-content:center;padding:0 2px;
+ font-size:.81rem;font-weight:550;letter-spacing:-.01em;
+ background:transparent;border:0;color:var(--muted);border-radius:8px
+}
+#library #categories button:hover{background:var(--raised);color:var(--ink)}
+#library #categories .chosen{background:var(--tint);color:var(--red);font-weight:680}
+#library #list{padding:0 13px 14px;overscroll-behavior:contain;scrollbar-gutter:stable}
+#list details{margin:0;padding:0;border:none}
+#list .libRegion{border-top:1px solid var(--line)}
+#list summary{
+ min-height:46px;padding:7px 9px;font-weight:600;letter-spacing:-.01em;
+ font-size:.91rem;gap:8px;color:var(--text);border-radius:8px;
+ transition:color .16s,background-color .16s
+}
+#list summary svg.lucide{width:15px;height:15px;transition:transform .2s ease}
+#list details:not([open])>summary svg{transform:rotate(-90deg)}
+#list details[open]>summary svg{transform:none}
+#list .libRegion[open]>summary{color:var(--ink)}
+#list .libRegion>div{padding-bottom:9px}
+#list .libGroup>summary{min-height:40px;font-size:.85rem;font-weight:500;color:var(--muted)}
+#list .libGroup[open]>summary{color:var(--text)}
+#list summary:hover,#list .libraryEntry:hover{background:var(--raised)}
+#list summary:focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
+#list details:not([open]):has(input:checked)>summary svg{color:var(--aqua)}
+#list .libraryEntry{margin:0;min-height:43px;border-radius:9px;transition:background .18s}
+#list .libraryEntry:has(img){min-height:52px}
+#list img{width:32px;height:32px;flex:none}
+#list .entry{min-height:40px;padding:6px 8px 6px 0;gap:9px;font-size:.86rem;font-weight:510;line-height:1.3}
+#list .entry:hover{background:transparent}
+#list .entry.reviewed:after{content:'';width:5px;height:5px;flex:none;border-radius:50%;background:var(--aqua)}
+#list .libraryEntry:has(.active){background:var(--tint)}
+#list .entry.active{background:transparent}
+#list .libraryEntry:has(input:checked){background:#13302f;box-shadow:none}
+#list .libraryEntry:has(input:checked) .entry.active{color:var(--red)}
+#list .libraryEntry+.libraryEntry{margin-top:2px}
+#list .selectBox{width:36px}
+#list input[data-select]{
+ display:grid;place-items:center;appearance:none;
+ width:16px;height:16px;border:1.5px solid #5a6980;border-radius:5px;
+ background:transparent;transition:background .15s,border-color .15s
+}
+#list input[data-select]::after{
+ content:'';width:7px;height:4px;border:solid #092224;border-width:0 0 2px 2px;
+ transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .16s
+}
+#list .selectBox:hover input{border-color:var(--aqua)}
+#list input[data-select]:checked{background:var(--aqua);border-color:var(--aqua)}
+#list input[data-select]:checked::after{transform:translateY(-1px) rotate(-45deg)}
+#list input[data-select]:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+#library #progress{padding:9px 17px 14px;row-gap:6px}
+#library #progress .spread{min-height:32px;color:var(--muted);font-weight:550}
+#library #progress b{font-size:.8rem;color:var(--text)}
+#library #progress .meter{height:3px}
+@media(min-width:1001px) and (max-width:1199px){
+ #library #categories{margin-inline:10px}
+ #library #categories button{font-size:.78rem}
+ #library #list{padding-inline:10px}
+ #library .libtitle{padding-inline:15px 10px}
+}
+@media(max-width:1000px){
+ #library #categories button{height:39px;font-size:.86rem}
+ #list .libGroup>summary,#list .libraryEntry{min-height:44px}
+ #list input[data-select]{width:18px;height:18px}
+ #list .selectBox{width:42px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #list details[open]>div{animation:openSection .18s ease-out}
+ @keyframes openSection{from{opacity:0;transform:translateY(-3px)}}
+}

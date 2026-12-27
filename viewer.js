@@ -44,8 +44,13 @@ export function bounds(keys){
  for(let k of keys)if(meta[k])for(let i=0;i<3;i++){a[i]=Math.min(a[i],meta[k][1][i]);b[i]=Math.max(b[i],meta[k][2][i])}
  let size=b.map((x,i)=>x-a[i]);return {target:center(a,b),size:Math.max(...size)*1.34,span:size}
 }
-export const V={labels:true,zoom:1,focus:'',mode:0,t:0,loading:true,playing:false,speed:1,layer:{},view:'Oblique',hidden:new Set()}
+export const V={labels:false,zoom:1,focus:'',mode:0,t:0,loading:true,playing:false,speed:1,layer:{},view:'Oblique',hidden:new Set()}
 let items=[],frame,generation=0,buffer={},raf,timer,scaleFactor=1,prev=[],useNames=[],moving=false
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+export function cameraState(){
+ const {yaw,pitch,roll,view,zoom,x,y}=V
+ return {yaw,pitch,roll,view,zoom,x,y}
+}
 export function resetView(){
  cancelAnimationFrame(V.ease);const c=V.c;Object.assign(V,{yaw:c.yaw,pitch:c.pitch,roll:c.roll||0,view:c.yaw===0?'Anterior':c.yaw===180?'Posterior':'Oblique',zoom:1,x:0,y:0,focus:''})
  V.update()
@@ -56,32 +61,53 @@ export function updateView(yaw,pitch,name){
  cancelAnimationFrame(V.ease)
  function tick(now){
   if(epoch!==generation)return
-  let t=clamp((now-start)/360,0,1),u=t*t*(3-2*t)
+  let t=reducedMotion.matches?1:clamp((now-start)/280,0,1),u=t*t*(3-2*t)
   V.yaw=y0+dy*u;V.pitch=p0+(pitch-p0)*u;V.roll=r0*(1-u)
   render(t<1)
   if(t<1)V.ease=requestAnimationFrame(tick)
  }
  V.ease=requestAnimationFrame(tick)
 }
-export async function build(c,record,redraw=false){
+export async function build(c,record,redraw=false,camera=null){
  const gen=++generation
  V.c=c;V.record=record;V.guide=null
  if(!redraw){
   V.t=0;V.solo=false;V.marker='';V.pin='';V.peel=false;V.mode=0;V.playing=false;V.hidden.clear();V.layer={Bones:true,Cartilage:true,Ligaments:true,Muscles:true,'More muscles':false,'Context bones':true,Nerves:true,Arteries:true,Veins:true,Superficial:false}
-  resetView()
+  if(camera){cancelAnimationFrame(V.ease);Object.assign(V,camera);V.update()}
+  else resetView()
  }
- V.loading=true;busy.innerHTML='<div></div>Preparing model';busy.style.display='flex';$('#viewport').style.opacity=0
+ // Keep the last painted frame while the next meshes are fetched. Most
+ // changes hit the cache and should never flash a loading overlay.
+ V.loading=true
+ const viewport=$('#viewport')
+ viewport.setAttribute('aria-busy','true')
+ const loading=()=>{
+  if(gen!==generation||V.record!==record)return
+  busy.innerHTML='<div></div>Preparing model'
+  busy.style.display='flex'
+ }
+ busy.style.display='none'
+ const delay=frame?setTimeout(loading,300):null
+ if(!frame)loading()
  let keys=[...new Set([...c.base,...c.mobile,...c.ligs,...c.soft,...(c.region||V.layer['More muscles']?c.extra:[])])].filter(n=>meta[lookup(n)])
  if(c.whole)keys.sort((a,b)=>a.startsWith('!')-b.startsWith('!'))
  try{
- const data=[]
- for(let n of keys){
-  if(gen!==generation)return
-  data.push({name:n,mesh:await loadPart(n)})
- }
+ const data=await Promise.all(keys.map(async name=>({name,mesh:await loadPart(name)})))
  if(gen!==generation||V.record!==record)return
- items=data;V.loading=false;busy.style.display='none';$('#viewport').style.opacity=1;render()
- }catch(err){if(gen===generation){busy.innerHTML='<button class="secondary" data-act="retry">Reload model</button>';console.warn(err)}}
+ items=data
+ V.loading=false
+ busy.style.display='none'
+ viewport.style.opacity=1
+ render()
+ }catch(err){
+  if(gen!==generation||V.record!==record)return
+  busy.innerHTML='<button class="secondary" data-act="retry">Retry model</button>'
+  busy.style.display='flex'
+  console.warn(err)
+ }finally{
+  clearTimeout(delay)
+  if(gen===generation)viewport.removeAttribute('aria-busy')
+ }
 }
 export function modelFor(rec){
  if(rec.whole)return full()
@@ -168,8 +194,28 @@ function paint(fast){
  if(!skip)annotate(cw,ch,W,H,visible,fast)
 }
 export function regionView(zone){
- let {target,size,yaw,pitch,span}=full(V.c.system,zone)
- Object.assign(V.c,{target,size,yaw,pitch,span,zone});resetView();render()
+ const c=V.c
+ if(!c.whole||zone===c.zone)return
+ const from={target:c.target,size:c.size,span:c.span}
+ const to=full(c.system,zone)
+ c.zone=zone
+ c.yaw=to.yaw
+ c.pitch=to.pitch
+ const start=performance.now()
+ cancelAnimationFrame(V.travel)
+ // Move the framing through anatomical space without replacing the user’s
+ // rotation, zoom, pan, visibility settings or renderer.
+ function tick(now){
+  if(V.c!==c)return
+  const t=reducedMotion.matches?1:clamp((now-start)/290,0,1)
+  const k=t*t*(3-2*t)
+  c.target=to.target.map((x,i)=>from.target[i]+(x-from.target[i])*k)
+  c.span=to.span.map((x,i)=>from.span[i]+(x-from.span[i])*k)
+  c.size=from.size+(to.size-from.size)*k
+  render(t<1)
+  if(t<1)V.travel=requestAnimationFrame(tick)
+ }
+ tick(start)
 }
 export function revealPin(pt){
  if(!frame||V.loading)return
@@ -257,15 +303,18 @@ function annotate(w,h,W,H,visible,fast){
  if(key!==prev){labels.innerHTML=arr.map((a,i)=>'<button class="tag '+(a.hot?'hot':'')+'" data-i="'+i+'">'+a.name+'</button>').join('');prev=key}
  labels.onclick=e=>{if(e.target.dataset.i!=null)V.pick(arr[+e.target.dataset.i].key)}
  let svg=''
+ const rail=$('#rail')
  for(let side of [-1,1]){
   let last=56,rows=arr.map((a,i)=>({...a,i})).filter(a=>a.side===side).sort((a,b)=>a.y-b.y)
   rows.forEach(({x,y,i,hot},j)=>{
    let el=labels.children[i],ew=el.offsetWidth,eh=el.offsetHeight,margin=w*(compact?.035:.055)
-   const tx=side<0?margin: w-margin-ew,ex=side<0?tx+ew:tx
+
    let ty=Math.max(last+eh/2+9,Math.min(h-(compact?82:102)-(rows.length-j-1)*46,y+(j===0?-1:j===1?-.35:1)*Math.min(42,h*.051)))
    last=ty+eh/2
+   const nearTools=ty+eh/2>rail.offsetTop&&ty-eh/2<rail.offsetTop+rail.offsetHeight
+   const right=nearTools?Math.min(w-margin,rail.offsetLeft-8):w-margin
+   const tx=side<0?margin:right-ew,ex=side<0?tx+ew:tx
    el.style.left=tx+'px';el.style.top=ty+'px'
-   if(side>0&&ty>h-271&&ty<h-100){el.style.left=(tx-32)+'px';svg+='<path d="M'+(ex-32)+' '+ty+' L'+x+' '+y+'" fill="none" stroke="#768393" stroke-width="1.15"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#f5544b" stroke="white" stroke-width="1.7"/>';return}
    let elbow=ex+(x-ex)*.55
    svg+='<path d="M'+ex+' '+ty+' H'+elbow+' L'+x+' '+y+'" fill="none" stroke="'+(hot?'#f5544b':'#768393')+'" stroke-width="1.15"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#f5544b" stroke="white" stroke-width="1.7"/>'
   })

@@ -55,6 +55,7 @@ export function scrollButtons(icon,target,label){
  target.addEventListener('scroll',update,{passive:true})
  if(target.id==='info')window.addEventListener('scroll',update,{passive:true})
  target.addEventListener('toggle',update,true)
+ target.addEventListener('transitionend',update)
  new ResizeObserver(update).observe(target)
  new MutationObserver(update).observe(target,{childList:true,subtree:true})
  update()

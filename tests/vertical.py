@@ -18,6 +18,7 @@ def check(page):
 
     scroll("library", "#list")
     page.click('.systemGrid [data-val="3"]')
+    page.locator(".studyLinks > summary").click()
     scroll("study panel", "#info")
     page.click("#tools .search")
     page.fill("#modal input", "nerve")
