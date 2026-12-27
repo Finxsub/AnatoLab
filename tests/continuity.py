@@ -16,11 +16,27 @@ def check(page):
         window.canvasAtStart = document.querySelector('#viewport canvas')
         window.layerAtStart = document.querySelector('.systemGrid')
     }""")
+    # Track a short upward movement followed by a larger reversal.
+    box = page.locator("#viewport canvas").bounding_box()
+    x, y = box["x"] + box["width"]/2, box["y"] + box["height"]/2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x, y - 4)
+    page.wait_for_function("readCamera().pitch < 0")
+    page.mouse.move(x, y - 100, steps=5)
+    page.mouse.up()
+    page.wait_for_function("Math.abs(readCamera().pitch + 29) < .01")
+    page.mouse.down()
+    page.mouse.move(x, y + 10, steps=5)
+    page.mouse.move(x, y, steps=2)
+    page.mouse.up()
+    page.wait_for_function("Math.abs(readCamera().pitch) < .01")
+    expect(page.locator("#part")).to_be_empty()
     page.locator("#viewport canvas").press("ArrowRight")
     page.locator("#rail .panUp").click()
     page.click("#rail [data-act=plus]")
     camera = page.evaluate("readCamera()")
-    assert camera["zoom"] > 1 and camera["y"] < 0 and camera["yaw"] != 0
+    assert camera["zoom"] > 1 and camera["y"] > 0 and camera["yaw"] != 0
 
     def same_view():
         assert not navigations, navigations

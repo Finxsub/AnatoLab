@@ -16,7 +16,12 @@ def check(page):
         page.get_by_label(f"Scroll {label} up", exact=True).click()
         assert target.evaluate("el => el.scrollTop") == 0
 
+    expect(page.locator("#catalog")).to_be_hidden()
+    page.click("[data-act=browse]")
+    expect(page.locator("#list .entry")).to_have_count(0)
+    page.click("#categories [data-val=Muscles]")
     scroll("library", "#list")
+    page.click("[data-act=study]")
     page.click('.systemGrid [data-val="3"]')
     page.locator(".studyLinks > summary").click()
     scroll("study panel", "#info")
@@ -42,12 +47,12 @@ def check(page):
     expect(spot).to_be_visible()
     up = page.locator(".spotView .panUp")
     up.click()
-    assert spot.evaluate("el => el.style.transform") == "translateY(-12%)"
+    assert spot.evaluate("el => el.style.transform") == "translateY(12%)"
     page.locator(".spotView .panDown").click()
     assert spot.evaluate("el => el.style.transform") == "translateY(0%)"
     up.hover()
     page.mouse.down()
-    page.wait_for_function("document.querySelector('#spot').style.transform === 'translateY(-24%)'")
+    page.wait_for_function("document.querySelector('#spot').style.transform === 'translateY(24%)'")
     page.mouse.up()
     released = spot.evaluate("el => el.style.transform")
     page.wait_for_timeout(300)
@@ -63,7 +68,7 @@ def check(page):
             expect(page.locator("#info h1")).to_have_text(name)
             expect(page.locator("#busy")).to_be_hidden(timeout=15000)
             for direction in ("up", "down"):
-                page.locator("#rail").get_by_label(f"Move model {direction}").click()
+                page.locator("#rail").get_by_label(f"Pan view {direction}").click()
     assert not errors, errors
 
 

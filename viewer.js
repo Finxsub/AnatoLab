@@ -140,10 +140,14 @@ export function modelFor(rec){
  if(rec.group.includes('Sole'))c.pitch=-75
  return c
 }
-export function render(fast=false){
+export function render(fast=false,inFrame=false){
  if(V.loading||!V.c)return
  moving=fast
- if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint(moving)})
+ if(inFrame){
+  cancelAnimationFrame(raf)
+  raf=0
+  paint(fast)
+ }else if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint(moving)})
  clearTimeout(timer);if(fast&&!V.playing)timer=setTimeout(()=>render(false),145)
 }
 function paint(fast){
@@ -321,7 +325,9 @@ function annotate(w,h,W,H,visible,fast){
  }
  lines.innerHTML=svg
 }
-attachCamera(canvas,V,render,()=>{V.view='Free view';V.update()},e=>{
+attachCamera(canvas,V,render,()=>{
+ if(V.view!=='Free view'){V.view='Free view';V.update()}
+},e=>{
  if(!frame||V.loading)return
  const b=canvas.getBoundingClientRect(),index=(frame.read?.()??frame.which)[Math.floor((e.clientY-b.y)*scaleFactor)*canvas.width+Math.floor((e.clientX-b.x)*scaleFactor)]
  V.pick(useNames[index-1]||'')
@@ -333,25 +339,77 @@ export function panVertical(canvas,camera,direction,redraw){
 }
 
 export function attachCamera(canvas,camera,render,rotate,pick){
- let drag,pointers=new Map(),gap=0
- const dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+ const pointers=new Map()
+ let dragging=false,pan=false,gap=0
+ // Accumulate input between frames. Smooth the remaining deltas, not the
+ // camera itself, so a playing model can keep rotating during a pan.
+ let dx=0,dy=0,yaw=0,pitch=0,zoom=0,animation=0,last=0,settling=null
+ const snapshot=()=>[camera.x,camera.y,camera.yaw,camera.pitch,camera.zoom]
+ function interrupt(){
+  cancelAnimationFrame(animation)
+  dx=dy=yaw=pitch=zoom=animation=0
+  settling=null
+ }
+ function advance(now){
+  animation=0
+  // Let a flick settle without snapping on release. A reset, another gesture
+  // or linked camera changing position takes precedence over any remainder.
+  if(settling&&snapshot().some((v,i)=>v!==settling[i]))return interrupt()
+  const remaining=Math.max(Math.abs(dx),Math.abs(dy),Math.abs(yaw)*3,Math.abs(pitch)*3,Math.abs(zoom)*500)
+  if(!remaining)return
+  const k=reducedMotion.matches||remaining<.25?1:1-Math.exp(-clamp(now-last,4,25)/18)
+  last=now
+  camera.x+=dx*k;camera.y+=dy*k;camera.zoom+=zoom*k
+  if(yaw||pitch){
+   camera.yaw+=yaw*k;camera.pitch+=pitch*k
+   rotate()
+  }
+  dx*=1-k;dy*=1-k;zoom*=1-k;yaw*=1-k;pitch*=1-k
+  settling=k<1&&!pointers.size?snapshot():null
+  // The gesture is already frame-aligned. Paint now to avoid an extra
+  // frame of latency between pointer movement and the visible response.
+  render(k<1||pointers.size>0,true)
+  if(k<1)animation=requestAnimationFrame(advance)
+ }
+ function distance(){
+  const [a,b]=pointers.values()
+  return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
+ }
  canvas.onpointerdown=e=>{
+  if(pointers.size===2)return
+  if(!pointers.size)interrupt()
   canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);cancelAnimationFrame(camera.ease)
-  if(pointers.size===2)gap=dist()
-  drag={x:e.clientX,y:e.clientY,d:pointers.size>1?99:0,pan:e.shiftKey||e.button===2}
+  dragging=pointers.size===2
+  if(dragging)gap=distance()
+  pan=e.shiftKey||e.button===2
  }
  canvas.onpointermove=e=>{
-  if(!drag||!pointers.has(e.pointerId))return
+  const prev=pointers.get(e.pointerId)
+  if(!prev)return
+  // Measure each finger against its own position, never the other finger.
+  const x=e.clientX-prev.clientX,y=e.clientY-prev.clientY
+  if(!x&&!y)return
+  if(!dragging&&Math.hypot(x,y)<(e.pointerType==='touch'?10:2))return
+  dragging=true
   pointers.set(e.pointerId,e)
-  let x=e.clientX-drag.x,y=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.d+=Math.abs(x)+Math.abs(y)
-  if(pointers.size===2){let d=dist();camera.zoom=clamp(camera.zoom*d/Math.max(.1,gap),.28,8);gap=d;camera.x+=x*.5;camera.y+=y*.5;drag.d=99}
-  else if(drag.pan){camera.x+=x;camera.y+=y}
-  else {camera.yaw+=x*.46;camera.pitch=clamp(camera.pitch+y*.46,-89,89);rotate()}
-  render(true)
+  if(pointers.size===2){
+   const d=distance()
+   if(gap>1)zoom=clamp((camera.zoom+zoom)*d/gap,.28,8)-camera.zoom
+   gap=d;dx+=x*.5;dy+=y*.5
+  }else if(pan){dx+=x;dy+=y}
+  else {
+   yaw+=x*.33
+   pitch=clamp(camera.pitch+pitch+y*.29,-89,89)-camera.pitch
+  }
+  if(!animation){
+   last=performance.now()-8
+   animation=requestAnimationFrame(advance)
+  }
  }
- canvas.onpointerup=canvas.onpointercancel=e=>{
-  if(drag&&!drag.pan&&drag.d<(e.pointerType==='touch'?10:5)&&e.type==='pointerup')pick(e)
-  pointers.delete(e.pointerId);let left=[...pointers.values()][0];drag=left?{x:left.clientX,y:left.clientY,d:99,pan:false}:null;render()
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(!pointers.delete(e.pointerId))return
+  if(!dragging&&!pan&&e.type==='pointerup')pick(e)
+  if(!pointers.size&&animation)settling=snapshot()
  }
  canvas.onwheel=e=>{e.preventDefault();let z=camera.zoom;camera.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,8);camera.x+=(e.offsetX-canvas.clientWidth*.5-camera.x)*(1-camera.zoom/z);camera.y+=(e.offsetY-canvas.clientHeight*.5-camera.y)*(1-camera.zoom/z);render(true)}
  canvas.oncontextmenu=e=>e.preventDefault()

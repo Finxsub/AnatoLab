@@ -10,7 +10,7 @@
 
 ## Using the atlas
 
-Open a region in the **Library** to browse structures. Choose a layer on the right, then open **Region** to move closer or **Quick study** to explore a topic. Use **Labels** to show names on the model. Topic panels start with one key fact. Open a row or choose **More** for details.
+The atlas opens in **Study** with the whole body visible. Switch to **Library** in the same panel to browse by category. On a laptop, click a structure for a quick fact beside the model. In **Study**, choose a layer, then open **Region** to move closer or **Quick study** to explore a topic. Use **Labels** to show names on the model. Topic panels start with one key fact. Open a row or choose **More** for details.
 
 Layer changes keep your rotation, zoom and pan. The back arrow in a topic restores your previous view. While comparing structures, you can add to a model without losing your angle or the open study card.
 
@@ -25,7 +25,7 @@ You can also open **Compare** directly from the atlas. If Model A is empty, it s
 - **Single** shows A alone. **Split** restores B beside it, or below it on a portrait phone. Your selections last until you clear them or reload the page.
 - Drag to rotate, pinch or scroll to zoom, and Shift-drag to pan. **Link rotation** aligns both views. **Match scale** uses the same distance per screen pixel and synchronizes zoom. The reset button restores the default view.
 - Tap a structure or its name to highlight it and open its study card. You can inspect a single bone inside a joint. Muscle cards show origin, insertion, action and nerve supply. Green and coral dots mark representative attachments, including estimated points. Scroll or expand the card for more information.
-- Click or hold the teal up and down arrows to move a model vertically without rotating it. These controls work in the atlas, expanded and isolated views, both comparison panes and 3D spotter quizzes. Smaller chevrons scroll long lists and study panels.
+- Click or hold the teal up and down arrows to pan the view. Up moves the view higher, so the model moves down on screen. These controls work in the atlas, expanded and isolated views, both comparison panes and 3D spotter quizzes. Smaller chevrons scroll long lists and study panels.
 - Use × to remove a selection. Shared parts appear once and stay visible while another selection includes them.
 - Bones, muscles and nerves use their own meshes. Joints and modeled spaces include their surrounding parts in a static pose. Diagram-only topics and muscles without individual models are omitted. Use the atlas for movement playback.
 

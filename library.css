@@ -1,6 +1,5 @@
 /* Keep category shortcuts and the active section visible at a glance. */
 #library .libtitle{padding:14px 14px 12px 19px;gap:6px}
-#library .libtitle h2{font-size:1.08rem;letter-spacing:-.025em;margin-right:auto}
 #library .libtitle .icon{width:32px;height:32px}
 #library .libtitle .icon svg{width:17px}
 #library #categories{
@@ -77,4 +76,64 @@
 @media(prefers-reduced-motion:no-preference){
  #list details[open]>div{animation:openSection .18s ease-out}
  @keyframes openSection{from{opacity:0;transform:translateY(-3px)}}
+}
+
+/* A single rail swaps between model context and the structure browser. */
+#library [hidden]{display:none}
+#library #info{flex:1;min-height:0;border:0;padding-top:12px}
+#library #catalog{display:flex;flex-direction:column;min-height:0;flex:1}
+#library #catalog[hidden],#library #info[hidden]{display:none}
+#library .libtitle{padding:15px 14px 12px;gap:9px}
+.panelSwitch{display:flex;padding:4px;flex:1;background:#0a111c;border-radius:12px}
+.panelSwitch button{flex:1;height:35px;font-size:.88rem;border-radius:9px;color:var(--muted)}
+.panelSwitch button:hover{color:var(--ink)}
+.panelSwitch [aria-pressed=true]{background:var(--raised);color:var(--ink);box-shadow:var(--shadow)}
+#library #info .studyHeading{top:-12px}
+#library:has(#catalog[hidden]) #viewSelection{display:none}
+@media(min-width:721px){
+ body:not(.wide) main{grid-template-columns:clamp(302px,25vw,366px) minmax(0,1fr)}
+ body.collapsed:not(.wide) main{grid-template-columns:0 minmax(0,1fr)}
+ body:not(.wide,.collapsed) #library{display:flex}
+ body:not(.wide,.collapsed) #drawer,body:not(.collapsed) #stage .browseSelection{display:none}
+ body:not(.wide) #stage{grid-column:2!important}
+ body.collapsed:not(.wide) #stage.overview #player .action,body.collapsed:not(.wide) #stage.overview #player .divider{display:flex}
+}
+@media(max-width:720px){
+ body:not(.wide) main{display:flex;flex-direction:column}
+ #stage{order:-1;flex:none}
+ body:not(.wide,.showSelection,.drawer) #library{display:flex;border:0;border-top:1px solid var(--line);overflow:visible}
+ body:not(.drawer) .libtitle [data-act=collapse]{display:none}
+ body:not(.drawer) #library #catalog{flex:none;height:65svh;padding-bottom:70px}
+ body:not(.drawer) #library #info .studyHeading{top:var(--bar)}
+ .drawer #library{background:var(--bg)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #catalog:not([hidden]),#info:not([hidden]){animation:openSection .16s ease-out}
+}
+
+#library #categories button svg{display:none}
+#library #categories.categoryHome{
+ grid-template-columns:1fr;gap:5px;background:none;border:0;overflow:auto;flex:none;max-height:70%
+}
+#library #categories.categoryHome button{
+ justify-content:flex-start;padding:0 13px;gap:12px;min-height:49px;
+ color:var(--text);font-size:.93rem;background:var(--surface);border-radius:11px
+}
+#library #categories.categoryHome button:hover{background:var(--raised);color:var(--ink)}
+#library #categories.categoryHome button svg{display:block;width:19px;color:var(--aqua)}
+#library #categories.categoryHome button svg:last-child{margin-left:auto;width:15px;color:var(--muted)}
+.pickSummary{min-width:0}
+.pickSummary span{display:block}
+.pickSummary small{display:none}
+@media(min-width:970px) and (min-height:620px){
+ #stage #part:has(.pickSummary){
+  top:68px;bottom:auto;left:auto;right:14px;transform:none;
+  width:clamp(205px,19vw,278px);flex-wrap:wrap;gap:4px 12px;
+  padding:14px 15px 8px;white-space:normal
+ }
+ .pickSummary{width:100%;line-height:1.45}
+ .pickSummary span{padding-right:23px;font-weight:650}
+ .pickSummary small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--text);margin-top:6px;font-size:.82rem}
+ #part:has(.pickSummary) .icon{position:absolute;right:6px;top:8px}
+ #part:has(.pickSummary) button{min-height:30px}
 }

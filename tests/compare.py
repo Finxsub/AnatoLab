@@ -63,9 +63,9 @@ def check(page):
     pixels(a)
     dot = a.locator(".attachment").first
     start_y = dot.bounding_box()["y"]
-    a.get_by_label("Move model up").click()
-    page.wait_for_function("(y) => document.querySelector('.attachment').getBoundingClientRect().y < y - 10", arg=start_y)
-    a.get_by_label("Move model down").click()
+    a.get_by_label("Pan view up").click()
+    page.wait_for_function("(y) => document.querySelector('.attachment').getBoundingClientRect().y > y + 10", arg=start_y)
+    a.get_by_label("Pan view down").click()
     page.wait_for_function("(y) => Math.abs(document.querySelector('.attachment').getBoundingClientRect().y - y) < 1", arg=start_y)
     # Editing a model should preserve the current inspection and camera.
     add(a, "Humerus")
@@ -108,6 +108,7 @@ def check(page):
     expect(count).to_be_disabled()
     expect(page.locator("#info h1")).to_be_visible()
     page.set_viewport_size({"width": 1280, "height": 820})
+    page.click('[data-act=browse]')
     page.get_by_label("Select Radius", exact=True).check()
     page.get_by_label("Select Ulna", exact=True).check()
     page.click('#categories [data-val="Muscles"]')
@@ -157,9 +158,9 @@ def check(page):
     page.click("#expand")
     atlas = page.locator("#viewport canvas")
     before = atlas.screenshot()
-    page.locator("#rail").get_by_label("Move model up").click()
+    page.locator("#rail").get_by_label("Pan view up").click()
     assert atlas.screenshot() != before
-    page.locator("#rail").get_by_label("Move model down").click()
+    page.locator("#rail").get_by_label("Pan view down").click()
     expect(page.locator("body")).to_have_class("wide")
     page.click("#expand")
     page.click("nav [data-act=compare]")

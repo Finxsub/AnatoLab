@@ -33,7 +33,9 @@ function buttons(icon,label,step,model){
 }
 
 export function modelButtons(icon,step){
- return buttons(icon,'Move model',step,true)
+ // Move the viewpoint in the indicated direction, so the specimen
+ // moves the opposite way on screen. List controls still scroll normally.
+ return buttons(icon,'Pan view',direction=>step(-direction),true)
 }
 
 // Headers are re-created when a topic or dialog changes. Reuse the same

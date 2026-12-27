@@ -1,5 +1,5 @@
-import {modelButtons,scrollButtons} from './vertical.js?v=6'
-import {attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=6'
+import {modelButtons,scrollButtons} from './vertical.js?v=7'
+import {attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=7'
 import {graphics} from './gpu.js'
 import {clamp,raster} from './render.js'
 
@@ -89,10 +89,11 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
  canvas.addEventListener('webglcontextlost',e=>e.preventDefault())
  canvas.addEventListener('webglcontextrestored',()=>{gpu=graphics(canvas);render()})
 
- function render(fast=false){
+ function render(fast=false,inFrame=false){
   cancelAnimationFrame(raf)
   clearTimeout(timer)
-  raf=requestAnimationFrame(()=>draw(fast))
+  if(inFrame)draw(fast)
+  else raf=requestAnimationFrame(()=>draw(fast))
   if(fast)timer=setTimeout(()=>render(),150)
  }
  function scale(){
@@ -156,9 +157,9 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
   const expanded=card.classList.toggle('expanded')
   card.querySelector('.expandPart').setAttribute('aria-expanded',expanded)
  }
- attachCamera(canvas,camera,fast=>{
+ attachCamera(canvas,camera,(fast,inFrame)=>{
   syncZoom(pane,fast)
-  render(fast)
+  render(fast,inFrame)
  },()=>rotate(pane),e=>{
   if(!frame)return
   const hit=items[pickPart(frame,canvas,e)]
@@ -260,7 +261,7 @@ function createPane(root,icon,parts,rotate,scaleFor,syncZoom,onSelect){
  return pane
 }
 
-export function comparison(records,icon,onSelection){
+export function comparison(records,icon,onSelection,switchPanel){
  const topics=catalog(records),parts=indexParts(topics)
  const byRecord=new Map(topics.filter(t=>t.record).map(t=>[t.record,t]))
  let dialog,panes,picker,initialA,wasIsolated,linked=false,matched=false
@@ -272,6 +273,7 @@ export function comparison(records,icon,onSelection){
   const a=panes[0]
   document.body.classList.toggle('showSelection',inAtlas)
   if(inAtlas){
+   switchPanel(true)
    if(a.root.parentElement!==stage)stage.append(a.root)
   }else if(a.root.parentElement===stage)dialog.querySelector('.compareGrid').prepend(a.root)
   a.render()
@@ -280,6 +282,7 @@ export function comparison(records,icon,onSelection){
   const selection=panes[0].selection
   onSelection(selection)
   dock(selection.length>0)
+  if(!selection.length)switchPanel(false)
  }
 
  const tool=(cls,glyph,title,zoom='')=>`<button class="icon ${cls}" aria-label="${title}" title="${title}" ${zoom?'data-zoom="'+zoom+'"':''}>${icon(glyph)}</button>`
