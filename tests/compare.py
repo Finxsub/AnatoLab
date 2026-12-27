@@ -8,7 +8,17 @@ def check(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
-    page.goto("http://127.0.0.1:3000/")
+    # While the module awaits metadata, a tap should open Compare once ready.
+    pending = []
+    page.route("**/bones.json", lambda route: pending.append(route))
+    with page.expect_request("**/bones.json"):
+        page.goto("http://127.0.0.1:3000/", wait_until="domcontentloaded")
+    tab = page.locator("nav [data-act=compare]")
+    tab.tap()
+    expect(tab).to_have_attribute("aria-busy", "true")
+    pending[0].continue_()
+    expect(page.locator("#compare")).to_be_visible(timeout=15000)
+    page.locator(".exitCompare").click()
     expect(page.locator("#busy")).to_be_hidden(timeout=20000)
     page.click("[data-act=search]")
     page.fill("#modal input", "Radius")

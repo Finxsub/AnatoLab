@@ -137,3 +137,5 @@ canvas.solid{mask-image:none}
 #info .pinGuide{gap:8px;margin-bottom:10px}
 #info .pinGuide button{flex:1;background:var(--raised);border-radius:8px;font-size:.8rem;min-height:34px}
 @media(max-width:720px){#info{padding-bottom:calc(85px + env(safe-area-inset-bottom))}}
+button[aria-busy=true]{color:var(--aqua);cursor:progress}
+button[aria-busy=true] svg.lucide{animation:spin 1s linear infinite}
