@@ -166,3 +166,48 @@ body.showSelection #stage{grid-column:2/-1!important}
 @media(min-width:1001px) and (max-width:1199px){
  .libtitle{padding-inline:14px 9px;gap:5px}
 }
+
+/* A compact inspector belongs to each camera, including the isolated view. */
+.attachment{
+ position:absolute;pointer-events:none;width:12px;height:12px;
+ border:2px solid #0c1621;background:var(--aqua);border-radius:50%;
+ box-shadow:0 0 0 4px #54e0ca44;transform:translate(-50%,-50%)
+}
+.insertionDot{background:#ff9887;box-shadow:0 0 0 4px #ff988744}
+.partCard:not([hidden]){
+ display:flex;flex-direction:column;max-height:32%;min-height:0;
+ padding:9px 14px 12px;background:#131d2b;border-top:1px solid #334255
+}
+.partCard.expanded{max-height:64%}
+.partHeading{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.partHeading>div{flex:1;min-width:0}
+.partHeading h3{font-size:1rem;line-height:1.2;overflow-wrap:anywhere}
+.partHeading small{display:block;font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.partHeading .icon{width:32px;height:32px;background:var(--raised)}
+.expanded .expandPart svg{transform:rotate(180deg)}
+.partCard dl{
+ margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;
+ overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ padding-right:5px;font-size:.875rem;line-height:1.4
+}
+.partCard dt{font-size:.81rem;font-weight:650}
+.partCard dd{margin:0;color:var(--text);overflow-wrap:anywhere}
+.partCard dl small{grid-column:1/-1;font-size:.75rem}
+.hasPins dt:first-of-type{color:var(--aqua)}
+.hasPins dt:nth-of-type(2){color:#ff9887}
+.hasPins dt:nth-of-type(-n+2):before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px}
+.modelTools .panDown{border-right:1px solid #405068;border-radius:7px 0 0 7px}
+@media(max-width:720px),(max-height:520px){
+ .partCard:not([hidden]){padding:5px 9px 7px;max-height:37%}
+ .partCard.expanded{max-height:68%}
+ .partHeading h3{font-size:.89rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .partHeading small{display:none}
+ .partHeading{margin-bottom:3px}
+ .partCard dl,.partCard dt{font-size:.8rem}
+ .partCard dl{gap:4px 7px}
+ .modelTools .icon{width:30px;height:30px}
+ .modelTools svg.lucide{width:16px;height:16px}
+ .comparePane:has(.partCard:not([hidden])) .chips{max-height:44px;flex-wrap:nowrap;overflow-x:auto}
+ .comparePane:has(.partCard:not([hidden])) .chips span{flex:none}
+ #stage .comparePane:has(.partCard:not([hidden])) .chips{justify-content:safe center}
+}

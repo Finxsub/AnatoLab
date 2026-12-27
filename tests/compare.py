@@ -49,8 +49,25 @@ def check(page):
     original_a, original_b = pixels(a), pixels(b)
     a.get_by_text("Ulna", exact=True).click()
     expect(a.locator(".structure[aria-pressed=true]")).to_have_text("Ulna")
+    expect(a.locator(".partCard h3")).to_have_text("Ulna")
+    expect(a.locator(".partCard")).to_contain_text("Articulations")
     assert pixels(a) != original_a
     assert pixels(b) == original_b
+    a.locator(".structure").filter(has_text="Median nerve").click()
+    expect(a.locator(".partCard")).to_contain_text("Roots")
+    a.locator(".structure").filter(has_text="Biceps brachii").click()
+    expect(a.locator(".partCard")).to_contain_text("Origin")
+    expect(a.locator(".partCard")).to_contain_text("Radial tuberosity")
+    expect(a.locator(".attachment:visible")).to_have_count(2)
+    # Track a projected attachment, independently of toolbar hover styles.
+    pixels(a)
+    dot = a.locator(".attachment").first
+    start_y = dot.bounding_box()["y"]
+    a.get_by_label("Move model up").click()
+    page.wait_for_function("(y) => document.querySelector('.attachment').getBoundingClientRect().y < y - 10", arg=start_y)
+    a.get_by_label("Move model down").click()
+    page.wait_for_function("(y) => Math.abs(document.querySelector('.attachment').getBoundingClientRect().y - y) < 1", arg=start_y)
+    a.locator(".dismissPart").click()
     page.click(".linkViews")
     before = pixels(b)
     a.locator("canvas").press("ArrowRight")
@@ -127,6 +144,34 @@ def check(page):
     expect(page.locator("#info .detailToggle")).to_have_text("Less")
     page.locator("#info").get_by_text("Movements", exact=True).click()
     expect(page.locator("#info .stack")).to_be_visible()
+    # Test picks on actual rendered geometry, independent of the chip controls.
+    page.set_viewport_size({"width": 1360, "height": 840})
+    page.click("#expand")
+    atlas = page.locator("#viewport canvas")
+    before = atlas.screenshot()
+    page.locator("#rail").get_by_label("Move model up").click()
+    assert atlas.screenshot() != before
+    page.locator("#rail").get_by_label("Move model down").click()
+    expect(page.locator("body")).to_have_class("wide")
+    page.click("#expand")
+    page.click("nav [data-act=compare]")
+    for pane in (a, b):
+        pane.locator(".clearModel").click()
+    add(a, "Biceps brachii")
+    add(b, "Elbow joint")
+    pixels(a)
+    a.locator("canvas").tap(position={"x": 331, "y": 218})
+    expect(a.locator(".partCard h3")).to_have_text("Biceps brachii")
+    expect(a.locator(".partCard")).to_contain_text("Insertion")
+    b.locator("canvas").click(position={"x": 311, "y": 78})
+    expect(b.locator(".partCard h3")).to_have_text("Humerus")
+    box = b.locator("canvas").bounding_box()
+    page.mouse.move(box["x"] + 150, box["y"] + 80)
+    page.mouse.down()
+    page.mouse.move(box["x"] + 260, box["y"] + 100, steps=4)
+    page.mouse.up()
+    expect(b.locator(".partCard h3")).to_have_text("Humerus")
+    expect(a.locator(".partCard h3")).to_have_text("Biceps brachii")
     assert not errors, errors
 
 

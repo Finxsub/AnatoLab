@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><meta name="author" content="Subash"><title>AnatoLab · 3D Anatomy Atlas by Subash</title><link rel="icon" href="brand.svg"><link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="compare.css?v=2"><script src="lucide.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><meta name="author" content="Subash"><title>AnatoLab · 3D Anatomy Atlas by Subash</title><link rel="icon" href="brand.svg"><link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="compare.css?v=4"><script src="lucide.js"></script></head>
 <body>
 <header>
 <button class="brand" data-act="atlas"><img src="brand.svg" alt=""><span>AnatoLab<small>by Subash</small></span></button>
@@ -18,7 +18,7 @@
 <div id="busy"><div></div>Preparing model</div>
 <div id="topleft"><button id="drawer" class="control icon" data-act="collapse" title="Browse library"><i data-lucide="panel-left-open"></i></button><button id="view" class="control" data-act="view"></button></div>
 <div id="topright"><button id="labelToggle" data-act="labels" class="control"><span>Labels</span><b></b></button><button class="control icon" data-act="wide" title="Expand viewer" id="expand"><i data-lucide="maximize"></i></button></div>
-<div id="rail"><button class="icon control" data-act="layers" title="Model layers"><i data-lucide="layers"></i></button><div class="control"><button class="icon" data-act="plus" title="Zoom in"><i data-lucide="plus"></i></button><button class="icon" data-act="minus" title="Zoom out"><i data-lucide="minus"></i></button><button class="icon" data-act="reset" title="Reset model"><i data-lucide="rotate-ccw"></i></button></div></div>
+<div id="rail"><button class="icon control" data-act="layers" title="Model layers"><i data-lucide="layers"></i></button><div class="control panButtons"><button class="icon" data-act="pan" data-val="-1" title="Move model up" aria-label="Move model up"><i data-lucide="arrow-up"></i></button><button class="icon" data-act="pan" data-val="1" title="Move model down" aria-label="Move model down"><i data-lucide="arrow-down"></i></button></div><div class="control"><button class="icon" data-act="plus" title="Zoom in"><i data-lucide="plus"></i></button><button class="icon" data-act="minus" title="Zoom out"><i data-lucide="minus"></i></button><button class="icon" data-act="reset" title="Reset model"><i data-lucide="rotate-ccw"></i></button></div></div>
 <div id="float"></div><div id="part"></div><div id="player"></div>
 </section>
 <aside id="info"></aside>
@@ -36,7 +36,7 @@ function rememberAction(event){
 }
 document.addEventListener('click',rememberAction)
 try{
- await import('./app.js?v=2')
+ await import('./app.js?v=4')
 }catch(error){
  console.error(error)
  const reload=document.createElement('button')

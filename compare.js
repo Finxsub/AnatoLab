@@ -1,4 +1,4 @@
-import {attachCamera,bounds,loadPart,meshTypes,modelFor} from './viewer.js?v=2'
+import {attachCamera,bounds,loadPart,meshTypes,modelFor,panVertical} from './viewer.js?v=4'
 import {graphics} from './gpu.js'
 import {clamp,raster} from './render.js'
 
@@ -16,16 +16,70 @@ function catalog(records){
   if(record.keys)keys.forEach(k=>covered.add(k))
   topics.push({name,type,region,keys,preset,record})
  }
+ const collections=topics.filter(t=>t.record.movements||t.record.boundaries)
  const types=['Bones','Cartilage','Ligaments','Muscles','Muscles',null,'Nerves',null,null,null,'Arteries','Veins']
  for(const [name,mat] of meshTypes){
   if(name.startsWith('~')||covered.has(name)||!types[mat])continue
-  topics.push({name,type:types[mat],keys:[name]})
+  topics.push({name,type:types[mat],keys:[name],groups:collections.filter(t=>t.keys.includes(name))})
  }
  return topics.sort((a,b)=>a.name.localeCompare(b.name))
 }
 
-function createPane(root,rotate,scaleFor,syncZoom,onSelect){
+// A joint or a space can include bones, vessels and muscles with separate
+// study records. Resolve the visible mesh before falling back to its group.
+function indexParts(topics){
+ const parts=new Map()
+ for(const topic of topics){
+  if(topic.record&&!topic.record.keys)continue
+  for(const key of topic.keys){
+   if(!parts.has(key))parts.set(key,topic)
+   else if(topic.record?.origin){
+    // A shared tendon cannot be attributed to just one of its muscles.
+    const other=parts.get(key)
+    parts.set(key,{name:key,type:'Tendon',keys:[key],shared:[other.name,topic.name]})
+   }
+  }
+ }
+ return parts
+}
+
+function studyRows(topic){
+ const a=topic.record
+ if(a?.origin)return [['Origin',a.origin],['Insertion',a.insertion],['Action',a.action],['Nerve',a.nerve]]
+ if(a?.landmarks)return [['Overview',a.overview],['Articulations',a.articulations],['Landmarks',a.landmarks.map(l=>l.name).join(' · ')]]
+ if(a?.isNerve)return [['Roots',a.roots],['Course',a.route],['Motor',a.motor],['Sensory',a.area],['Test',a.clinical]]
+ if(a?.movements)return [['Type',a.group],['Surfaces',a.surfaces],['Movement',a.movements.map(m=>m.name).join(' · ')],['Support',a.support]]
+ if(a?.boundaries)return [['Location',a.overview],['Contents',a.contents],['Clinical',a.clinical]]
+ if(topic.shared)return [['Shared by',topic.shared.join(' and ')]]
+ const groups=topic.groups||[]
+ const lig=groups.flatMap(t=>t.record?.ligaments||[]).find(([name])=>
+  topic.name.toLowerCase().includes(name.split(' (')[0].toLowerCase()))
+ const extent=bounds(topic.keys).span.map(n=>Math.round(n)).join(' × ')
+ return [['Structure',topic.type],['Atlas models',groups.map(t=>t.name).join(' · ')],['Support',lig?.[1]],['Model dimensions',extent+' mm (width × height × depth)']]
+}
+
+// Look at the actual frontmost pixel first. Only expand the hit area if
+// the tap landed on background, so narrow nerves are easier to select.
+function pickPart(frame,canvas,event){
+ const ids=frame.read?.()??frame.which
+ const {width:w,height:h}=canvas,rect=canvas.getBoundingClientRect()
+ const x=Math.floor((event.clientX-rect.left)*w/rect.width)
+ const y=Math.floor((event.clientY-rect.top)*h/rect.height)
+ const radius=Math.ceil((event.pointerType==='touch'?8:3)*w/rect.width)
+ let best=radius*radius,index=0
+ for(let j=Math.max(0,y-radius);j<=Math.min(h-1,y+radius);j++){
+  for(let i=Math.max(0,x-radius);i<=Math.min(w-1,x+radius);i++){
+   const id=ids[j*w+i],d=(x-i)**2+(y-j)**2
+   if(id&&d<=best){index=id;best=d}
+  }
+ }
+ return index-1
+}
+
+function createPane(root,parts,rotate,scaleFor,syncZoom,onSelect){
  const canvas=root.querySelector('canvas'),status=root.querySelector('.modelStatus')
+ const card=root.querySelector('.partCard'),facts=card.querySelector('dl')
+ const markers=root.querySelectorAll('.attachment')
  const camera={yaw:0,pitch:0,zoom:1,x:0,y:0}
  const buffer={}
  let gpu,ctx,items=[],frame,fit,focus,version=0,raf,timer
@@ -57,23 +111,61 @@ function createPane(root,rotate,scaleFor,syncZoom,onSelect){
    frame=raster(W,H,items,view,!fast,buffer)
    ctx.putImageData(new ImageData(frame.pixels,W,H),0,0)
   }
+  markers.forEach((marker,i)=>{
+   const pin=focus?.preset?.pins?.[i]
+   if(!pin){marker.hidden=true;return}
+   const [x,y]=frame.project(pin[0])
+   marker.hidden=x<0||x>W||y<0||y>H
+   marker.style.left=x/W*100+'%'
+   marker.style.top=y/H*100+'%'
+  })
  }
- function highlight(topic){
-  focus=focus===topic?null:topic
-  for(const ob of items)ob.active=!!focus?.keys.includes(ob.name)
-  root.querySelectorAll('.structure').forEach((el,i)=>el.setAttribute('aria-pressed',pane.selection[i]===focus))
+ function inspect(topic,key){
+  focus=topic
+  markers.forEach(marker=>marker.hidden=true)
+  card.hidden=!topic
+  card.classList.remove('expanded')
+  card.querySelector('.expandPart').setAttribute('aria-expanded','false')
+  for(const ob of items)ob.active=!!topic?.keys.includes(ob.name)
+  root.querySelectorAll('.structure').forEach((el,i)=>el.setAttribute('aria-pressed',pane.selection[i]===topic))
+  if(topic){
+   card.querySelector('h3').textContent=topic.name
+   const part=key&&topic.keys.length>1?key:null
+   card.querySelector('small').textContent=[part,topic.region||topic.type].filter(Boolean).join(' · ')
+   facts.replaceChildren()
+   for(const [label,text] of studyRows(topic)){
+    if(!text)continue
+    const dt=document.createElement('dt'),dd=document.createElement('dd')
+    dt.textContent=label
+    dd.textContent=text
+    facts.append(dt,dd)
+   }
+   if(topic.preset?.pins){
+    facts.classList.add('hasPins')
+    const note=document.createElement('small')
+    note.textContent='Dots show representative attachments. Some are estimated or on the far side.'
+    facts.append(note)
+   }else facts.classList.remove('hasPins')
+   facts.scrollTop=0
+  }
   render()
+ }
+ card.querySelector('.dismissPart').onclick=()=>inspect(null)
+ card.querySelector('.expandPart').onclick=()=>{
+  const expanded=card.classList.toggle('expanded')
+  card.querySelector('.expandPart').setAttribute('aria-expanded',expanded)
  }
  attachCamera(canvas,camera,fast=>{
   syncZoom(pane,fast)
   render(fast)
  },()=>rotate(pane),e=>{
   if(!frame)return
-  const x=Math.floor(e.offsetX*canvas.width/canvas.clientWidth),y=Math.floor(e.offsetY*canvas.height/canvas.clientHeight)
-  const hit=items[(frame.read?.()??frame.which)[y*canvas.width+x]-1]
-  const matches=pane.selection.filter(t=>t.keys.includes(hit?.name))
-  highlight(matches.find(t=>t.keys.length===1)||matches[0])
-  root.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  const hit=items[pickPart(frame,canvas,e)]
+  if(!hit){inspect(null);return}
+  const name=hit.name
+  const topic=parts.get(name)||pane.selection.find(t=>t.keys.includes(name))
+  inspect(topic,name)
+  root.querySelector('.structure[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
  })
  function reset(){
   Object.assign(camera,{yaw:fit?.yaw??0,pitch:fit?.pitch??0,zoom:1,x:0,y:0})
@@ -95,7 +187,7 @@ function createPane(root,rotate,scaleFor,syncZoom,onSelect){
    items=data
    status.replaceChildren()
    canvas.style.visibility='visible'
-   highlight(null)
+   inspect(focus)
   }catch(err){
    if(id!==version)return
    console.warn(err)
@@ -108,6 +200,7 @@ function createPane(root,rotate,scaleFor,syncZoom,onSelect){
  }
  function select(selection){
   pane.selection=selection
+  inspect(null)
   root.classList.toggle('empty',!selection.length)
   root.querySelector('.count').textContent=selection.length
   root.querySelector('.chips').replaceChildren(...selection.map(topic=>{
@@ -115,8 +208,8 @@ function createPane(root,rotate,scaleFor,syncZoom,onSelect){
    const label=document.createElement('button'),remove=document.createElement('button')
    label.className='structure'
    label.textContent=topic.name
-   label.title='Highlight '+topic.name
-   label.onclick=()=>highlight(topic)
+   label.title='Inspect '+topic.name
+   label.onclick=()=>inspect(focus===topic?null:topic)
    remove.textContent='×'
    remove.setAttribute('aria-label','Remove '+topic.name)
    remove.onclick=()=>select(selection.filter(t=>t!==topic))
@@ -141,6 +234,8 @@ function createPane(root,rotate,scaleFor,syncZoom,onSelect){
  }
  const pane={root,camera,selection:[],select,render,scale}
  root.querySelector('.resetModel').onclick=reset
+ root.querySelector('.panUp').onclick=()=>panVertical(canvas,camera,-1,render)
+ root.querySelector('.panDown').onclick=()=>panVertical(canvas,camera,1,render)
  root.querySelector('.clearModel').onclick=()=>select([])
  root.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
   camera.zoom=clamp(camera.zoom*Number(b.dataset.zoom),.28,8)
@@ -151,7 +246,7 @@ function createPane(root,rotate,scaleFor,syncZoom,onSelect){
 }
 
 export function comparison(records,icon,onSelection){
- const topics=catalog(records)
+ const topics=catalog(records),parts=indexParts(topics)
  const byRecord=new Map(topics.filter(t=>t.record).map(t=>[t.record,t]))
  let dialog,panes,picker,linked=false,matched=false
  const stage=document.querySelector('#stage')
@@ -217,6 +312,8 @@ export function comparison(records,icon,onSelection){
      </div>
      <div class="modelArea">
       <canvas class="solid" tabindex="0" aria-label="Model ${side}. Drag or use arrow keys to rotate. Scroll or pinch to zoom."></canvas>
+      <i hidden class="attachment" aria-hidden="true"></i>
+      <i hidden class="attachment insertionDot" aria-hidden="true"></i>
       <div class="modelStatus" role="status"></div>
       <div class="emptyModel">
        ${icon(i?'network':'bone')}
@@ -225,14 +322,24 @@ export function comparison(records,icon,onSelection){
        <button class="example">${i?'Try arm nerves':'Try forearm bones'}${icon('arrow-right')}</button>
       </div>
       <div class="modelTools">
+       ${tool('panUp','arrow-up','Move model up')}
+       ${tool('panDown','arrow-down','Move model down')}
        ${tool('','plus','Zoom in',1.25)}
        ${tool('','minus','Zoom out',0.8)}
        ${tool('resetModel','rotate-ccw','Reset view')}
       </div>
      </div>
+     <div class="partCard" hidden>
+      <div class="partHeading">
+       <div aria-live="polite"><h3></h3><small></small></div>
+       ${tool('expandPart','chevron-up','Toggle full details')}
+       ${tool('dismissPart','x','Close details')}
+      </div>
+      <dl tabindex="0"></dl>
+     </div>
      <div class="chips"></div>
     </section>`).join('')}</div>
-   <small class="compareHint">Drag to rotate · Scroll or pinch to zoom · Shift + drag to pan · Select a name to highlight</small>`
+   <small class="compareHint">Drag to rotate · Scroll or pinch to zoom · Shift + drag to pan · Tap a structure or its name for details</small>`
   picker=document.createElement('dialog')
   picker.id='structurePicker'
   picker.setAttribute('aria-labelledby','pickTitle')
@@ -270,7 +377,7 @@ export function comparison(records,icon,onSelection){
    link.disabled=match.disabled=i===0
   })
   panes=[...dialog.querySelectorAll('.comparePane')].map((root,i)=>{
-   const pane=createPane(root,rotate,scaleFor,syncZoom,()=>{
+   const pane=createPane(root,parts,rotate,scaleFor,syncZoom,()=>{
     if(i===0&&!dialog.open)updateLibrary()
    })
    root.querySelector('.addModel').onclick=()=>pick(pane)
@@ -280,6 +387,11 @@ export function comparison(records,icon,onSelection){
    }
    return pane
   })
+  // Opening details changes the space available for fitting either model.
+  const resize=new ResizeObserver(()=>{
+   if(matched&&dialog.open)panes.forEach(p=>p.render())
+  })
+  for(const pane of panes)resize.observe(pane.root.querySelector('.modelArea'))
  }
  function pick(pane){
   const selected=new Set(pane.selection)

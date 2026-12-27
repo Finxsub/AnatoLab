@@ -139,3 +139,11 @@ canvas.solid{mask-image:none}
 @media(max-width:720px){#info{padding-bottom:calc(85px + env(safe-area-inset-bottom))}}
 button[aria-busy=true]{color:var(--aqua);cursor:progress}
 button[aria-busy=true] svg.lucide{animation:spin 1s linear infinite}
+#rail .panButtons{border-color:#415169}
+@media(max-height:660px) and (min-width:721px){
+ #rail{bottom:96px;gap:5px}
+ #rail div button.icon{height:30px}
+}
+@media(max-height:460px) and (min-width:721px){
+ #rail{flex-direction:row;align-items:flex-end;bottom:78px}
+}

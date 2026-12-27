@@ -278,13 +278,18 @@ attachCamera(canvas,V,render,()=>{V.view='Free view';V.update()},e=>{
  V.pick(useNames[index-1]||'')
 })
 
+export function panVertical(canvas,camera,direction,redraw){
+ camera.y+=direction*Math.max(18,canvas.clientHeight*.12)
+ redraw()
+}
+
 export function attachCamera(canvas,camera,render,rotate,pick){
  let drag,pointers=new Map(),gap=0
  const dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
  canvas.onpointerdown=e=>{
   canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);cancelAnimationFrame(camera.ease)
   if(pointers.size===2)gap=dist()
-  drag={x:e.clientX,y:e.clientY,d:0,pan:e.shiftKey||e.button===2}
+  drag={x:e.clientX,y:e.clientY,d:pointers.size>1?99:0,pan:e.shiftKey||e.button===2}
  }
  canvas.onpointermove=e=>{
   if(!drag||!pointers.has(e.pointerId))return
@@ -296,7 +301,7 @@ export function attachCamera(canvas,camera,render,rotate,pick){
   render(true)
  }
  canvas.onpointerup=canvas.onpointercancel=e=>{
-  if(drag&&drag.d<5&&e.type==='pointerup')pick(e)
+  if(drag&&!drag.pan&&drag.d<(e.pointerType==='touch'?10:5)&&e.type==='pointerup')pick(e)
   pointers.delete(e.pointerId);let left=[...pointers.values()][0];drag=left?{x:left.clientX,y:left.clientY,d:99,pan:false}:null;render()
  }
  canvas.onwheel=e=>{e.preventDefault();let z=camera.zoom;camera.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,8);camera.x+=(e.offsetX-canvas.clientWidth*.5-camera.x)*(1-camera.zoom/z);camera.y+=(e.offsetY-canvas.clientHeight*.5-camera.y)*(1-camera.zoom/z);render(true)}

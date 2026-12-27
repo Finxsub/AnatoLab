@@ -18,7 +18,9 @@ You can also open **Compare** directly from the atlas. If Model A is empty, it s
 
 - **Single** shows A alone. **Split** restores B beside it, or below it on a portrait phone. Your selections last until you clear them or reload the page.
 - Drag to rotate, pinch or scroll to zoom, and Shift-drag to pan. **Link rotation** aligns both views. **Match scale** uses the same distance per screen pixel and synchronizes zoom. The reset button restores the default view.
-- Tap a structure or its name to highlight it. Use × to remove a selection. Shared parts appear once and stay visible while another selection includes them.
+- Tap a structure or its name to highlight it and open its study card. You can inspect a single bone inside a joint. Muscle cards show origin, insertion, action and nerve supply. Green and coral dots mark representative attachments, including estimated points. Scroll or expand the card for more information.
+- Use the up and down arrows to move a model vertically without rotating it. They also work in the regular and expanded atlas.
+- Use × to remove a selection. Shared parts appear once and stay visible while another selection includes them.
 - Bones, muscles and nerves use their own meshes. Joints and modeled spaces include their surrounding parts in a static pose. Diagram-only topics and muscles without individual models are omitted. Use the atlas for movement playback.
 
 ## Running locally

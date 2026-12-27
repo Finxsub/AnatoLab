@@ -1,9 +1,9 @@
-import {comparison} from './compare.js?v=2'
+import {comparison} from './compare.js?v=4'
 import {nerves} from './nerves.js'
 import {install,motionScene,viva} from './movers.js'
 import {whole,templates,regions,systemNames} from './regions.js'
 import {joints,spaces} from './study.js'
-import {V,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds} from './viewer.js?v=2'
+import {V,regionView,nativeKey,revealPin,focusPoint,resetView,build,render,modelFor,updateView,still,bounds,panVertical} from './viewer.js?v=4'
 import {clamp} from './render.js'
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const [bones,muscles,bm,mm,practice]=await Promise.all(['bones','muscles','bone-mesh','muscle-mesh','practice'].map(s=>fetch(s+'.json').then(r=>r.json())))
@@ -349,6 +349,7 @@ const actions={
  view:()=>pop(Object.keys(views).map(n=>opt('angle',n,n,n===V.view)).join('')),
  angle:k=>updateView(...views[k],k),
  wide:()=>{let on=body.classList.toggle('wide');$('#expand').innerHTML=icon(on?'minimize':'maximize');$('#expand').title=on?'Exit expanded view':'Expand viewer'},
+ pan:direction=>panVertical($('#viewport canvas'),V,+direction,render),
  plus:()=>{V.zoom=clamp(V.zoom*1.25,.28,5);render()},minus:()=>{V.zoom=clamp(V.zoom/1.25,.28,5);render()},
  labels:()=>{V.labels=!V.labels;labelButton();render()},
  reset:()=>{if(rec.whole||rec.movements||rec.isNerve){choose(rec,false);return}stop();V.pick('');V.marker='';build(V.c,rec);controls();if(tab===1&&rec.movements)panel()},
