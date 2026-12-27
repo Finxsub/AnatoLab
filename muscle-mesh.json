@@ -1,0 +1,652 @@
+{
+  "Pectoralis major": [
+    "(Abdominal part of pectoralis major muscle)",
+    "Clavicular head of pectoralis major muscle",
+    "Sternocostal head of pectoralis major muscle"
+  ],
+  "Pectoralis minor": [
+    "Pectoralis minor muscle"
+  ],
+  "Subclavius": [
+    "Subclavius muscle"
+  ],
+  "Serratus anterior": [
+    "Serratus anterior muscle"
+  ],
+  "Trapezius": [
+    "Ascending part of trapezius muscle",
+    "Descending part of trapezius muscle",
+    "Transverse part of trapezius muscle"
+  ],
+  "Latissimus dorsi": [
+    "Latissimus dorsi muscle"
+  ],
+  "Levator scapulae": [
+    "Levator scapulae"
+  ],
+  "Rhomboid minor": [
+    "Rhomboid minor muscle"
+  ],
+  "Rhomboid major": [
+    "Rhomboid major muscle"
+  ],
+  "Deltoid": [
+    "Acromial part of deltoid muscle",
+    "Clavicular part of deltoid muscle",
+    "Scapular spinal part of deltoid muscle"
+  ],
+  "Teres major": [
+    "Teres major muscle"
+  ],
+  "Supraspinatus": [
+    "Supraspinatus muscle"
+  ],
+  "Infraspinatus": [
+    "Infraspinatus muscle"
+  ],
+  "Teres minor": [
+    "Teres minor muscle"
+  ],
+  "Subscapularis": [
+    "Subscapularis muscle"
+  ],
+  "Biceps brachii": [
+    "Long head of biceps brachii",
+    "Short head of biceps brachii"
+  ],
+  "Brachialis": [
+    "Brachialis muscle"
+  ],
+  "Coracobrachialis": [
+    "Coracobrachialis muscle"
+  ],
+  "Triceps brachii": [
+    "Lateral head of triceps brachii",
+    "Long head of triceps brachii",
+    "Medial head of triceps brachii"
+  ],
+  "Anconeus": [
+    "Anconeus muscle"
+  ],
+  "Pronator teres": [
+    "Deep head of pronator teres",
+    "Superficial head of pronator teres"
+  ],
+  "Flexor carpi radialis": [
+    "Flexor carpi radialis"
+  ],
+  "Palmaris longus": [
+    "Palmaris longus muscle"
+  ],
+  "Flexor carpi ulnaris": [
+    "Humeral head of flexor carpi ulnaris",
+    "Ulnar head of flexor carpi ulnaris"
+  ],
+  "Flexor digitorum superficialis": [
+    "Humero-ulnar head of flexor digitorum superficialis",
+    "Radial head of flexor digitorum superficialis"
+  ],
+  "Flexor digitorum profundus": [
+    "Flexor digitorum profundus"
+  ],
+  "Flexor pollicis longus": [
+    "Flexor pollicis longus"
+  ],
+  "Pronator quadratus": [
+    "Pronator quadratus"
+  ],
+  "Brachioradialis": [
+    "Brachioradialis muscle"
+  ],
+  "Extensor carpi radialis longus": [
+    "Extensor carpi radialis longus"
+  ],
+  "Extensor carpi radialis brevis": [
+    "Extensor carpi radialis brevis"
+  ],
+  "Extensor digitorum": [
+    "Extensor digitorum"
+  ],
+  "Extensor digiti minimi": [
+    "Extensor digiti minimi"
+  ],
+  "Extensor carpi ulnaris": [
+    "Humeral head of extensor carpi ulnaris",
+    "Ulnar head of extensor carpi ulnaris"
+  ],
+  "Supinator": [
+    "Supinator"
+  ],
+  "Abductor pollicis longus": [
+    "Abductor pollicis longus"
+  ],
+  "Extensor pollicis brevis": [
+    "Extensor pollicis brevis"
+  ],
+  "Extensor pollicis longus": [
+    "Extensor pollicis longus"
+  ],
+  "Extensor indicis": [
+    "Extensor indicis"
+  ],
+  "Abductor pollicis brevis": [
+    "Abductor pollicis brevis"
+  ],
+  "Flexor pollicis brevis": [
+    "Deep head of flexor pollicis brevis",
+    "Superficial head of flexor pollicis brevis"
+  ],
+  "Opponens pollicis": [
+    "Opponens pollicis muscle"
+  ],
+  "Adductor pollicis": [
+    "Oblique head of adductor pollicis",
+    "Transverse head of adductor pollicis"
+  ],
+  "Abductor digiti minimi (hand)": [
+    "Abductor digiti minimi of hand"
+  ],
+  "Flexor digiti minimi brevis (hand)": [
+    "Flexor digiti minimi of hand"
+  ],
+  "Opponens digiti minimi": [
+    "Opponens digiti minimi muscle of hand"
+  ],
+  "Palmaris brevis": [],
+  "Lumbricals (hand)": [
+    "Lumbrical muscles of hand"
+  ],
+  "Palmar interossei": [
+    "Palmar interossei muscles"
+  ],
+  "Dorsal interossei (hand)": [
+    "Dorsal interossei muscles of hand"
+  ],
+  "Psoas major": [
+    "Psoas major"
+  ],
+  "Iliacus": [
+    "Iliacus muscle"
+  ],
+  "Gluteus maximus": [
+    "Gluteus maximus muscle"
+  ],
+  "Gluteus medius": [
+    "Gluteus medius muscle"
+  ],
+  "Gluteus minimus": [
+    "Gluteus minimus muscle"
+  ],
+  "Tensor fasciae latae": [
+    "Tensor fasciae latae"
+  ],
+  "Piriformis": [
+    "Piriformis muscle"
+  ],
+  "Obturator internus": [
+    "Obturator internus"
+  ],
+  "Superior gemellus": [
+    "Superior gemellus muscle"
+  ],
+  "Inferior gemellus": [
+    "Inferior gemellus muscle"
+  ],
+  "Quadratus femoris": [
+    "Quadratus femoris muscle"
+  ],
+  "Rectus femoris": [
+    "Rectus femoris muscle"
+  ],
+  "Vastus lateralis": [
+    "Vastus lateralis muscle"
+  ],
+  "Vastus medialis": [
+    "Vastus medialis muscle"
+  ],
+  "Vastus intermedius": [
+    "Vastus intermedius muscle"
+  ],
+  "Sartorius": [
+    "Sartorius muscle"
+  ],
+  "Articularis genus": [],
+  "Pectineus": [
+    "Pectineus muscle"
+  ],
+  "Adductor longus": [
+    "Adductor longus"
+  ],
+  "Adductor brevis": [
+    "Adductor brevis"
+  ],
+  "Adductor magnus": [
+    "Adductor magnus"
+  ],
+  "Adductor minimus": [
+    "(Adductor minimus)"
+  ],
+  "Gracilis": [
+    "Gracilis muscle"
+  ],
+  "Obturator externus": [
+    "Obturator externus"
+  ],
+  "Biceps femoris": [
+    "Long head of biceps femoris",
+    "Short head of biceps femoris"
+  ],
+  "Semitendinosus": [
+    "Semitendinosus muscle"
+  ],
+  "Semimembranosus": [
+    "Semimembranosus muscle"
+  ],
+  "Tibialis anterior": [
+    "Tibialis anterior muscle"
+  ],
+  "Extensor hallucis longus": [
+    "Extensor hallucis longus"
+  ],
+  "Extensor digitorum longus": [
+    "Extensor digitorum longus",
+    "Tendon of extensor digitorum longus"
+  ],
+  "Fibularis tertius": [
+    "Fibularis tertius muscle"
+  ],
+  "Fibularis longus": [
+    "Fibularis longus muscle"
+  ],
+  "Fibularis brevis": [
+    "Fibularis brevis muscle"
+  ],
+  "Gastrocnemius": [
+    "Lateral head of gastrocnemius",
+    "Medial head of gastrocnemius",
+    "Calcaneal tendon"
+  ],
+  "Soleus": [
+    "Soleus muscle",
+    "Calcaneal tendon"
+  ],
+  "Plantaris": [
+    "Plantaris muscle"
+  ],
+  "Popliteus": [
+    "Popliteus muscle"
+  ],
+  "Tibialis posterior": [
+    "Tibialis posterior muscle"
+  ],
+  "Flexor digitorum longus": [
+    "Flexor digitorum longus"
+  ],
+  "Flexor hallucis longus": [
+    "Flexor hallucis longus"
+  ],
+  "Extensor digitorum brevis": [
+    "Extensor digitorum brevis"
+  ],
+  "Extensor hallucis brevis": [
+    "Extensor hallucis brevis"
+  ],
+  "Abductor hallucis": [
+    "Abductor hallucis"
+  ],
+  "Flexor digitorum brevis": [
+    "Flexor digitorum brevis"
+  ],
+  "Abductor digiti minimi (foot)": [
+    "Abductor digiti minimi of foot"
+  ],
+  "Quadratus plantae": [
+    "Quadratus plantae muscle"
+  ],
+  "Lumbricals (foot)": [
+    "Lumbrical muscles of foot"
+  ],
+  "Flexor hallucis brevis": [
+    "Lateral head of flexor hallucis brevis",
+    "Medial head of flexor hallucis brevis"
+  ],
+  "Adductor hallucis": [
+    "Oblique head of adductor hallucis",
+    "Transverse head of adductor hallucis"
+  ],
+  "Flexor digiti minimi brevis (foot)": [
+    "Flexor digiti minimi of foot"
+  ],
+  "Opponens digiti minimi (foot)": [
+    "(Opponens digiti minimi muscle of foot)"
+  ],
+  "Plantar interossei": [
+    "Plantar interossei muscles"
+  ],
+  "Dorsal interossei (foot)": [
+    "Dorsal interossei muscles of foot"
+  ],
+  "Rectus abdominis": [
+    "Rectus abdominis muscle"
+  ],
+  "External oblique": [
+    "External abdominal oblique muscle"
+  ],
+  "Internal oblique": [
+    "Internal abdominal oblique muscle"
+  ],
+  "Transversus abdominis": [
+    "Transversus abdominis muscle"
+  ],
+  "Pyramidalis": [
+    "Pyramidalis muscle"
+  ],
+  "Quadratus lumborum": [
+    "Quadratus lumborum muscle"
+  ],
+  "Psoas minor": [],
+  "Diaphragm": [
+    "Diaphragm"
+  ],
+  "External intercostals": [
+    "External intercostal muscles"
+  ],
+  "Internal intercostals": [
+    "Internal intercostal muscles"
+  ],
+  "Innermost intercostals": [
+    "Innermost intercostal muscles"
+  ],
+  "Transversus thoracis": [
+    "Transversus thoracis muscle"
+  ],
+  "Subcostales": [],
+  "Serratus posterior superior": [
+    "Serratus posterior superior muscle"
+  ],
+  "Serratus posterior inferior": [
+    "Serratus posterior inferior muscle"
+  ],
+  "Iliocostalis": [
+    "Iliocostalis colli muscle",
+    "Iliocostalis lumborum muscle",
+    "Iliocostalis thoracis muscle"
+  ],
+  "Longissimus": [
+    "Longissimus capitis muscle",
+    "Longissimus colli muscle",
+    "Longissimus thoracis muscle"
+  ],
+  "Spinalis": [
+    "Spinalis capitis muscle",
+    "Spinalis colli muscle",
+    "Spinalis thoracis muscle"
+  ],
+  "Semispinalis": [
+    "Semispinalis colli muscle",
+    "Semispinalis thoracis muscle"
+  ],
+  "Multifidus": [
+    "Multifidus colli muscle",
+    "Multifidus lumborum muscle",
+    "Multifidus thoracis muscle"
+  ],
+  "Rotatores": [
+    "Rotatores"
+  ],
+  "Interspinales": [
+    "Interspinales colli muscles",
+    "Interspinales lumborum muscles",
+    "Interspinales thoracis muscles"
+  ],
+  "Intertransversarii": [
+    "Dorsal parts of lateral intertransversarii lumborum muscles",
+    "Ventral parts of lateral intertransversarii lumborum muscles"
+  ],
+  "Levatores costarum": [
+    "Levatores breves costarum",
+    "Levatores longi costarum"
+  ],
+  "Puborectalis": [
+    "Pubo-analis muscle"
+  ],
+  "Pubococcygeus": [
+    "Pubococcygeus muscle"
+  ],
+  "Iliococcygeus": [
+    "Iliococcygeus muscle"
+  ],
+  "Coccygeus": [
+    "Coccygeus muscle"
+  ],
+  "External anal sphincter": [
+    "External anal sphincter"
+  ],
+  "External urethral sphincter": [],
+  "Superficial transverse perineal": [],
+  "Deep transverse perineal": [],
+  "Ischiocavernosus": [],
+  "Bulbospongiosus": [],
+  "Sternocleidomastoid": [
+    "Sternocleidomastoid muscle"
+  ],
+  "Platysma": [
+    "Platysma"
+  ],
+  "Digastric": [
+    "Anterior belly of digastric muscle",
+    "Intermediate tendon of digastric muscle",
+    "Posterior belly of digastric muscle"
+  ],
+  "Stylohyoid": [
+    "Stylohyoid muscle"
+  ],
+  "Mylohyoid": [
+    "Mylohyoid muscle"
+  ],
+  "Geniohyoid": [
+    "Geniohyoid muscle"
+  ],
+  "Sternohyoid": [
+    "Sternohyoid muscle"
+  ],
+  "Omohyoid": [
+    "Omohyoid muscle"
+  ],
+  "Sternothyroid": [
+    "Sternothyroid muscle"
+  ],
+  "Thyrohyoid": [
+    "Thyrohyoid muscle"
+  ],
+  "Anterior scalene": [
+    "Scalenus anterior muscle"
+  ],
+  "Middle scalene": [
+    "Scalenus medius muscle"
+  ],
+  "Posterior scalene": [
+    "Scalenus posterior muscle"
+  ],
+  "Longus colli": [
+    "Longus colli muscle"
+  ],
+  "Longus capitis": [
+    "Longus capitis muscle"
+  ],
+  "Rectus capitis anterior": [
+    "Rectus anterior capitis muscle"
+  ],
+  "Rectus capitis lateralis": [
+    "Rectus lateralis capitis muscle"
+  ],
+  "Splenius capitis": [
+    "Splenius capitis muscle"
+  ],
+  "Splenius cervicis": [
+    "Splenius colli muscle"
+  ],
+  "Rectus capitis posterior major": [
+    "Rectus posterior major capitis muscle"
+  ],
+  "Rectus capitis posterior minor": [
+    "Rectus posterior minor capitis muscle"
+  ],
+  "Obliquus capitis superior": [
+    "Obliquus superior capitis muscle"
+  ],
+  "Obliquus capitis inferior": [
+    "Obliquus inferior capitis muscle"
+  ],
+  "Masseter": [
+    "Deep part of masseter",
+    "Superficial part of masseter"
+  ],
+  "Temporalis": [
+    "Temporalis muscle"
+  ],
+  "Medial pterygoid": [
+    "Medial pterygoid muscle"
+  ],
+  "Lateral pterygoid": [
+    "Inferior head of lateral pterygoid muscle",
+    "Superior head of lateral pterygoid muscle"
+  ],
+  "Occipitofrontalis": [
+    "Occipitalis muscle",
+    "Frontalis muscle"
+  ],
+  "Temporoparietalis": [
+    "Temporoparietalis muscle"
+  ],
+  "Orbicularis oculi": [
+    "Orbital part of orbicularis oculi",
+    "Palpebral part of orbicularis oculi"
+  ],
+  "Corrugator supercilii": [
+    "Corrugator supercilii"
+  ],
+  "Nasalis": [
+    "Nasalis muscle"
+  ],
+  "Procerus": [
+    "Procerus muscle"
+  ],
+  "Depressor septi nasi": [
+    "Depressor septi nasi"
+  ],
+  "Orbicularis oris": [
+    "Orbicularis oris muscle"
+  ],
+  "Buccinator": [
+    "Bucinator"
+  ],
+  "Zygomaticus major": [
+    "Zygomaticus major muscle"
+  ],
+  "Zygomaticus minor": [
+    "Zygomaticus minor muscle"
+  ],
+  "Levator labii superioris": [
+    "Levator labii superioris"
+  ],
+  "Levator labii superioris alaeque nasi": [
+    "Levator nasolabialis"
+  ],
+  "Levator anguli oris": [
+    "Levator anguli oris"
+  ],
+  "Risorius": [
+    "Risorius muscle"
+  ],
+  "Depressor anguli oris": [
+    "Depressor anguli oris"
+  ],
+  "Depressor labii inferioris": [
+    "Depressor labii inferioris"
+  ],
+  "Mentalis": [
+    "Mentalis muscle"
+  ],
+  "Auricularis anterior": [],
+  "Auricularis superior": [],
+  "Auricularis posterior": [],
+  "Tensor tympani": [],
+  "Stapedius": [],
+  "Superior rectus": [
+    "Superior rectus muscle"
+  ],
+  "Inferior rectus": [
+    "Inferior rectus muscle"
+  ],
+  "Medial rectus": [
+    "Medial rectus muscle"
+  ],
+  "Lateral rectus": [
+    "Lateral rectus muscle"
+  ],
+  "Superior oblique": [
+    "Superior oblique muscle"
+  ],
+  "Inferior oblique": [
+    "Inferior oblique muscle"
+  ],
+  "Levator palpebrae superioris": [
+    "Levator palpebrae superioris"
+  ],
+  "Genioglossus": [
+    "Genioglossus muscle"
+  ],
+  "Hyoglossus": [
+    "Hyoglossus muscle"
+  ],
+  "Styloglossus": [],
+  "Palatoglossus": [],
+  "Superior longitudinal (tongue)": [],
+  "Inferior longitudinal (tongue)": [],
+  "Transverse (tongue)": [],
+  "Vertical (tongue)": [],
+  "Tensor veli palatini": [],
+  "Levator veli palatini": [],
+  "Musculus uvulae": [],
+  "Palatopharyngeus": [
+    "Palatopharyngeus muscle"
+  ],
+  "Stylopharyngeus": [
+    "Stylopharyngeus muscle"
+  ],
+  "Salpingopharyngeus": [],
+  "Superior pharyngeal constrictor": [
+    "Superior pharyngeal constrictor"
+  ],
+  "Middle pharyngeal constrictor": [
+    "Middle pharyngeal constrictor"
+  ],
+  "Inferior pharyngeal constrictor": [
+    "Inferior pharyngeal constrictor"
+  ],
+  "Cricothyroid": [
+    "Oblique part of cricothyroid muscle",
+    "Straight part of cricothyroid muscle"
+  ],
+  "Thyroarytenoid": [
+    "External part of thyro-arytenoid muscle"
+  ],
+  "Vocalis": [],
+  "Posterior cricoarytenoid": [
+    "Posterior crico-arytenoid muscle"
+  ],
+  "Lateral cricoarytenoid": [
+    "Lateral crico-arytenoid muscle"
+  ],
+  "Transverse arytenoid": [
+    "Transverse arytenoid muscle"
+  ],
+  "Oblique arytenoid": [],
+  "Aryepiglottic muscle": [
+    "Ary-epiglottic part of oblique arytenoid muscle"
+  ],
+  "Thyroepiglottic muscle": [
+    "Thyro-epiglottic part of thyro-arytenoid muscle"
+  ]
+}

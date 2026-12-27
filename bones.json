@@ -1,0 +1,3882 @@
+[
+  {
+    "name": "Clavicle",
+    "region": "Upper limb",
+    "group": "Pectoral girdle",
+    "count": 2,
+    "overview": "S-shaped long bone holding the shoulder away from the thorax. It is the first bone to begin ossifying. Its medial two thirds bow forward and its lateral third curves backward.",
+    "landmarks": [
+      {
+        "name": "Sternal end",
+        "description": "Bulky medial end meets the manubrium and first costal cartilage."
+      },
+      {
+        "name": "Acromial end",
+        "description": "Flattened lateral end meets the acromion."
+      },
+      {
+        "name": "Conoid tubercle",
+        "description": "Inferoposterior projection near the lateral end for the conoid ligament."
+      },
+      {
+        "name": "Trapezoid line",
+        "description": "Runs forward and laterally from the conoid tubercle for the trapezoid ligament."
+      },
+      {
+        "name": "Subclavian groove",
+        "description": "Inferior shaft attachment of subclavius."
+      },
+      {
+        "name": "Costoclavicular impression",
+        "description": "Inferomedial attachment of the costoclavicular ligament."
+      },
+      {
+        "name": "Medial shaft",
+        "description": "Gives origin to the clavicular heads of sternocleidomastoid superiorly and pectoralis major anteriorly."
+      },
+      {
+        "name": "Lateral third",
+        "description": "Deltoid arises on the anterior border and trapezius inserts on the posterior border."
+      }
+    ],
+    "articulations": "Sternoclavicular and acromioclavicular joints. The sternoclavicular joint is the only bony link from upper limb to axial skeleton.",
+    "clinical": "Fractures often occur near the junction of the middle and lateral thirds. Sternocleidomastoid elevates the medial fragment.",
+    "tip": "Side it with the smooth face up and conoid tubercle down and back."
+  },
+  {
+    "name": "Scapula",
+    "region": "Upper limb",
+    "group": "Pectoral girdle",
+    "count": 2,
+    "overview": "Triangular flat bone over ribs 2–7. The lateral angle carries the shoulder socket.",
+    "landmarks": [
+      {
+        "name": "Spine",
+        "description": "Posterior ridge separating supraspinous and infraspinous fossae. Deltoid and trapezius attach here."
+      },
+      {
+        "name": "Acromion",
+        "description": "Lateral continuation of the spine that forms the shoulder tip."
+      },
+      {
+        "name": "Coracoid process",
+        "description": "Anterior hook for pectoralis minor, coracobrachialis and the short head of biceps."
+      },
+      {
+        "name": "Glenoid cavity",
+        "description": "Shallow lateral socket deepened by the labrum."
+      },
+      {
+        "name": "Supraglenoid tubercle",
+        "description": "Long head of biceps arises here and from the superior labrum."
+      },
+      {
+        "name": "Infraglenoid tubercle",
+        "description": "Long head of triceps arises below the socket."
+      },
+      {
+        "name": "Suprascapular notch",
+        "description": "Superior border. Suprascapular nerve passes under the superior transverse scapular ligament."
+      },
+      {
+        "name": "Subscapular fossa",
+        "description": "Broad concave costal surface for subscapularis."
+      },
+      {
+        "name": "Supraspinous fossa",
+        "description": "Origin of supraspinatus above the spine."
+      },
+      {
+        "name": "Infraspinous fossa",
+        "description": "Origin of infraspinatus below the spine."
+      },
+      {
+        "name": "Medial border",
+        "description": "Rhomboids attach posteriorly and serratus anterior attaches on the costal side."
+      },
+      {
+        "name": "Inferior angle",
+        "description": "Points down and swings laterally in upward rotation."
+      },
+      {
+        "name": "Lateral border",
+        "description": "Thick edge with attachments for teres minor and major."
+      },
+      {
+        "name": "Superior angle",
+        "description": "Near the T2 level at rest, close to the insertion of levator scapulae."
+      },
+      {
+        "name": "Spinoglenoid notch",
+        "description": "Passage for suprascapular nerve and vessels from the supraspinous to the infraspinous fossa."
+      }
+    ],
+    "articulations": "Glenohumeral and acromioclavicular joints. Scapulothoracic gliding is a functional articulation.",
+    "clinical": "Long thoracic nerve injury weakens serratus anterior, causing medial winging on a wall push.",
+    "tip": "Army over, Navy under. At the notch, the artery usually crosses over the ligament and the nerve goes under."
+  },
+  {
+    "name": "Humerus",
+    "region": "Upper limb",
+    "group": "Arm",
+    "count": 2,
+    "overview": "Long bone of the arm. Orient the rounded head medially, upward and slightly backward.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Fits the glenoid cavity."
+      },
+      {
+        "name": "Anatomical neck",
+        "description": "Groove around the head, near most of the capsular attachment. Inferiorly the capsule extends farther down the shaft."
+      },
+      {
+        "name": "Surgical neck",
+        "description": "Below both tubercles, close to the axillary nerve and posterior circumflex humeral artery."
+      },
+      {
+        "name": "Greater tubercle",
+        "description": "Superior, middle and inferior facets receive supraspinatus, infraspinatus and teres minor respectively."
+      },
+      {
+        "name": "Lesser tubercle",
+        "description": "Anterior insertion of subscapularis."
+      },
+      {
+        "name": "Intertubercular groove",
+        "description": "Houses the long biceps tendon. Pectoralis major attaches laterally, latissimus dorsi on the floor and teres major medially."
+      },
+      {
+        "name": "Deltoid tuberosity",
+        "description": "Rough lateral shaft for deltoid insertion."
+      },
+      {
+        "name": "Radial groove",
+        "description": "Posterior shaft passage for radial nerve and profunda brachii artery."
+      },
+      {
+        "name": "Medial epicondyle",
+        "description": "Common flexor origin with ulnar nerve behind it."
+      },
+      {
+        "name": "Lateral epicondyle",
+        "description": "Common extensor origin."
+      },
+      {
+        "name": "Lateral supracondylar ridge",
+        "description": "Origin of brachioradialis above and extensor carpi radialis longus below."
+      },
+      {
+        "name": "Medial supracondylar ridge",
+        "description": "Lower part gives origin to the humeral head of pronator teres."
+      },
+      {
+        "name": "Capitulum",
+        "description": "Rounded lateral surface meets the radial head."
+      },
+      {
+        "name": "Trochlea",
+        "description": "Medial pulley fits the trochlear notch of the ulna."
+      },
+      {
+        "name": "Olecranon fossa",
+        "description": "Deep posterior recess receives olecranon in extension."
+      },
+      {
+        "name": "Coronoid and radial fossae",
+        "description": "Anterior recesses receive the coronoid process and radial head in flexion."
+      }
+    ],
+    "articulations": "Glenohumeral, humeroulnar and humeroradial joints.",
+    "clinical": "Nerves at risk with fractures include axillary at the surgical neck, radial at the midshaft, median or its anterior interosseous branch above the condyles and ulnar at the medial epicondyle.",
+    "tip": "A LAT between two majors. Latissimus dorsi lies between pectoralis major and teres major at the groove."
+  },
+  {
+    "name": "Radius",
+    "region": "Upper limb",
+    "group": "Forearm",
+    "count": 2,
+    "overview": "Lateral forearm bone on the thumb side. Crosses the ulna during pronation and carries most load from the wrist.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Disc with a superior fovea for the capitulum and a rim that spins in the annular ligament against the ulna."
+      },
+      {
+        "name": "Neck",
+        "description": "Narrow region deep to supinator near the deep radial nerve branch."
+      },
+      {
+        "name": "Radial tuberosity",
+        "description": "Biceps inserts on the rough posterior part of this medial prominence."
+      },
+      {
+        "name": "Interosseous border",
+        "description": "Sharp medial edge for the interosseous membrane."
+      },
+      {
+        "name": "Lateral shaft",
+        "description": "Roughened in the middle third for insertion of pronator teres."
+      },
+      {
+        "name": "Styloid process",
+        "description": "Lateral wrist projection near brachioradialis insertion."
+      },
+      {
+        "name": "Dorsal tubercle",
+        "description": "Lister’s tubercle redirects extensor pollicis longus."
+      },
+      {
+        "name": "Ulnar notch",
+        "description": "Medial distal concavity receiving the ulnar head."
+      },
+      {
+        "name": "Carpal facets",
+        "description": "Lateral scaphoid and medial lunate facets carry load."
+      }
+    ],
+    "articulations": "Capitulum of humerus at the elbow, ulna at both radioulnar joints, scaphoid and lunate at the wrist.",
+    "clinical": "A Colles fracture displaces the distal fragment dorsally. A Smith fracture displaces it toward the palm. In a Galeazzi injury a shaft fracture disrupts the distal radioulnar joint.",
+    "tip": "Radius rotates. Its head is near the elbow and its wide end is at the wrist."
+  },
+  {
+    "name": "Ulna",
+    "region": "Upper limb",
+    "group": "Forearm",
+    "count": 2,
+    "overview": "Medial forearm bone on the little finger side. Its proximal hinge gives the elbow stability.",
+    "landmarks": [
+      {
+        "name": "Olecranon",
+        "description": "Posterior elbow tip and triceps attachment."
+      },
+      {
+        "name": "Trochlear notch",
+        "description": "C-shaped socket between the olecranon and coronoid process."
+      },
+      {
+        "name": "Coronoid process",
+        "description": "Anterior projection helping resist posterior elbow dislocation."
+      },
+      {
+        "name": "Radial notch",
+        "description": "Lateral recess for the radial head."
+      },
+      {
+        "name": "Ulnar tuberosity",
+        "description": "Brachialis inserts here and on the coronoid process."
+      },
+      {
+        "name": "Supinator crest",
+        "description": "Ridge below the radial notch for supinator."
+      },
+      {
+        "name": "Interosseous border",
+        "description": "Lateral shaft attachment for the interosseous membrane."
+      },
+      {
+        "name": "Head",
+        "description": "Distal rounded end meeting the ulnar notch of the radius."
+      },
+      {
+        "name": "Styloid process",
+        "description": "Posteromedial point anchoring wrist stabilizers."
+      }
+    ],
+    "articulations": "Trochlea of humerus at the elbow and radius at both radioulnar joints. An articular disc separates the ulnar head from the carpus.",
+    "clinical": "A Monteggia injury pairs an ulnar fracture with radial head dislocation.",
+    "tip": "Ulna has a U-shaped notch above and its head below."
+  },
+  {
+    "name": "Scaphoid",
+    "region": "Upper limb",
+    "group": "Carpals · proximal row",
+    "count": 2,
+    "overview": "Boat-shaped carpal on the thumb side spanning the two rows.",
+    "landmarks": [
+      {
+        "name": "Tubercle",
+        "description": "Palmar attachment of the flexor retinaculum."
+      },
+      {
+        "name": "Waist",
+        "description": "Narrow common fracture site in the floor of the anatomical snuffbox."
+      },
+      {
+        "name": "Proximal pole",
+        "description": "Radius-facing end supplied mainly by retrograde flow."
+      }
+    ],
+    "articulations": "Radius, lunate, capitate, trapezium and trapezoid.",
+    "clinical": "Snuffbox tenderness after a fall suggests fracture. A waist fracture can compromise the proximal pole and cause avascular necrosis.",
+    "tip": "She Likes Tea, Please Try That Coffee Hot. Read each carpal row thumb to little finger, proximal first. Trapezium comes before trapezoid."
+  },
+  {
+    "name": "Lunate",
+    "region": "Upper limb",
+    "group": "Carpals · proximal row",
+    "count": 2,
+    "overview": "Crescent-shaped central bone of the proximal row.",
+    "landmarks": [
+      {
+        "name": "Proximal convexity",
+        "description": "Faces the distal radius."
+      },
+      {
+        "name": "Distal concavity",
+        "description": "Cradles the capitate head."
+      }
+    ],
+    "articulations": "Radius, scaphoid, triquetrum, capitate and sometimes hamate.",
+    "clinical": "Palmar dislocation may compress the median nerve. Kienböck disease is lunate osteonecrosis.",
+    "tip": "The lunar crescent cups the capitate."
+  },
+  {
+    "name": "Triquetrum",
+    "region": "Upper limb",
+    "group": "Carpals · proximal row",
+    "count": 2,
+    "overview": "Pyramidal carpal on the ulnar side of the proximal row.",
+    "landmarks": [
+      {
+        "name": "Pisiform facet",
+        "description": "Oval palmar surface deep to pisiform."
+      },
+      {
+        "name": "Dorsal ridge",
+        "description": "Site of ligament attachments and common chip fractures."
+      }
+    ],
+    "articulations": "Lunate, hamate and pisiform. A disc separates it from the ulna.",
+    "clinical": "A dorsal chip fracture can cause ulnar-sided pain after a fall onto an extended wrist.",
+    "tip": "The three-cornered triquetrum hides beneath the pea."
+  },
+  {
+    "name": "Pisiform",
+    "region": "Upper limb",
+    "group": "Carpals · proximal row",
+    "count": 2,
+    "overview": "Pea-shaped sesamoid within the flexor carpi ulnaris tendon.",
+    "landmarks": [
+      {
+        "name": "Dorsal facet",
+        "description": "Only articular surface, facing triquetrum."
+      },
+      {
+        "name": "Palmar surface",
+        "description": "Palpable on the ulnar heel of the hand."
+      },
+      {
+        "name": "Lateral edge",
+        "description": "Marks the ulnar boundary of Guyon’s canal."
+      }
+    ],
+    "articulations": "Triquetrum only. Ligaments extend to the hamate hook and fifth metacarpal.",
+    "clinical": "The ulnar nerve and artery pass between the pisiform and hook of hamate.",
+    "tip": "A pea on the palm over the triquetrum."
+  },
+  {
+    "name": "Trapezium",
+    "region": "Upper limb",
+    "group": "Carpals · distal row",
+    "count": 2,
+    "overview": "Radial carpal beneath the thumb.",
+    "landmarks": [
+      {
+        "name": "Saddle surface",
+        "description": "Reciprocal curves at the first metacarpal base enable opposition."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Radial attachment of flexor retinaculum."
+      },
+      {
+        "name": "Palmar groove",
+        "description": "Transmits flexor carpi radialis tendon."
+      }
+    ],
+    "articulations": "Scaphoid, trapezoid and metacarpals I and II.",
+    "clinical": "Thumb basal joint osteoarthritis can impair pinch and opening jars.",
+    "tip": "TrapeziUM goes with thUMb."
+  },
+  {
+    "name": "Trapezoid",
+    "region": "Upper limb",
+    "group": "Carpals · distal row",
+    "count": 2,
+    "overview": "Small wedge locked beneath the index metacarpal.",
+    "landmarks": [
+      {
+        "name": "Distal facet",
+        "description": "Receives metacarpal II."
+      },
+      {
+        "name": "Dorsal surface",
+        "description": "Broad side of the wedge."
+      }
+    ],
+    "articulations": "Scaphoid, trapezium, capitate and metacarpal II.",
+    "clinical": "Axial loading of the index ray can rarely fracture this protected carpal.",
+    "tip": "Trapezoid is tucked under digit two."
+  },
+  {
+    "name": "Capitate",
+    "region": "Upper limb",
+    "group": "Carpals · distal row",
+    "count": 2,
+    "overview": "Largest carpal, central in the distal row.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Rounded proximal end fits the lunate."
+      },
+      {
+        "name": "Neck",
+        "description": "Narrow segment below head."
+      },
+      {
+        "name": "Body",
+        "description": "Main distal support of metacarpal III."
+      }
+    ],
+    "articulations": "Scaphoid, lunate, trapezoid, hamate and metacarpals II–IV.",
+    "clinical": "A perilunate dislocation typically moves the capitate dorsally while the lunate stays aligned with the radius.",
+    "tip": "Capitate in the center, aligned with the middle finger."
+  },
+  {
+    "name": "Hamate",
+    "region": "Upper limb",
+    "group": "Carpals · distal row",
+    "count": 2,
+    "overview": "Ulnar carpal supporting ring and little fingers.",
+    "landmarks": [
+      {
+        "name": "Hook of hamate",
+        "description": "Palmar projection anchoring flexor retinaculum and forming the radial edge of Guyon’s canal."
+      },
+      {
+        "name": "Distal facets",
+        "description": "Support the fourth and fifth metacarpals."
+      }
+    ],
+    "articulations": "Capitate, triquetrum, metacarpals IV and V, sometimes lunate.",
+    "clinical": "Bat or racket impact can fracture the hook and injure the deep ulnar nerve branch.",
+    "tip": "Hamate has a hook at the heel of the hand."
+  },
+  {
+    "name": "Metacarpal I",
+    "region": "Upper limb",
+    "group": "Metacarpals",
+    "count": 2,
+    "overview": "Thumb ray of the palm. Number the rays from thumb to little finger.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Saddle for trapezium with abductor pollicis longus insertion."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long segment between base and neck."
+      },
+      {
+        "name": "Head",
+        "description": "Rounded knuckle at the metacarpophalangeal joint."
+      }
+    ],
+    "articulations": "Trapezium proximally. Meets the thumb proximal phalanx distally.",
+    "clinical": "Bennett fracture involves the thumb metacarpal base and first carpometacarpal joint.",
+    "tip": "Thumb rides a saddle."
+  },
+  {
+    "name": "Metacarpal II",
+    "region": "Upper limb",
+    "group": "Metacarpals",
+    "count": 2,
+    "overview": "Index ray of the palm. Number the rays from thumb to little finger.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives extensor carpi radialis longus dorsally and flexor carpi radialis on the palmar side."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long segment between base and neck."
+      },
+      {
+        "name": "Head",
+        "description": "Rounded knuckle at the metacarpophalangeal joint."
+      }
+    ],
+    "articulations": "Trapezium, trapezoid, capitate and metacarpal III proximally. Meets the index finger proximal phalanx distally.",
+    "clinical": "Rigid index and middle rays provide stability for precision pinch.",
+    "tip": "Longus to II."
+  },
+  {
+    "name": "Metacarpal III",
+    "region": "Upper limb",
+    "group": "Metacarpals",
+    "count": 2,
+    "overview": "Middle ray of the palm. Number the rays from thumb to little finger.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Dorsal styloid process and extensor carpi radialis brevis attachment."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long segment between base and neck."
+      },
+      {
+        "name": "Head",
+        "description": "Rounded knuckle at the metacarpophalangeal joint."
+      }
+    ],
+    "articulations": "Capitate and metacarpals II and IV proximally. Meets the middle finger proximal phalanx distally.",
+    "clinical": "Its shaft aligns with the capitate and lunate in a neutral wrist.",
+    "tip": "Brevis to III."
+  },
+  {
+    "name": "Metacarpal IV",
+    "region": "Upper limb",
+    "group": "Metacarpals",
+    "count": 2,
+    "overview": "Ring ray of the palm. Number the rays from thumb to little finger.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Flat base with limited gliding."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long segment between base and neck."
+      },
+      {
+        "name": "Head",
+        "description": "Rounded knuckle at the metacarpophalangeal joint."
+      }
+    ],
+    "articulations": "Capitate, hamate and metacarpals III and V proximally. Meets the ring finger proximal phalanx distally.",
+    "clinical": "Mobility here helps cup the palm during a power grip.",
+    "tip": "Ring and little rays roll into the palm."
+  },
+  {
+    "name": "Metacarpal V",
+    "region": "Upper limb",
+    "group": "Metacarpals",
+    "count": 2,
+    "overview": "Little ray of the palm. Number the rays from thumb to little finger.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Ulnar tubercle receives extensor carpi ulnaris."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long segment between base and neck."
+      },
+      {
+        "name": "Head",
+        "description": "Rounded knuckle at the metacarpophalangeal joint."
+      }
+    ],
+    "articulations": "Hamate and metacarpal IV proximally. Meets the little finger proximal phalanx distally.",
+    "clinical": "A boxer’s fracture typically involves this neck.",
+    "tip": "Think of the little knuckle in a punch."
+  },
+  {
+    "name": "Thumb proximal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit I of the hand. First segment beyond the metacarpophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Abductor pollicis brevis and flexor pollicis brevis insert radially, adductor pollicis inserts on the ulnar side."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metacarpal I proximally and the distal phalanx distally.",
+    "clinical": "Skier’s thumb injures the ulnar collateral ligament near the base of this phalanx.",
+    "tip": "The first digit skips the middle phalanx."
+  },
+  {
+    "name": "Thumb distal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit I of the hand. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor pollicis longus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of extensor pollicis longus."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Proximal phalanx at the single interphalangeal joint.",
+    "clinical": "Crush injuries can fracture the tuft and damage the nail bed.",
+    "tip": "The tendon reaching the tip is flexor pollicis longus."
+  },
+  {
+    "name": "Index finger proximal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit II of the hand. First segment beyond the metacarpophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "First dorsal interosseous inserts on the radial side."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metacarpal II proximally and the middle phalanx distally.",
+    "clinical": "Rotational malalignment after fracture can make the fingers overlap when closing the fist.",
+    "tip": "Proximal means closest to the palm."
+  },
+  {
+    "name": "Index finger middle phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit II of the hand. Central segment between two interphalangeal hinges.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives the central slip of the extensor expansion dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Flexor digitorum superficialis splits and inserts along both sides."
+      },
+      {
+        "name": "Head",
+        "description": "Articulates with the distal phalanx."
+      }
+    ],
+    "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
+    "clinical": "Central slip rupture can cause boutonnière deformity with PIP flexion and DIP hyperextension.",
+    "tip": "Superficialis splits to reach the middle. Profundus passes through."
+  },
+  {
+    "name": "Index finger distal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit II of the hand. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor digitorum profundus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of the terminal extensor tendon."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Middle phalanx at the distal interphalangeal joint.",
+    "clinical": "Mallet finger follows terminal extensor injury. Jersey finger follows profundus avulsion and often affects the ring finger.",
+    "tip": "The tendon reaching the tip is flexor digitorum profundus."
+  },
+  {
+    "name": "Middle finger proximal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit III of the hand. First segment beyond the metacarpophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Second and third dorsal interossei attach on opposite sides."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metacarpal III proximally and the middle phalanx distally.",
+    "clinical": "Rotational malalignment after fracture can make the fingers overlap when closing the fist.",
+    "tip": "Proximal means closest to the palm."
+  },
+  {
+    "name": "Middle finger middle phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit III of the hand. Central segment between two interphalangeal hinges.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives the central slip of the extensor expansion dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Flexor digitorum superficialis splits and inserts along both sides."
+      },
+      {
+        "name": "Head",
+        "description": "Articulates with the distal phalanx."
+      }
+    ],
+    "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
+    "clinical": "Central slip rupture can cause boutonnière deformity with PIP flexion and DIP hyperextension.",
+    "tip": "Superficialis splits to reach the middle. Profundus passes through."
+  },
+  {
+    "name": "Middle finger distal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit III of the hand. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor digitorum profundus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of the terminal extensor tendon."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Middle phalanx at the distal interphalangeal joint.",
+    "clinical": "Mallet finger follows terminal extensor injury. Jersey finger follows profundus avulsion and often affects the ring finger.",
+    "tip": "The tendon reaching the tip is flexor digitorum profundus."
+  },
+  {
+    "name": "Ring finger proximal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit IV of the hand. First segment beyond the metacarpophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Fourth dorsal interosseous attaches on the ulnar side."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metacarpal IV proximally and the middle phalanx distally.",
+    "clinical": "Rotational malalignment after fracture can make the fingers overlap when closing the fist.",
+    "tip": "Proximal means closest to the palm."
+  },
+  {
+    "name": "Ring finger middle phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit IV of the hand. Central segment between two interphalangeal hinges.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives the central slip of the extensor expansion dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Flexor digitorum superficialis splits and inserts along both sides."
+      },
+      {
+        "name": "Head",
+        "description": "Articulates with the distal phalanx."
+      }
+    ],
+    "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
+    "clinical": "Central slip rupture can cause boutonnière deformity with PIP flexion and DIP hyperextension.",
+    "tip": "Superficialis splits to reach the middle. Profundus passes through."
+  },
+  {
+    "name": "Ring finger distal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit IV of the hand. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor digitorum profundus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of the terminal extensor tendon."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Middle phalanx at the distal interphalangeal joint.",
+    "clinical": "Mallet finger follows terminal extensor injury. Jersey finger follows profundus avulsion and often affects the ring finger.",
+    "tip": "The tendon reaching the tip is flexor digitorum profundus."
+  },
+  {
+    "name": "Little finger proximal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit V of the hand. First segment beyond the metacarpophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Abductor digiti minimi and flexor digiti minimi brevis attach on the ulnar side."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metacarpal V proximally and the middle phalanx distally.",
+    "clinical": "Rotational malalignment after fracture can make the fingers overlap when closing the fist.",
+    "tip": "Proximal means closest to the palm."
+  },
+  {
+    "name": "Little finger middle phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit V of the hand. Central segment between two interphalangeal hinges.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives the central slip of the extensor expansion dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Flexor digitorum superficialis splits and inserts along both sides."
+      },
+      {
+        "name": "Head",
+        "description": "Articulates with the distal phalanx."
+      }
+    ],
+    "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
+    "clinical": "Central slip rupture can cause boutonnière deformity with PIP flexion and DIP hyperextension.",
+    "tip": "Superficialis splits to reach the middle. Profundus passes through."
+  },
+  {
+    "name": "Little finger distal phalanx",
+    "region": "Upper limb",
+    "group": "Finger phalanges",
+    "count": 2,
+    "overview": "Digit V of the hand. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor digitorum profundus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of the terminal extensor tendon."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Middle phalanx at the distal interphalangeal joint.",
+    "clinical": "Mallet finger follows terminal extensor injury. Jersey finger follows profundus avulsion and often affects the ring finger.",
+    "tip": "The tendon reaching the tip is flexor digitorum profundus."
+  },
+  {
+    "name": "Hip bone",
+    "region": "Lower limb",
+    "group": "Pelvic girdle",
+    "count": 2,
+    "overview": "Also called the coxal bone or os coxae. Ilium, ischium and pubis fuse around the acetabulum. The socket faces laterally, forward and downward.",
+    "landmarks": [
+      {
+        "name": "Ilium",
+        "description": "Superior fan-shaped part bearing the iliac crest."
+      },
+      {
+        "name": "Iliac crest",
+        "description": "Between ASIS and PSIS. The highest points roughly mark the L4 or L4–L5 level."
+      },
+      {
+        "name": "Anterior superior iliac spine (ASIS)",
+        "description": "Sartorius origin and lateral attachment of the inguinal ligament."
+      },
+      {
+        "name": "Anterior inferior iliac spine (AIIS)",
+        "description": "Direct head of rectus femoris arises here."
+      },
+      {
+        "name": "Posterior superior iliac spine (PSIS)",
+        "description": "Palpable near the lower back dimple at about S2."
+      },
+      {
+        "name": "Iliac fossa",
+        "description": "Broad medial concavity for iliacus."
+      },
+      {
+        "name": "Auricular surface",
+        "description": "Ear-shaped region meeting the sacrum."
+      },
+      {
+        "name": "Gluteal lines",
+        "description": "Posterior, anterior and inferior lines demarcate gluteal muscle origins."
+      },
+      {
+        "name": "Acetabulum",
+        "description": "Lunate surface bears load. Central fossa is nonarticular. Inferior notch is bridged by the transverse acetabular ligament."
+      },
+      {
+        "name": "Ischium",
+        "description": "Posteroinferior component supporting body weight when seated."
+      },
+      {
+        "name": "Ischial spine",
+        "description": "Between the greater and lesser sciatic notches. Sacrospinous ligament anchors here."
+      },
+      {
+        "name": "Ischial tuberosity",
+        "description": "Origin of semimembranosus, semitendinosus, long head of biceps femoris and hamstring part of adductor magnus. Also anchors the sacrotuberous ligament."
+      },
+      {
+        "name": "Sciatic notches",
+        "description": "Sacrospinous and sacrotuberous ligaments help convert these into foramina."
+      },
+      {
+        "name": "Pubis",
+        "description": "Anteromedial part with body and two rami."
+      },
+      {
+        "name": "Pubic tubercle",
+        "description": "Medial attachment of the inguinal ligament."
+      },
+      {
+        "name": "Pubic crest",
+        "description": "Attachment of rectus abdominis between symphysis and pubic tubercle."
+      },
+      {
+        "name": "Pecten pubis",
+        "description": "Sharp line on the superior pubic ramus for the pectineal ligament and pectineus."
+      },
+      {
+        "name": "Arcuate line",
+        "description": "Smooth ridge on the internal ilium forming part of the pelvic brim."
+      },
+      {
+        "name": "Ischiopubic ramus",
+        "description": "Inferior pubic ramus joining the ischial ramus. Gives origin to adductors."
+      },
+      {
+        "name": "Obturator foramen",
+        "description": "Bounded by pubis and ischium. The superior canal transmits obturator nerve and vessels."
+      }
+    ],
+    "articulations": "Sacrum at the sacroiliac joint, opposite pubis at the symphysis and femoral head at the hip.",
+    "clinical": "The pudendal nerve hooks around the ischial spine near the sacrospinous ligament, a landmark for pudendal block.",
+    "tip": "ASIS starts sartorius. AIIS starts the straight head of rectus femoris."
+  },
+  {
+    "name": "Femur",
+    "region": "Lower limb",
+    "group": "Thigh",
+    "count": 2,
+    "overview": "Longest bone in the body. Head points medially, superiorly and slightly anteriorly. Shaft angles toward the midline at the knee.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Spherical articular surface in the acetabulum."
+      },
+      {
+        "name": "Fovea capitis",
+        "description": "Pit for the ligament of the head of the femur."
+      },
+      {
+        "name": "Neck",
+        "description": "Connects head and shaft at about 125° in the adult."
+      },
+      {
+        "name": "Greater trochanter",
+        "description": "Large lateral prominence for gluteus medius, gluteus minimus and short external rotators."
+      },
+      {
+        "name": "Lesser trochanter",
+        "description": "Posteromedial iliopsoas insertion."
+      },
+      {
+        "name": "Intertrochanteric line",
+        "description": "Anterior attachment of the capsule and iliofemoral ligament."
+      },
+      {
+        "name": "Intertrochanteric crest",
+        "description": "Posterior ridge with quadrate tubercle for quadratus femoris."
+      },
+      {
+        "name": "Gluteal tuberosity",
+        "description": "Posterior attachment of gluteus maximus."
+      },
+      {
+        "name": "Linea aspera",
+        "description": "Two posterior lips for adductors, vasti and short head of biceps femoris."
+      },
+      {
+        "name": "Adductor tubercle",
+        "description": "Above medial epicondyle, receives the hamstring part of adductor magnus."
+      },
+      {
+        "name": "Popliteal surface",
+        "description": "Smooth triangle between the supracondylar lines forms the upper floor of the popliteal fossa."
+      },
+      {
+        "name": "Trochanteric fossa",
+        "description": "Depression on the medial side of the greater trochanter for obturator externus."
+      },
+      {
+        "name": "Condyles",
+        "description": "Medial and lateral weight-bearing surfaces meet the tibia via the menisci and cartilage."
+      },
+      {
+        "name": "Epicondyles",
+        "description": "Collateral ligaments attach near these prominences."
+      },
+      {
+        "name": "Intercondylar fossa",
+        "description": "Posterior gap. The ACL attaches on the medial face of the lateral condyle, the PCL on the lateral face of the medial condyle."
+      },
+      {
+        "name": "Patellar surface",
+        "description": "Anterior groove between condyles guides the patella."
+      }
+    ],
+    "articulations": "Hip bone, tibia and patella. The fibula has no contact with the femur.",
+    "clinical": "An intracapsular neck fracture can interrupt retinacular branches of the medial circumflex femoral artery and lead to avascular necrosis.",
+    "tip": "Line in front, crest behind. The linea aspera is behind too."
+  },
+  {
+    "name": "Patella",
+    "region": "Lower limb",
+    "group": "Knee",
+    "count": 2,
+    "overview": "Largest sesamoid bone. Embedded in the quadriceps tendon, it increases the knee extensor moment arm.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Broad superior edge for the quadriceps tendon."
+      },
+      {
+        "name": "Apex",
+        "description": "Inferior point where the patellar ligament begins."
+      },
+      {
+        "name": "Posterior facets",
+        "description": "A vertical ridge divides medial and larger lateral articular facets."
+      },
+      {
+        "name": "Odd facet",
+        "description": "Far medial strip in contact with the femur in deep flexion."
+      },
+      {
+        "name": "Anterior surface",
+        "description": "Subcutaneous and separated from skin by the prepatellar bursa."
+      }
+    ],
+    "articulations": "Femoral trochlea only. The patellar ligament connects the apex to the tibial tuberosity.",
+    "clinical": "Dislocation is usually lateral and may injure the medial patellofemoral ligament.",
+    "tip": "Point down, big facet out."
+  },
+  {
+    "name": "Tibia",
+    "region": "Lower limb",
+    "group": "Leg",
+    "count": 2,
+    "overview": "Medial, principal load-bearing bone of the leg. The sharp anterior border forms the shin.",
+    "landmarks": [
+      {
+        "name": "Tibial plateau",
+        "description": "Medial and lateral condyles receive the femur. The medial surface is larger and more oval."
+      },
+      {
+        "name": "Intercondylar eminence",
+        "description": "Two tubercles between the plateau surfaces."
+      },
+      {
+        "name": "Intercondylar areas",
+        "description": "Anterior and posterior attachment areas for cruciate ligaments and meniscal roots."
+      },
+      {
+        "name": "Tibial tuberosity",
+        "description": "Patellar ligament insertion on the anterior proximal tibia."
+      },
+      {
+        "name": "Gerdy’s tubercle",
+        "description": "Anterolateral insertion of the iliotibial tract."
+      },
+      {
+        "name": "Pes anserinus area",
+        "description": "Superomedial shaft receives sartorius, gracilis and semitendinosus."
+      },
+      {
+        "name": "Soleal line",
+        "description": "Oblique posterior origin of soleus. Popliteus inserts superior to it."
+      },
+      {
+        "name": "Anterior border",
+        "description": "Subcutaneous crest prone to direct injury."
+      },
+      {
+        "name": "Interosseous border",
+        "description": "Lateral edge for the interosseous membrane linking tibia and fibula."
+      },
+      {
+        "name": "Fibular facet",
+        "description": "On the posterolateral aspect of the lateral condyle, facing the fibular head."
+      },
+      {
+        "name": "Medial malleolus",
+        "description": "Medial ankle projection with tibialis posterior passing behind it."
+      },
+      {
+        "name": "Fibular notch",
+        "description": "Lateral distal groove forming the tibiofibular syndesmosis."
+      },
+      {
+        "name": "Plafond",
+        "description": "Inferior weight-bearing roof of the ankle."
+      }
+    ],
+    "articulations": "Femur, fibula at both ends and talus.",
+    "clinical": "Repetitive traction on the growing tibial tuberosity causes Osgood–Schlatter disease.",
+    "tip": "Say Grace before Tea. Sartorius, gracilis and semitendinosus attach in that order, front to back."
+  },
+  {
+    "name": "Fibula",
+    "region": "Lower limb",
+    "group": "Leg",
+    "count": 2,
+    "overview": "Slender lateral leg bone. Supports the ankle mortise and provides extensive muscle attachment.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Biceps femoris and fibular collateral ligament attach here."
+      },
+      {
+        "name": "Neck",
+        "description": "Common fibular (peroneal) nerve winds around this superficial area."
+      },
+      {
+        "name": "Interosseous border",
+        "description": "Medial edge for the interosseous membrane."
+      },
+      {
+        "name": "Lateral malleolus",
+        "description": "Extends lower and farther back than the medial malleolus."
+      },
+      {
+        "name": "Malleolar fossa",
+        "description": "Posteromedial depression for posterior talofibular ligament."
+      },
+      {
+        "name": "Anterior malleolar margin",
+        "description": "Origin of the anterior talofibular ligament, often injured in an inversion sprain."
+      },
+      {
+        "name": "Retromalleolar groove",
+        "description": "Conducts fibularis brevis anterior to fibularis longus."
+      }
+    ],
+    "articulations": "Tibia at both ends and talus distally. Outside the knee joint proper.",
+    "clinical": "A neck fracture may injure the common fibular nerve, impairing dorsiflexion and eversion and producing foot drop.",
+    "tip": "Fibula is fine and far lateral. Its neck is a nerve hazard."
+  },
+  {
+    "name": "Talus",
+    "region": "Lower limb",
+    "group": "Tarsals",
+    "count": 2,
+    "overview": "Transfers weight from leg to foot. No muscle attaches directly.",
+    "landmarks": [
+      {
+        "name": "Trochlea",
+        "description": "Superior dome wider anteriorly, wedged firmly into the mortise in dorsiflexion."
+      },
+      {
+        "name": "Neck",
+        "description": "Narrow bridge angled forward and medially."
+      },
+      {
+        "name": "Head",
+        "description": "Meets navicular and rests partly on the spring ligament."
+      },
+      {
+        "name": "Posterior process",
+        "description": "Medial and lateral tubercles flank a groove for flexor hallucis longus."
+      },
+      {
+        "name": "Sulcus tali",
+        "description": "Helps form the tarsal canal with the calcaneus."
+      }
+    ],
+    "articulations": "Tibia, fibula, calcaneus and navicular.",
+    "clinical": "Displaced neck fractures may interrupt the blood supply to the body, risking osteonecrosis.",
+    "tip": "Talus takes the load with no muscle tug. Tall Climbers Need More Ice, Less Coffee recalls talus, calcaneus, navicular, medial, intermediate and lateral cuneiforms, then cuboid."
+  },
+  {
+    "name": "Calcaneus",
+    "region": "Lower limb",
+    "group": "Tarsals",
+    "count": 2,
+    "overview": "Largest tarsal. Forms the heel and acts as a lever for plantarflexion.",
+    "landmarks": [
+      {
+        "name": "Calcaneal tuberosity",
+        "description": "Posterior heel receives the Achilles tendon. The plantar fascia arises mainly on the medial process inferiorly."
+      },
+      {
+        "name": "Sustentaculum tali",
+        "description": "Medial shelf supporting the talus with flexor hallucis longus running below."
+      },
+      {
+        "name": "Fibular trochlea",
+        "description": "Lateral ridge separating fibularis brevis above from longus below."
+      },
+      {
+        "name": "Talar facets",
+        "description": "Superior contact with talus across anterior, middle and posterior facets."
+      },
+      {
+        "name": "Anterior surface",
+        "description": "Meets cuboid in the transverse tarsal joint."
+      }
+    ],
+    "articulations": "Talus superiorly and cuboid anteriorly.",
+    "clinical": "An axial fall onto the heels can fracture the calcaneus and also injure the lumbar spine.",
+    "tip": "The sustentaculum sustains the talus."
+  },
+  {
+    "name": "Navicular",
+    "region": "Lower limb",
+    "group": "Tarsals",
+    "count": 2,
+    "overview": "Boat-shaped medial midfoot bone between talar head and cuneiforms.",
+    "landmarks": [
+      {
+        "name": "Tuberosity",
+        "description": "Prominent medial insertion of tibialis posterior."
+      },
+      {
+        "name": "Proximal concavity",
+        "description": "Receives the talar head."
+      },
+      {
+        "name": "Distal facets",
+        "description": "Meet the three cuneiforms."
+      }
+    ],
+    "articulations": "Talus, all three cuneiforms and sometimes cuboid.",
+    "clinical": "The central portion is prone to stress fractures in runners. An accessory navicular may be symptomatic near the tuberosity.",
+    "tip": "Navigate from talus to three wedges."
+  },
+  {
+    "name": "Cuboid",
+    "region": "Lower limb",
+    "group": "Tarsals",
+    "count": 2,
+    "overview": "Lateral midfoot block between heel and fourth and fifth rays.",
+    "landmarks": [
+      {
+        "name": "Plantar groove",
+        "description": "Pulley for fibularis longus as it crosses the sole."
+      },
+      {
+        "name": "Tuberosity",
+        "description": "Ridge behind the groove giving attachment to the long plantar ligament."
+      },
+      {
+        "name": "Proximal facet",
+        "description": "Meets the anterior calcaneus."
+      }
+    ],
+    "articulations": "Calcaneus, lateral cuneiform, metatarsals IV and V and sometimes navicular.",
+    "clinical": "Compression between the calcaneus and lateral metatarsals can cause a nutcracker fracture.",
+    "tip": "Cuboid carries the two outer rays."
+  },
+  {
+    "name": "Medial cuneiform",
+    "region": "Lower limb",
+    "group": "Tarsals",
+    "count": 2,
+    "overview": "Largest wedge, supporting the first metatarsal.",
+    "landmarks": [
+      {
+        "name": "Plantar base",
+        "description": "Broad inferior aspect with fibularis longus attachment."
+      },
+      {
+        "name": "Medial surface",
+        "description": "Receives tibialis anterior near its insertion on metatarsal I."
+      },
+      {
+        "name": "Lateral surface",
+        "description": "Lisfranc ligament runs to the base of metatarsal II."
+      }
+    ],
+    "articulations": "Navicular, intermediate cuneiform and metatarsals I and II.",
+    "clinical": "Lisfranc injury may widen the gap between the medial cuneiform and second metatarsal base.",
+    "tip": "Two opposites meet here. Tibialis anterior inverts and fibularis longus everts."
+  },
+  {
+    "name": "Intermediate cuneiform",
+    "region": "Lower limb",
+    "group": "Tarsals",
+    "count": 2,
+    "overview": "Smallest and shortest cuneiform, recessed between its neighbors.",
+    "landmarks": [
+      {
+        "name": "Dorsal base",
+        "description": "Broad upper part of the wedge."
+      },
+      {
+        "name": "Distal facet",
+        "description": "Meets the recessed second metatarsal base."
+      }
+    ],
+    "articulations": "Navicular, medial and lateral cuneiforms and metatarsal II.",
+    "clinical": "The recessed second ray acts as a keystone for tarsometatarsal stability.",
+    "tip": "The small central wedge leaves room for ray two."
+  },
+  {
+    "name": "Lateral cuneiform",
+    "region": "Lower limb",
+    "group": "Tarsals",
+    "count": 2,
+    "overview": "Outer wedge between intermediate cuneiform and cuboid.",
+    "landmarks": [
+      {
+        "name": "Dorsal base",
+        "description": "Broad upper aspect helps form the transverse arch."
+      },
+      {
+        "name": "Distal facet",
+        "description": "Supports the third ray."
+      },
+      {
+        "name": "Lateral surface",
+        "description": "Meets cuboid and fourth metatarsal."
+      }
+    ],
+    "articulations": "Navicular, intermediate cuneiform, cuboid and metatarsals II–IV.",
+    "clinical": "Assess alignment with metatarsal III in suspected midfoot disruption.",
+    "tip": "Third wedge, third ray."
+  },
+  {
+    "name": "Metatarsal I",
+    "region": "Lower limb",
+    "group": "Metatarsals",
+    "count": 2,
+    "overview": "Great toe ray of the forefoot. Number from medial to lateral.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives tibialis anterior medially and fibularis longus on the plantar side."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long section ending in a narrower neck."
+      },
+      {
+        "name": "Head",
+        "description": "Has two plantar grooves for sesamoids in the flexor hallucis brevis tendons."
+      }
+    ],
+    "articulations": "Medial cuneiform and sometimes metatarsal II proximally. Meets the great toe proximal phalanx distally.",
+    "clinical": "Hallux valgus can create a painful medial prominence at the first metatarsal head.",
+    "tip": "One is stout for push-off."
+  },
+  {
+    "name": "Metatarsal II",
+    "region": "Lower limb",
+    "group": "Metatarsals",
+    "count": 2,
+    "overview": "Second toe ray of the forefoot. Number from medial to lateral.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Recessed between the cuneiforms and secured to the medial cuneiform by the Lisfranc ligament."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long section ending in a narrower neck."
+      },
+      {
+        "name": "Head",
+        "description": "Forms a condyloid joint with the proximal phalanx."
+      }
+    ],
+    "articulations": "All three cuneiforms, metatarsal III and sometimes I proximally. Meets the second toe proximal phalanx distally.",
+    "clinical": "Shaft stress fractures are classically associated with marching.",
+    "tip": "Two locks into the midfoot."
+  },
+  {
+    "name": "Metatarsal III",
+    "region": "Lower limb",
+    "group": "Metatarsals",
+    "count": 2,
+    "overview": "Third toe ray of the forefoot. Number from medial to lateral.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Broad upper base fits lateral cuneiform."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long section ending in a narrower neck."
+      },
+      {
+        "name": "Head",
+        "description": "Forms a condyloid joint with the proximal phalanx."
+      }
+    ],
+    "articulations": "Lateral cuneiform and metatarsals II and IV proximally. Meets the third toe proximal phalanx distally.",
+    "clinical": "Repetitive forefoot loading can cause a shaft stress fracture.",
+    "tip": "Third ray meets third wedge."
+  },
+  {
+    "name": "Metatarsal IV",
+    "region": "Lower limb",
+    "group": "Metatarsals",
+    "count": 2,
+    "overview": "Fourth toe ray of the forefoot. Number from medial to lateral.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Articular surfaces span the transition to the mobile lateral column."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long section ending in a narrower neck."
+      },
+      {
+        "name": "Head",
+        "description": "Forms a condyloid joint with the proximal phalanx."
+      }
+    ],
+    "articulations": "Cuboid, lateral cuneiform and metatarsals III and V proximally. Meets the fourth toe proximal phalanx distally.",
+    "clinical": "Malalignment after fracture can redistribute pressure across the forefoot.",
+    "tip": "Four starts the cuboid pair."
+  },
+  {
+    "name": "Metatarsal V",
+    "region": "Lower limb",
+    "group": "Metatarsals",
+    "count": 2,
+    "overview": "Little toe ray of the forefoot. Number from medial to lateral.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Tuberosity receives fibularis brevis. Fibularis tertius attaches dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Long section ending in a narrower neck."
+      },
+      {
+        "name": "Head",
+        "description": "Forms a condyloid joint with the proximal phalanx."
+      }
+    ],
+    "articulations": "Cuboid and metatarsal IV proximally. Meets the little toe proximal phalanx distally.",
+    "clinical": "Tuberosity avulsions are proximal to Jones fractures, which occur at the metaphyseal–diaphyseal junction.",
+    "tip": "Five has a fibularis bump."
+  },
+  {
+    "name": "Great toe proximal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit I of the foot. First segment beyond the metatarsophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Flexor hallucis brevis inserts through two sesamoids, with abductor and adductor hallucis attaching on opposite sides."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metatarsal I proximally and the distal phalanx distally.",
+    "clinical": "Turf toe injures the plantar stabilizers of the first metatarsophalangeal joint.",
+    "tip": "The first digit skips the middle phalanx."
+  },
+  {
+    "name": "Great toe distal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit I of the foot. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor hallucis longus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of extensor hallucis longus."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Proximal phalanx at the single interphalangeal joint.",
+    "clinical": "Crush injuries can fracture the tuft and damage the nail bed.",
+    "tip": "The tendon reaching the tip is flexor hallucis longus."
+  },
+  {
+    "name": "Second toe proximal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit II of the foot. First segment beyond the metatarsophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "First and second dorsal interossei attach on opposite sides."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metatarsal II proximally and the middle phalanx distally.",
+    "clinical": "Claw toe combines hyperextension at the toe base with flexion of both interphalangeal joints.",
+    "tip": "Proximal means closest to the metatarsals."
+  },
+  {
+    "name": "Second toe middle phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit II of the foot. Central segment between two interphalangeal hinges.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives the central slip of the extensor expansion dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Flexor digitorum brevis splits and inserts along both sides."
+      },
+      {
+        "name": "Head",
+        "description": "Articulates with the distal phalanx."
+      }
+    ],
+    "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
+    "clinical": "Hammer toe features flexion at the proximal interphalangeal joint.",
+    "tip": "Brevis bends the middle joint."
+  },
+  {
+    "name": "Second toe distal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit II of the foot. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor digitorum longus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of the lateral bands of the extensor expansion."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Middle phalanx at the distal interphalangeal joint.",
+    "clinical": "Crush injuries can fracture the tuft and damage the nail bed.",
+    "tip": "The tendon reaching the tip is flexor digitorum longus."
+  },
+  {
+    "name": "Third toe proximal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit III of the foot. First segment beyond the metatarsophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Third dorsal interosseous and first plantar interosseous attach."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metatarsal III proximally and the middle phalanx distally.",
+    "clinical": "Claw toe combines hyperextension at the toe base with flexion of both interphalangeal joints.",
+    "tip": "Proximal means closest to the metatarsals."
+  },
+  {
+    "name": "Third toe middle phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit III of the foot. Central segment between two interphalangeal hinges.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives the central slip of the extensor expansion dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Flexor digitorum brevis splits and inserts along both sides."
+      },
+      {
+        "name": "Head",
+        "description": "Articulates with the distal phalanx."
+      }
+    ],
+    "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
+    "clinical": "Hammer toe features flexion at the proximal interphalangeal joint.",
+    "tip": "Brevis bends the middle joint."
+  },
+  {
+    "name": "Third toe distal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit III of the foot. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor digitorum longus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of the lateral bands of the extensor expansion."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Middle phalanx at the distal interphalangeal joint.",
+    "clinical": "Crush injuries can fracture the tuft and damage the nail bed.",
+    "tip": "The tendon reaching the tip is flexor digitorum longus."
+  },
+  {
+    "name": "Fourth toe proximal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit IV of the foot. First segment beyond the metatarsophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Fourth dorsal interosseous and second plantar interosseous attach."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metatarsal IV proximally and the middle phalanx distally.",
+    "clinical": "Claw toe combines hyperextension at the toe base with flexion of both interphalangeal joints.",
+    "tip": "Proximal means closest to the metatarsals."
+  },
+  {
+    "name": "Fourth toe middle phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit IV of the foot. Central segment between two interphalangeal hinges.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives the central slip of the extensor expansion dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Flexor digitorum brevis splits and inserts along both sides."
+      },
+      {
+        "name": "Head",
+        "description": "Articulates with the distal phalanx."
+      }
+    ],
+    "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
+    "clinical": "Hammer toe features flexion at the proximal interphalangeal joint.",
+    "tip": "Brevis bends the middle joint."
+  },
+  {
+    "name": "Fourth toe distal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit IV of the foot. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor digitorum longus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of the lateral bands of the extensor expansion."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Middle phalanx at the distal interphalangeal joint.",
+    "clinical": "Crush injuries can fracture the tuft and damage the nail bed.",
+    "tip": "The tendon reaching the tip is flexor digitorum longus."
+  },
+  {
+    "name": "Little toe proximal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit V of the foot. First segment beyond the metatarsophalangeal joint.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Flexor digiti minimi brevis and abductor digiti minimi insert laterally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Middle part of the bone."
+      },
+      {
+        "name": "Head",
+        "description": "Pulley-shaped distal end forms a hinge."
+      }
+    ],
+    "articulations": "Metatarsal V proximally and the middle phalanx distally.",
+    "clinical": "Claw toe combines hyperextension at the toe base with flexion of both interphalangeal joints.",
+    "tip": "Proximal means closest to the metatarsals."
+  },
+  {
+    "name": "Little toe middle phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit V of the foot. Central segment between two interphalangeal hinges.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Receives the central slip of the extensor expansion dorsally."
+      },
+      {
+        "name": "Shaft",
+        "description": "Flexor digitorum brevis splits and inserts along both sides."
+      },
+      {
+        "name": "Head",
+        "description": "Articulates with the distal phalanx."
+      }
+    ],
+    "articulations": "Proximal phalanx at the PIP joint and distal phalanx at the DIP joint.",
+    "clinical": "Hammer toe features flexion at the proximal interphalangeal joint.",
+    "tip": "Brevis bends the middle joint."
+  },
+  {
+    "name": "Little toe distal phalanx",
+    "region": "Lower limb",
+    "group": "Toe phalanges",
+    "count": 2,
+    "overview": "Digit V of the foot. Terminal bone supporting the nail bed and pad.",
+    "landmarks": [
+      {
+        "name": "Flexor surface",
+        "description": "The base receives flexor digitorum longus."
+      },
+      {
+        "name": "Dorsal base",
+        "description": "Insertion of the lateral bands of the extensor expansion."
+      },
+      {
+        "name": "Tuft",
+        "description": "Expanded end supports the soft pad."
+      }
+    ],
+    "articulations": "Middle phalanx at the distal interphalangeal joint.",
+    "clinical": "Crush injuries can fracture the tuft and damage the nail bed.",
+    "tip": "The tendon reaching the tip is flexor digitorum longus."
+  },
+  {
+    "name": "Frontal bone",
+    "region": "Head & neck",
+    "group": "Cranium",
+    "count": 1,
+    "overview": "Forehead, orbital roofs and anterior cranial floor. The paired fetal halves normally unite in childhood.",
+    "landmarks": [
+      {
+        "name": "Squamous part",
+        "description": "Vertical forehead plate bearing the frontal eminences."
+      },
+      {
+        "name": "Glabella",
+        "description": "Smooth midline area between the superciliary arches."
+      },
+      {
+        "name": "Supraorbital notch or foramen",
+        "description": "Near the medial third of the superior orbital margin for the supraorbital nerve and vessels."
+      },
+      {
+        "name": "Orbital plates",
+        "description": "Form the roofs of the orbits. Lacrimal gland fossae lie anterolaterally."
+      },
+      {
+        "name": "Frontal sinus",
+        "description": "Paired air spaces usually draining to the middle nasal meatus."
+      },
+      {
+        "name": "Coronal suture",
+        "description": "Junction with the parietal bones."
+      }
+    ],
+    "articulations": "Parietals, sphenoid, ethmoid, nasals, maxillae, lacrimals and zygomatics.",
+    "clinical": "A persistent metopic suture between the frontal halves can resemble a fracture on imaging.",
+    "tip": "Coronal runs like a crown behind the forehead."
+  },
+  {
+    "name": "Parietal bone",
+    "region": "Head & neck",
+    "group": "Cranium",
+    "count": 2,
+    "overview": "Paired curved plates forming the roof and upper lateral walls of the skull.",
+    "landmarks": [
+      {
+        "name": "Parietal eminence",
+        "description": "Most prominent lateral convexity."
+      },
+      {
+        "name": "Temporal lines",
+        "description": "Upper line anchors temporal fascia. The lower marks the upper limit of temporalis origin."
+      },
+      {
+        "name": "Sagittal border",
+        "description": "Meets the opposite parietal in the midline."
+      },
+      {
+        "name": "Pterion",
+        "description": "Anteroinferior angle near the frontal, sphenoid and temporal bones."
+      },
+      {
+        "name": "Asterion",
+        "description": "Posteroinferior junction with temporal and occipital bones."
+      },
+      {
+        "name": "Meningeal grooves",
+        "description": "Internal tracks for branches of the middle meningeal vessels."
+      }
+    ],
+    "articulations": "Opposite parietal at sagittal suture, frontal at coronal, occipital at lambdoid, plus temporal and sphenoid.",
+    "clinical": "A fracture at the pterion can tear the middle meningeal artery and cause an epidural hematoma.",
+    "tip": "Pterion has four partners. Frontal, parietal, temporal and sphenoid."
+  },
+  {
+    "name": "Temporal bone",
+    "region": "Head & neck",
+    "group": "Cranium",
+    "count": 2,
+    "overview": "Lateral skull base containing middle and inner ear structures. The petrous ridge separates middle and posterior cranial fossae.",
+    "landmarks": [
+      {
+        "name": "Squamous part",
+        "description": "Thin flat lateral plate superior to the external ear canal."
+      },
+      {
+        "name": "Zygomatic process",
+        "description": "Posterior component of the cheek arch."
+      },
+      {
+        "name": "Mandibular fossa and articular tubercle",
+        "description": "Form the temporal part of the temporomandibular joint."
+      },
+      {
+        "name": "External acoustic meatus",
+        "description": "Bony lateral ear canal leading to the tympanic membrane."
+      },
+      {
+        "name": "Petrous part",
+        "description": "Dense pyramid housing the inner ear."
+      },
+      {
+        "name": "Internal acoustic meatus",
+        "description": "Transmits facial and vestibulocochlear nerves and labyrinthine vessels."
+      },
+      {
+        "name": "Mastoid process",
+        "description": "Palpable behind the ear with sternocleidomastoid attachment and air cells inside."
+      },
+      {
+        "name": "Styloid process",
+        "description": "Anchor for styloglossus, stylohyoid, stylopharyngeus and two ligaments."
+      },
+      {
+        "name": "Stylomastoid foramen",
+        "description": "Exit of the facial nerve from the skull."
+      },
+      {
+        "name": "Carotid canal",
+        "description": "Conveys the internal carotid artery and sympathetic plexus."
+      },
+      {
+        "name": "Jugular foramen",
+        "description": "Opening shared with occipital bone for cranial nerves IX, X, XI and venous outflow."
+      }
+    ],
+    "articulations": "Parietal, occipital, sphenoid, zygomatic and mandible.",
+    "clinical": "Temporal bone fractures can damage hearing, balance or facial nerve function.",
+    "tip": "Seven and eight enter the internal meatus. Seven leaves via stylomastoid."
+  },
+  {
+    "name": "Occipital bone",
+    "region": "Head & neck",
+    "group": "Cranium",
+    "count": 1,
+    "overview": "Posterior wall and base of the skull around the foramen magnum.",
+    "landmarks": [
+      {
+        "name": "Foramen magnum",
+        "description": "Transmits the brainstem–spinal cord junction, meninges, vertebral arteries and spinal roots of cranial nerve XI among other structures."
+      },
+      {
+        "name": "Occipital condyles",
+        "description": "Paired oval surfaces beside the foramen for nodding on the atlas."
+      },
+      {
+        "name": "Hypoglossal canal",
+        "description": "Above each condyle for cranial nerve XII."
+      },
+      {
+        "name": "External occipital protuberance",
+        "description": "Posterior midline prominence for the nuchal ligament and trapezius."
+      },
+      {
+        "name": "Nuchal lines",
+        "description": "Curved ridges for posterior neck muscle attachments."
+      },
+      {
+        "name": "Basilar part",
+        "description": "Anterior to the opening, forms the lower clivus with the sphenoid."
+      },
+      {
+        "name": "Jugular notch",
+        "description": "Together with temporal bone forms the jugular foramen."
+      }
+    ],
+    "articulations": "Parietals, temporal bones, sphenoid and atlas (C1).",
+    "clinical": "An occipital condyle fracture can injure the nearby hypoglossal nerve, weakening the ipsilateral tongue.",
+    "tip": "The occiput nods yes on C1."
+  },
+  {
+    "name": "Sphenoid bone",
+    "region": "Head & neck",
+    "group": "Cranium",
+    "count": 1,
+    "overview": "Butterfly-shaped central bone connecting the cranial base, orbit and deep face.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Contains paired sphenoidal sinuses opening into the sphenoethmoidal recess."
+      },
+      {
+        "name": "Sella turcica",
+        "description": "Saddle around the hypophyseal fossa containing the pituitary gland."
+      },
+      {
+        "name": "Lesser wings",
+        "description": "Posterior edges bound the anterior cranial fossa."
+      },
+      {
+        "name": "Greater wings",
+        "description": "Form parts of the middle cranial fossa, lateral skull and orbit."
+      },
+      {
+        "name": "Optic canal",
+        "description": "Conveys optic nerve and ophthalmic artery."
+      },
+      {
+        "name": "Superior orbital fissure",
+        "description": "Between wings for cranial nerves III, IV, V1 and VI and the superior ophthalmic vein."
+      },
+      {
+        "name": "Foramen rotundum",
+        "description": "Carries V2 into the pterygopalatine fossa."
+      },
+      {
+        "name": "Foramen ovale",
+        "description": "Carries V3 into the infratemporal fossa."
+      },
+      {
+        "name": "Foramen spinosum",
+        "description": "Transmits middle meningeal vessels and the meningeal branch of V3."
+      },
+      {
+        "name": "Pterygoid plates",
+        "description": "Medial and lateral plates project inferiorly. Tensor veli palatini winds around the medial hamulus."
+      }
+    ],
+    "articulations": "All other cranial bones plus zygomatics, palatines and vomer.",
+    "clinical": "The sphenoidal sinus provides a surgical corridor to the pituitary. An enlarging pituitary mass may compress the optic chiasm above.",
+    "tip": "Round two, oval three. V2 takes rotundum and V3 takes ovale."
+  },
+  {
+    "name": "Ethmoid bone",
+    "region": "Head & neck",
+    "group": "Cranium",
+    "count": 1,
+    "overview": "Delicate central bone between the orbits contributing to the anterior cranial floor, medial orbital walls and nasal cavity.",
+    "landmarks": [
+      {
+        "name": "Cribriform plate",
+        "description": "Perforated roof of nasal cavity carrying olfactory filaments."
+      },
+      {
+        "name": "Crista galli",
+        "description": "Vertical midline crest for the falx cerebri."
+      },
+      {
+        "name": "Perpendicular plate",
+        "description": "Superior bony nasal septum."
+      },
+      {
+        "name": "Lamina papyracea",
+        "description": "Paper-thin orbital wall beside the ethmoidal air cells."
+      },
+      {
+        "name": "Ethmoidal labyrinths",
+        "description": "Air cell clusters on either side of the perpendicular plate."
+      },
+      {
+        "name": "Superior and middle conchae",
+        "description": "Curved projections on the lateral nasal wall. The inferior concha is a separate bone."
+      },
+      {
+        "name": "Uncinate process",
+        "description": "Hooked plate on the lateral nasal wall helping define the hiatus semilunaris."
+      }
+    ],
+    "articulations": "Frontal, sphenoid, vomer, nasals, maxillae, lacrimals, palatines and inferior nasal conchae.",
+    "clinical": "A cribriform fracture can cause loss of smell and cerebrospinal fluid leakage through the nose.",
+    "tip": "Cribriform means sieve. Smell fibers pass through its holes."
+  },
+  {
+    "name": "Maxilla",
+    "region": "Head & neck",
+    "group": "Facial skeleton",
+    "count": 2,
+    "overview": "Paired upper jaw supporting upper teeth and forming most of the hard palate and orbital floor.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Contains the maxillary sinus, which drains high on its medial wall to the middle meatus."
+      },
+      {
+        "name": "Infraorbital canal and foramen",
+        "description": "Transmit the infraorbital branch of V2 with its vessels."
+      },
+      {
+        "name": "Alveolar process",
+        "description": "Sockets of upper teeth."
+      },
+      {
+        "name": "Palatine process",
+        "description": "Forms most of the anterior hard palate."
+      },
+      {
+        "name": "Frontal process",
+        "description": "Ascends beside the nose and carries the anterior lacrimal crest."
+      },
+      {
+        "name": "Zygomatic process",
+        "description": "Lateral support joining the cheekbone."
+      },
+      {
+        "name": "Incisive canal",
+        "description": "Transmits nasopalatine nerves just posterior to upper incisors."
+      },
+      {
+        "name": "Maxillary tuberosity",
+        "description": "Posterior prominence behind the last molar."
+      }
+    ],
+    "articulations": "Opposite maxilla, frontal, ethmoid, nasal, lacrimal, zygomatic, palatine, vomer and inferior nasal concha. Upper teeth form gomphoses.",
+    "clinical": "A blowout fracture through the orbital floor may injure the infraorbital nerve, causing cheek and upper lip numbness.",
+    "tip": "Maxilla makes most of the mouth roof."
+  },
+  {
+    "name": "Mandible",
+    "region": "Head & neck",
+    "group": "Facial skeleton",
+    "count": 1,
+    "overview": "Single lower jaw with a horizontal body, two angles and two ascending rami.",
+    "landmarks": [
+      {
+        "name": "Mental protuberance",
+        "description": "Anterior prominence of the chin."
+      },
+      {
+        "name": "Mental foramen",
+        "description": "Often below the second premolar for the mental nerve and vessels."
+      },
+      {
+        "name": "Alveolar part",
+        "description": "Houses lower tooth sockets."
+      },
+      {
+        "name": "Mylohyoid line",
+        "description": "Internal oblique ridge for mylohyoid attachment."
+      },
+      {
+        "name": "Mental spines",
+        "description": "Genial tubercles for genioglossus above and geniohyoid below."
+      },
+      {
+        "name": "Angle",
+        "description": "Junction of ramus and body between masseter laterally and medial pterygoid medially."
+      },
+      {
+        "name": "Mandibular foramen",
+        "description": "On the medial ramus for inferior alveolar nerve and vessels, guarded by the lingula."
+      },
+      {
+        "name": "Coronoid process",
+        "description": "Anterior ramus projection receiving temporalis."
+      },
+      {
+        "name": "Mandibular notch",
+        "description": "Gap between the processes transmitting masseteric nerve and vessels."
+      },
+      {
+        "name": "Condylar process",
+        "description": "Posterior projection with a joint head and neck. Lateral pterygoid attaches at its pterygoid fovea."
+      }
+    ],
+    "articulations": "Both temporal bones at the temporomandibular joints. Lower teeth form gomphoses.",
+    "clinical": "Injury to the inferior alveolar nerve inside the mandibular canal may numb lower teeth, lower lip and chin on that side.",
+    "tip": "Coronoid comes first from the front. Condyle connects to the cranium."
+  },
+  {
+    "name": "Zygomatic bone",
+    "region": "Head & neck",
+    "group": "Facial skeleton",
+    "count": 2,
+    "overview": "Prominent cheekbone forming part of the lateral wall and floor of the orbit.",
+    "landmarks": [
+      {
+        "name": "Frontal process",
+        "description": "Ascends to the lateral orbital rim."
+      },
+      {
+        "name": "Temporal process",
+        "description": "Extends backward to form the anterior part of the zygomatic arch."
+      },
+      {
+        "name": "Zygomaticofacial foramen",
+        "description": "Transmits a sensory branch of V2 to the cheek."
+      },
+      {
+        "name": "Orbital surface",
+        "description": "Faces the lower lateral orbit."
+      }
+    ],
+    "articulations": "Frontal, sphenoid, maxilla and temporal bone.",
+    "clinical": "A depressed arch can obstruct movement of the mandibular coronoid process and restrict mouth opening.",
+    "tip": "Zygomatic process of temporal meets temporal process of zygomatic."
+  },
+  {
+    "name": "Nasal bone",
+    "region": "Head & neck",
+    "group": "Facial skeleton",
+    "count": 2,
+    "overview": "Small paired plates forming the bony bridge above the cartilaginous nose.",
+    "landmarks": [
+      {
+        "name": "Internasal suture",
+        "description": "Midline seam between the two plates."
+      },
+      {
+        "name": "Nasion",
+        "description": "Midline junction of frontal and nasal bones."
+      },
+      {
+        "name": "Inferior margin",
+        "description": "Supports upper lateral nasal cartilage."
+      }
+    ],
+    "articulations": "Frontal, ethmoid, maxilla and opposite nasal bone.",
+    "clinical": "Nasal trauma may also cause a septal hematoma, threatening the underlying septal cartilage.",
+    "tip": "Bone bridges the top and cartilage shapes the tip."
+  },
+  {
+    "name": "Lacrimal bone",
+    "region": "Head & neck",
+    "group": "Facial skeleton",
+    "count": 2,
+    "overview": "Small thin plate in the anterior medial orbital wall.",
+    "landmarks": [
+      {
+        "name": "Posterior lacrimal crest",
+        "description": "Posterior border of the lacrimal sac fossa."
+      },
+      {
+        "name": "Lacrimal groove",
+        "description": "With maxilla forms a recess for the lacrimal sac."
+      },
+      {
+        "name": "Descending part",
+        "description": "Contributes to the nasolacrimal canal."
+      }
+    ],
+    "articulations": "Frontal, ethmoid, maxilla and inferior nasal concha.",
+    "clinical": "Obstruction of the tear drainage pathway may cause overflow tearing and infection of the lacrimal sac.",
+    "tip": "Tears go low. The nasolacrimal duct drains into the inferior meatus."
+  },
+  {
+    "name": "Palatine bone",
+    "region": "Head & neck",
+    "group": "Facial skeleton",
+    "count": 2,
+    "overview": "L-shaped bone completing the posterior hard palate and contributing to the nasal wall and orbit.",
+    "landmarks": [
+      {
+        "name": "Horizontal plate",
+        "description": "Posterior portion of the hard palate."
+      },
+      {
+        "name": "Perpendicular plate",
+        "description": "Forms part of the lateral nasal wall."
+      },
+      {
+        "name": "Greater palatine foramen",
+        "description": "Near the posterior molars for greater palatine nerve and vessels."
+      },
+      {
+        "name": "Orbital process",
+        "description": "Small contribution to the posterior orbital floor."
+      },
+      {
+        "name": "Sphenopalatine notch",
+        "description": "Closed by the sphenoid to form a passage for sphenopalatine vessels and nasal nerves."
+      }
+    ],
+    "articulations": "Opposite palatine, maxilla, sphenoid, ethmoid, vomer and inferior nasal concha.",
+    "clinical": "The sphenopalatine artery entering through the sphenopalatine foramen is an important source of posterior nosebleeds.",
+    "tip": "Horizontal is palate, vertical is nasal wall."
+  },
+  {
+    "name": "Vomer",
+    "region": "Head & neck",
+    "group": "Facial skeleton",
+    "count": 1,
+    "overview": "Thin midline plate forming the posteroinferior bony nasal septum.",
+    "landmarks": [
+      {
+        "name": "Alae",
+        "description": "Superior wings embracing the sphenoid rostrum."
+      },
+      {
+        "name": "Inferior margin",
+        "description": "Sits on nasal crests of maxillae and palatines."
+      },
+      {
+        "name": "Posterior border",
+        "description": "Free edge separating the two choanae."
+      }
+    ],
+    "articulations": "Sphenoid, ethmoid, maxillae and palatines. Also joins septal cartilage anteriorly.",
+    "clinical": "Bony deviation here can contribute to one-sided nasal obstruction.",
+    "tip": "Vomer below, vertical plate of ethmoid above."
+  },
+  {
+    "name": "Inferior nasal concha",
+    "region": "Head & neck",
+    "group": "Facial skeleton",
+    "count": 2,
+    "overview": "Independent curved facial bone projecting from each lateral nasal wall. Increases mucosal area for warming and humidification.",
+    "landmarks": [
+      {
+        "name": "Attached upper border",
+        "description": "Secured to the maxilla and palatine bone."
+      },
+      {
+        "name": "Lacrimal process",
+        "description": "Helps form the nasolacrimal canal."
+      },
+      {
+        "name": "Maxillary process",
+        "description": "Partly closes the maxillary hiatus."
+      },
+      {
+        "name": "Free lower edge",
+        "description": "Overhangs the inferior meatus."
+      }
+    ],
+    "articulations": "Maxilla, lacrimal, ethmoid and palatine.",
+    "clinical": "Swelling of the highly vascular mucosa covering the inferior turbinate may obstruct airflow.",
+    "tip": "Inferior is independent. The upper two belong to ethmoid."
+  },
+  {
+    "name": "Malleus",
+    "region": "Head & neck",
+    "group": "Auditory ossicles",
+    "count": 2,
+    "overview": "Hammer-shaped lateral ossicle carrying tympanic membrane vibration inward.",
+    "landmarks": [
+      {
+        "name": "Handle",
+        "description": "Manubrium embedded in the tympanic membrane and acted on by tensor tympani."
+      },
+      {
+        "name": "Head",
+        "description": "In the epitympanic recess, articulating with incus."
+      },
+      {
+        "name": "Lateral process",
+        "description": "Creates a prominence visible on otoscopy."
+      }
+    ],
+    "articulations": "Incus at the incudomalleolar joint. Its handle attaches to the tympanic membrane.",
+    "clinical": "Disruption of the ossicular chain may cause conductive hearing loss.",
+    "tip": "Malleus moves with the membrane."
+  },
+  {
+    "name": "Incus",
+    "region": "Head & neck",
+    "group": "Auditory ossicles",
+    "count": 2,
+    "overview": "Anvil-shaped middle link of the ossicular chain.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Faces the malleus head."
+      },
+      {
+        "name": "Short process",
+        "description": "Stabilized by the posterior incudal ligament."
+      },
+      {
+        "name": "Long process",
+        "description": "Ends in a lenticular process contacting the stapes head."
+      }
+    ],
+    "articulations": "Malleus and stapes.",
+    "clinical": "The long process can erode in chronic middle ear disease, interrupting sound conduction.",
+    "tip": "Incus is in between."
+  },
+  {
+    "name": "Stapes",
+    "region": "Head & neck",
+    "group": "Auditory ossicles",
+    "count": 2,
+    "overview": "Stirrup-shaped medial ossicle and smallest bone in the body.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Faces the lenticular process of incus."
+      },
+      {
+        "name": "Neck",
+        "description": "Receives the tendon of stapedius."
+      },
+      {
+        "name": "Crura",
+        "description": "Anterior and posterior limbs connect head to base."
+      },
+      {
+        "name": "Footplate",
+        "description": "Held in the oval window by the annular ligament."
+      }
+    ],
+    "articulations": "Incus at the incudostapedial joint. The footplate moves in the oval window of the temporal bone.",
+    "clinical": "Stapes fixation in otosclerosis impairs sound transmission and causes conductive hearing loss.",
+    "tip": "Malleus, incus, stapes. The stirrup steps on the oval window."
+  },
+  {
+    "name": "Hyoid bone",
+    "region": "Head & neck",
+    "group": "Neck",
+    "count": 1,
+    "overview": "Horseshoe-shaped bone near C3 supporting the tongue and larynx. Suspended by muscles and ligaments.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Attachment for geniohyoid, mylohyoid and sternohyoid."
+      },
+      {
+        "name": "Greater horns",
+        "description": "Paired longer projections directed posteriorly for muscles including hyoglossus."
+      },
+      {
+        "name": "Lesser horns",
+        "description": "Small upper projections attaching to stylohyoid ligaments."
+      }
+    ],
+    "articulations": "No direct bony articulation. Stylohyoid ligaments suspend it from the temporal bones.",
+    "clinical": "Elevation and forward movement during swallowing help protect the airway and open the upper esophageal sphincter.",
+    "tip": "Hyoid hangs alone."
+  },
+  {
+    "name": "Atlas (C1)",
+    "region": "Trunk",
+    "group": "Cervical vertebrae",
+    "count": 1,
+    "overview": "Ring supporting the skull. No body or true spinous process. Its lateral masses transfer the load to C2.",
+    "landmarks": [
+      {
+        "name": "Anterior arch",
+        "description": "Short arch with an anterior tubercle and a posterior facet for the dens."
+      },
+      {
+        "name": "Posterior arch",
+        "description": "Long arch bearing a posterior tubercle."
+      },
+      {
+        "name": "Vertebral artery groove",
+        "description": "On top of the posterior arch behind each lateral mass. Also related to the C1 nerve."
+      },
+      {
+        "name": "Lateral masses",
+        "description": "Concave superior facets for the occipital condyles and flatter inferior facets for C2."
+      },
+      {
+        "name": "Transverse ligament tubercles",
+        "description": "Medial attachments for the band holding the dens against the anterior arch."
+      },
+      {
+        "name": "Transverse foramina",
+        "description": "Convey vertebral vessels."
+      }
+    ],
+    "articulations": "Occipital condyles and axis. There are no intervertebral discs above or below C1.",
+    "clinical": "Axial compression can burst the atlas ring in a Jefferson fracture. Integrity of the transverse ligament affects stability.",
+    "tip": "Atlas holds up the globe. Nod yes at the skull–atlas joints."
+  },
+  {
+    "name": "Axis (C2)",
+    "region": "Trunk",
+    "group": "Cervical vertebrae",
+    "count": 1,
+    "overview": "Cervical pivot. Its upward dens allows C1 and the head to rotate together.",
+    "landmarks": [
+      {
+        "name": "Dens",
+        "description": "Odontoid process with an anterior facet for the atlas and posterior facet for the transverse ligament."
+      },
+      {
+        "name": "Apex and sides of dens",
+        "description": "Apical ligament attaches at the tip and alar ligaments on the upper sides."
+      },
+      {
+        "name": "Superior facets",
+        "description": "Support the lateral masses of C1."
+      },
+      {
+        "name": "Pars interarticularis",
+        "description": "Bone between superior and inferior articular regions."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Large posterior projection usually bifid."
+      }
+    ],
+    "articulations": "Median and two lateral atlantoaxial joints with C1. C2–C3 disc and facet joints below.",
+    "clinical": "A hangman fracture involves both sides of the C2 neural arch, classically the pars. A type II odontoid fracture crosses the base of the dens.",
+    "tip": "Say no around the dens of the axis."
+  },
+  {
+    "name": "C3 vertebra",
+    "region": "Trunk",
+    "group": "Cervical vertebrae",
+    "count": 1,
+    "overview": "Typical cervical vertebra combining a light body with a large vertebral canal.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Small body with raised uncinate processes along the upper lateral edges."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Wide triangular opening for the spinal cord."
+      },
+      {
+        "name": "Transverse foramina",
+        "description": "Typically transmit vertebral vessels and the periarterial sympathetic plexus."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short and commonly bifid, with variable shape."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Anterior and posterior tubercles flank a groove for a spinal nerve."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Oblique surfaces allow coupled rotation and side bending."
+      }
+    ],
+    "articulations": "C2 above and C4 below through facet joints and intervertebral discs.",
+    "clinical": "The hyoid body is commonly projected near this level.",
+    "tip": "C3, C4 and C5 keep the diaphragm alive through the phrenic nerve."
+  },
+  {
+    "name": "C4 vertebra",
+    "region": "Trunk",
+    "group": "Cervical vertebrae",
+    "count": 1,
+    "overview": "Typical cervical vertebra combining a light body with a large vertebral canal.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Small body with raised uncinate processes along the upper lateral edges."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Wide triangular opening for the spinal cord."
+      },
+      {
+        "name": "Transverse foramina",
+        "description": "Typically transmit vertebral vessels and the periarterial sympathetic plexus."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short and commonly bifid, with variable shape."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Anterior and posterior tubercles flank a groove for a spinal nerve."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Oblique surfaces allow coupled rotation and side bending."
+      }
+    ],
+    "articulations": "C3 above and C5 below through facet joints and intervertebral discs.",
+    "clinical": "The common carotid artery often bifurcates near the upper border of the thyroid cartilage around C3–C4.",
+    "tip": "Four helps you find the carotid fork."
+  },
+  {
+    "name": "C5 vertebra",
+    "region": "Trunk",
+    "group": "Cervical vertebrae",
+    "count": 1,
+    "overview": "Typical cervical vertebra combining a light body with a large vertebral canal.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Small body with raised uncinate processes along the upper lateral edges."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Wide triangular opening for the spinal cord."
+      },
+      {
+        "name": "Transverse foramina",
+        "description": "Typically transmit vertebral vessels and the periarterial sympathetic plexus."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short and commonly bifid, with variable shape."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Anterior and posterior tubercles flank a groove for a spinal nerve."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Oblique surfaces allow coupled rotation and side bending."
+      }
+    ],
+    "articulations": "C4 above and C6 below through facet joints and intervertebral discs.",
+    "clinical": "The C5 root exits between C4 and C5. Its dysfunction may weaken shoulder abduction.",
+    "tip": "C5 lifts the arm away from the side."
+  },
+  {
+    "name": "C6 vertebra",
+    "region": "Trunk",
+    "group": "Cervical vertebrae",
+    "count": 1,
+    "overview": "Typical cervical vertebra combining a light body with a large vertebral canal.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Small body with raised uncinate processes along the upper lateral edges."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Wide triangular opening for the spinal cord."
+      },
+      {
+        "name": "Transverse foramina",
+        "description": "Typically transmit vertebral vessels and the periarterial sympathetic plexus."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short and commonly bifid, with variable shape."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Prominent anterior carotid tubercle lies behind the common carotid artery."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Oblique surfaces allow coupled rotation and side bending."
+      }
+    ],
+    "articulations": "C5 above and C7 below through facet joints and intervertebral discs.",
+    "clinical": "The cricoid cartilage, transition from pharynx to esophagus and start of the trachea are usually near C6.",
+    "tip": "C6 is the common entry level of the vertebral artery into the transverse foramina."
+  },
+  {
+    "name": "C7 vertebra",
+    "region": "Trunk",
+    "group": "Cervical vertebrae",
+    "count": 1,
+    "overview": "Vertebra prominens at the cervicothoracic junction.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Small body with raised uncinate processes along the upper lateral edges."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Wide triangular opening for the spinal cord."
+      },
+      {
+        "name": "Transverse foramina",
+        "description": "Often small and usually containing veins only."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Long and usually undivided, often palpable at the base of the neck."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Elongated process may be associated with a cervical rib."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Oblique surfaces allow coupled rotation and side bending."
+      }
+    ],
+    "articulations": "C6 above and T1 below through facet joints and intervertebral discs.",
+    "clinical": "The C8 nerve root exits below C7. The first seven cervical roots exit above the same-numbered vertebra.",
+    "tip": "Seven neck vertebrae, eight cervical nerve pairs."
+  },
+  {
+    "name": "T1 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Cervicothoracic transition bearing the first rib.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "A complete superior facet for rib 1 and inferior demifacet for rib 2."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 1."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Projects posteriorly, less steeply than mid-thoracic processes."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "C7 above and T2 below. A complete superior facet for rib 1 and inferior demifacet for rib 2.",
+    "clinical": "T1 exits through the T1–T2 foramen. Its anterior ramus contributes to the lower trunk of the brachial plexus.",
+    "tip": "One whole facet for rib one."
+  },
+  {
+    "name": "T2 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Rib-bearing vertebra in the thoracic kyphosis. The curved back of the thorax protects the heart and lungs.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Upper and lower demifacets for ribs 2 and 3."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 2."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Projects posteriorly, less steeply than mid-thoracic processes."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T1 above and T3 below. Upper and lower demifacets for ribs 2 and 3.",
+    "clinical": "The T2 intercostal nerve commonly supplies skin of the axilla and upper medial arm through its intercostobrachial branch.",
+    "tip": "The T2 dermatome extends to the upper inner arm."
+  },
+  {
+    "name": "T3 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Rib-bearing vertebra in the thoracic kyphosis. The curved back of the thorax protects the heart and lungs.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Upper and lower demifacets for ribs 3 and 4."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 3."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Projects posteriorly, less steeply than mid-thoracic processes."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T2 above and T4 below. Upper and lower demifacets for ribs 3 and 4.",
+    "clinical": "The medial end of the scapular spine is often close to the T3 spinous process with the arms resting.",
+    "tip": "Three for the root of the scapular spine."
+  },
+  {
+    "name": "T4 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Rib-bearing vertebra in the thoracic kyphosis. The curved back of the thorax protects the heart and lungs.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Upper and lower demifacets for ribs 4 and 5."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 4."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Long projection sloping downward, overlapping the next level."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T3 above and T5 below. Upper and lower demifacets for ribs 4 and 5.",
+    "clinical": "The sternal angle roughly aligns with the T4–T5 disc, a landmark for the superior mediastinum’s lower boundary.",
+    "tip": "T4 and T5 frame the plane of the sternal angle."
+  },
+  {
+    "name": "T5 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Rib-bearing vertebra in the thoracic kyphosis. The curved back of the thorax protects the heart and lungs.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Upper and lower demifacets for ribs 5 and 6."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 5."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Long projection sloping downward, overlapping the next level."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T4 above and T6 below. Upper and lower demifacets for ribs 5 and 6.",
+    "clinical": "The tracheal bifurcation is often near T4–T5 but can descend with inspiration.",
+    "tip": "Five is near the fork of the trachea."
+  },
+  {
+    "name": "T6 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Rib-bearing vertebra in the thoracic kyphosis. The curved back of the thorax protects the heart and lungs.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Upper and lower demifacets for ribs 6 and 7."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 6."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Long projection sloping downward, overlapping the next level."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T5 above and T7 below. Upper and lower demifacets for ribs 6 and 7.",
+    "clinical": "The long downward slope of mid-thoracic spines means their tips may lie below the corresponding vertebral bodies.",
+    "tip": "Trace the process upward to find its own body."
+  },
+  {
+    "name": "T7 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Rib-bearing vertebra in the thoracic kyphosis. The curved back of the thorax protects the heart and lungs.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Upper and lower demifacets for ribs 7 and 8."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 7."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Long projection sloping downward, overlapping the next level."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T6 above and T8 below. Upper and lower demifacets for ribs 7 and 8.",
+    "clinical": "The inferior angle of the scapula is classically placed near T7 with the arm at rest, though the level varies.",
+    "tip": "Scapular spine at three, tip near seven."
+  },
+  {
+    "name": "T8 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Rib-bearing vertebra in the thoracic kyphosis. The curved back of the thorax protects the heart and lungs.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Upper and lower demifacets for ribs 8 and 9."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 8."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Long projection sloping downward, overlapping the next level."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T7 above and T9 below. Upper and lower demifacets for ribs 8 and 9.",
+    "clinical": "The inferior vena cava traverses the central tendon of the diaphragm around T8.",
+    "tip": "I ate. IVC at eight."
+  },
+  {
+    "name": "T9 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Lower thoracic vertebra forming part of the posterior chest wall.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Superior demifacet for rib 9. An inferior facet for rib 10 may be absent."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 9."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Projects posteriorly, less steeply than mid-thoracic processes."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T8 above and T10 below. Superior demifacet for rib 9. An inferior facet for rib 10 may be absent.",
+    "clinical": "The xiphisternal joint commonly projects near the T9 body.",
+    "tip": "Nine marks the xiphisternal line."
+  },
+  {
+    "name": "T10 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Lower thoracic vertebra forming part of the posterior chest wall.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Often a complete facet for rib 10, sometimes shared with T9."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Has a facet for the tubercle of rib 10."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Projects posteriorly, less steeply than mid-thoracic processes."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T9 above and T11 below. Often a complete facet for rib 10, sometimes shared with T9.",
+    "clinical": "The esophagus and vagal trunks pass through the diaphragm around T10.",
+    "tip": "Eggs at ten. Esophagus at T10."
+  },
+  {
+    "name": "T11 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Lower thoracic vertebra forming part of the posterior chest wall.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Single complete facet on each side for rib 11."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Lacks a costal facet because the floating rib has no tubercle."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Projects posteriorly, less steeply than mid-thoracic processes."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Mainly coronal orientation favors rotation and limits flexion compared with the lumbar region."
+      }
+    ],
+    "articulations": "T10 above and T12 below. Single complete facet on each side for rib 11.",
+    "clinical": "The lack of a costotransverse joint permits greater movement of this floating rib.",
+    "tip": "At eleven the transverse rib facets disappear."
+  },
+  {
+    "name": "T12 vertebra",
+    "region": "Trunk",
+    "group": "Thoracic vertebrae",
+    "count": 1,
+    "overview": "Thoracolumbar transition with the aortic hiatus just anterior to it.",
+    "landmarks": [
+      {
+        "name": "Costal facets",
+        "description": "Single complete facet on each side for rib 12."
+      },
+      {
+        "name": "Transverse process",
+        "description": "Lacks a costal facet because the floating rib has no tubercle."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Relatively small and round compared with the typical cervical opening."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Projects posteriorly, less steeply than mid-thoracic processes."
+      },
+      {
+        "name": "Articular facets",
+        "description": "Superior pair resembles thoracic facets. Inferior pair resembles lumbar facets and faces laterally."
+      }
+    ],
+    "articulations": "T11 above and L1 below. Single complete facet on each side for rib 12.",
+    "clinical": "The thoracolumbar junction is prone to compression injury as the stiff thoracic region gives way to the mobile lumbar spine.",
+    "tip": "I ate ten eggs at twelve. IVC at eight, esophagus at ten, aorta at twelve."
+  },
+  {
+    "name": "L1 vertebra",
+    "region": "Trunk",
+    "group": "Lumbar vertebrae",
+    "count": 1,
+    "overview": "Large load-bearing vertebra in the lumbar lordosis. The body lies anterior to the vertebral arch.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Large kidney-shaped weight-bearing mass."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Triangular opening housing the dural sac and neural structures."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short broad horizontal projection."
+      },
+      {
+        "name": "Superior facets",
+        "description": "Face mainly medially. Lumbar facets guide flexion and extension while limiting axial rotation."
+      },
+      {
+        "name": "Pedicles",
+        "description": "Short thick bridges connecting the body to the arch. Their notches help bound intervertebral foramina."
+      },
+      {
+        "name": "Laminae",
+        "description": "Paired plates behind the canal, meeting at the spinous process."
+      },
+      {
+        "name": "Mammillary processes",
+        "description": "Posterior prominences on the superior articular processes for deep back muscles."
+      },
+      {
+        "name": "Pars interarticularis",
+        "description": "Bridge between superior and inferior articular processes susceptible to stress injury."
+      },
+      {
+        "name": "Transverse processes",
+        "description": "Costal processes without rib facets or transverse foramina."
+      }
+    ],
+    "articulations": "T12 above and L2 below through discs and paired facet joints.",
+    "clinical": "The conus medullaris commonly ends near L1–L2 in adults. The exact level varies.",
+    "tip": "L1 is near the transpyloric plane."
+  },
+  {
+    "name": "L2 vertebra",
+    "region": "Trunk",
+    "group": "Lumbar vertebrae",
+    "count": 1,
+    "overview": "Large load-bearing vertebra in the lumbar lordosis. The body lies anterior to the vertebral arch.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Large kidney-shaped weight-bearing mass."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Triangular opening housing the dural sac and neural structures."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short broad horizontal projection."
+      },
+      {
+        "name": "Superior facets",
+        "description": "Face mainly medially. Lumbar facets guide flexion and extension while limiting axial rotation."
+      },
+      {
+        "name": "Pedicles",
+        "description": "Short thick bridges connecting the body to the arch. Their notches help bound intervertebral foramina."
+      },
+      {
+        "name": "Laminae",
+        "description": "Paired plates behind the canal, meeting at the spinous process."
+      },
+      {
+        "name": "Mammillary processes",
+        "description": "Posterior prominences on the superior articular processes for deep back muscles."
+      },
+      {
+        "name": "Pars interarticularis",
+        "description": "Bridge between superior and inferior articular processes susceptible to stress injury."
+      },
+      {
+        "name": "Transverse processes",
+        "description": "Costal processes without rib facets or transverse foramina."
+      }
+    ],
+    "articulations": "L1 above and L3 below through discs and paired facet joints.",
+    "clinical": "The cauda equina descends below the end of the cord in the lumbar cistern.",
+    "tip": "Below the cord, the roots resemble a horse’s tail."
+  },
+  {
+    "name": "L3 vertebra",
+    "region": "Trunk",
+    "group": "Lumbar vertebrae",
+    "count": 1,
+    "overview": "Large load-bearing vertebra in the lumbar lordosis. The body lies anterior to the vertebral arch.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Large kidney-shaped weight-bearing mass."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Triangular opening housing the dural sac and neural structures."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short broad horizontal projection."
+      },
+      {
+        "name": "Superior facets",
+        "description": "Face mainly medially. Lumbar facets guide flexion and extension while limiting axial rotation."
+      },
+      {
+        "name": "Pedicles",
+        "description": "Short thick bridges connecting the body to the arch. Their notches help bound intervertebral foramina."
+      },
+      {
+        "name": "Laminae",
+        "description": "Paired plates behind the canal, meeting at the spinous process."
+      },
+      {
+        "name": "Mammillary processes",
+        "description": "Posterior prominences on the superior articular processes for deep back muscles."
+      },
+      {
+        "name": "Pars interarticularis",
+        "description": "Bridge between superior and inferior articular processes susceptible to stress injury."
+      },
+      {
+        "name": "Transverse processes",
+        "description": "Costal processes without rib facets or transverse foramina."
+      }
+    ],
+    "articulations": "L2 above and L4 below through discs and paired facet joints.",
+    "clinical": "Lumbar puncture in adults is commonly performed at L3–L4 or L4–L5 below the usual end of the spinal cord.",
+    "tip": "Three to four is a common lumbar puncture level."
+  },
+  {
+    "name": "L4 vertebra",
+    "region": "Trunk",
+    "group": "Lumbar vertebrae",
+    "count": 1,
+    "overview": "Large load-bearing vertebra in the lumbar lordosis. The body lies anterior to the vertebral arch.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Large kidney-shaped weight-bearing mass."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Triangular opening housing the dural sac and neural structures."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short broad horizontal projection."
+      },
+      {
+        "name": "Superior facets",
+        "description": "Face mainly medially. Lumbar facets guide flexion and extension while limiting axial rotation."
+      },
+      {
+        "name": "Pedicles",
+        "description": "Short thick bridges connecting the body to the arch. Their notches help bound intervertebral foramina."
+      },
+      {
+        "name": "Laminae",
+        "description": "Paired plates behind the canal, meeting at the spinous process."
+      },
+      {
+        "name": "Mammillary processes",
+        "description": "Posterior prominences on the superior articular processes for deep back muscles."
+      },
+      {
+        "name": "Pars interarticularis",
+        "description": "Bridge between superior and inferior articular processes susceptible to stress injury."
+      },
+      {
+        "name": "Transverse processes",
+        "description": "Costal processes without rib facets or transverse foramina."
+      }
+    ],
+    "articulations": "L3 above and L5 below through discs and paired facet joints.",
+    "clinical": "A posterolateral L4–L5 disc herniation usually compresses the traversing L5 root, which may weaken great toe extension.",
+    "tip": "The line joining the iliac crest summits commonly crosses L4 or the L4–L5 space."
+  },
+  {
+    "name": "L5 vertebra",
+    "region": "Trunk",
+    "group": "Lumbar vertebrae",
+    "count": 1,
+    "overview": "Large load-bearing vertebra in the lumbar lordosis. Transfers trunk load to the sacrum.",
+    "landmarks": [
+      {
+        "name": "Body",
+        "description": "Large and usually wedge-shaped, taller anteriorly at the lumbosacral junction."
+      },
+      {
+        "name": "Vertebral foramen",
+        "description": "Triangular opening housing the dural sac and neural structures."
+      },
+      {
+        "name": "Spinous process",
+        "description": "Short broad horizontal projection."
+      },
+      {
+        "name": "Superior facets",
+        "description": "Face mainly medially. Lumbar facets guide flexion and extension while limiting axial rotation."
+      },
+      {
+        "name": "Pedicles",
+        "description": "Short thick bridges connecting the body to the arch. Their notches help bound intervertebral foramina."
+      },
+      {
+        "name": "Laminae",
+        "description": "Paired plates behind the canal, meeting at the spinous process."
+      },
+      {
+        "name": "Mammillary processes",
+        "description": "Posterior prominences on the superior articular processes for deep back muscles."
+      },
+      {
+        "name": "Pars interarticularis",
+        "description": "Bridge between superior and inferior articular processes susceptible to stress injury."
+      },
+      {
+        "name": "Transverse processes",
+        "description": "Costal processes without rib facets or transverse foramina."
+      },
+      {
+        "name": "Inferior facets",
+        "description": "More coronally oriented at the lumbosacral junction to resist forward slip."
+      }
+    ],
+    "articulations": "L4 above and the sacrum (S1) below through discs and paired facet joints.",
+    "clinical": "Bilateral pars defects can let L5 slip forward on the sacrum. A posterolateral L5–S1 disc herniation commonly affects S1.",
+    "tip": "Lysis is a defect in the pars. Listhesis is a slip."
+  },
+  {
+    "name": "Sacrum",
+    "region": "Trunk",
+    "group": "Sacrum & coccyx",
+    "count": 1,
+    "overview": "Triangular fusion of five sacral vertebrae. Concave pelvic surface faces anteriorly and broad base faces superiorly.",
+    "landmarks": [
+      {
+        "name": "Promontory",
+        "description": "Projecting upper anterior rim of S1 marking the posterior pelvic inlet."
+      },
+      {
+        "name": "Alae",
+        "description": "Lateral wings flanking the first sacral body."
+      },
+      {
+        "name": "Auricular surfaces",
+        "description": "Ear-shaped lateral areas meeting the ilia."
+      },
+      {
+        "name": "Pelvic foramina",
+        "description": "Four pairs for anterior rami of S1–S4."
+      },
+      {
+        "name": "Dorsal foramina",
+        "description": "Four pairs for posterior rami of S1–S4."
+      },
+      {
+        "name": "Median sacral crest",
+        "description": "Fused spinous processes along the posterior midline."
+      },
+      {
+        "name": "Sacral canal",
+        "description": "Continuation of the vertebral canal. The dural sac usually ends near S2."
+      },
+      {
+        "name": "Sacral hiatus",
+        "description": "Inferior opening from unfused lower laminae, between sacral cornua."
+      },
+      {
+        "name": "Apex",
+        "description": "Small inferior end facing coccyx."
+      }
+    ],
+    "articulations": "L5 above, the two ilia laterally and coccyx below.",
+    "clinical": "The sacral hiatus provides an entry route to the caudal epidural space.",
+    "tip": "Five segments fuse, leaving four pairs of holes on each face."
+  },
+  {
+    "name": "Coccyx",
+    "region": "Trunk",
+    "group": "Sacrum & coccyx",
+    "count": 1,
+    "overview": "Tailbone, usually four small segments with variable fusion, counted as one adult bone.",
+    "landmarks": [
+      {
+        "name": "Base",
+        "description": "Broad superior end facing the sacral apex."
+      },
+      {
+        "name": "Coccygeal cornua",
+        "description": "Paired superior projections connected to the sacral cornua."
+      },
+      {
+        "name": "Apex",
+        "description": "Inferior tip related to the anococcygeal body."
+      },
+      {
+        "name": "Lateral margins",
+        "description": "Attachments for pelvic floor muscles and sacrosciatic ligaments."
+      }
+    ],
+    "articulations": "Apex of sacrum at the sacrococcygeal joint.",
+    "clinical": "Falls onto the buttocks or childbirth may cause coccygeal pain that is worse when sitting.",
+    "tip": "Cornua point up toward the sacrum."
+  },
+  {
+    "name": "Sternum",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 1,
+    "overview": "Flat midline breastbone composed of manubrium, body and xiphoid process.",
+    "landmarks": [
+      {
+        "name": "Manubrium",
+        "description": "Broad upper portion articulating with clavicles and first two costal cartilages."
+      },
+      {
+        "name": "Jugular notch",
+        "description": "Suprasternal depression between the clavicular notches."
+      },
+      {
+        "name": "Clavicular notches",
+        "description": "Superolateral joint surfaces for the medial clavicles."
+      },
+      {
+        "name": "Sternal angle",
+        "description": "Manubriosternal ridge at the second costal cartilage near the T4–T5 disc."
+      },
+      {
+        "name": "Body",
+        "description": "Long middle portion carrying costal notches for cartilages 2–7."
+      },
+      {
+        "name": "Xiphisternal joint",
+        "description": "Junction near T9 at the lower end of the body."
+      },
+      {
+        "name": "Xiphoid process",
+        "description": "Variable inferior tip with attachments of diaphragm and rectus abdominis."
+      }
+    ],
+    "articulations": "Both clavicles and costal cartilages 1–7. First sternocostal joint is typically cartilaginous, the others are usually synovial.",
+    "clinical": "The sternal angle is the palpable starting point for counting ribs and finding intercostal spaces.",
+    "tip": "Angle of Louis finds rib two."
+  },
+  {
+    "name": "Rib 1",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "True rib. Short, broad and flattened from above. Forms part of the superior thoracic aperture.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Single facet for T1."
+      },
+      {
+        "name": "Scalene tubercle",
+        "description": "Insertion of anterior scalene on the superior surface."
+      },
+      {
+        "name": "Anterior groove",
+        "description": "Subclavian vein passes in front of anterior scalene."
+      },
+      {
+        "name": "Posterior groove",
+        "description": "Subclavian artery and lower brachial plexus trunk pass behind anterior scalene."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Articulates with the transverse process of T1."
+      }
+    ],
+    "articulations": "T1 posteriorly. Own costal cartilage connects to the sternum.",
+    "clinical": "Compression between the first rib and clavicle can affect the brachial plexus or subclavian vessels.",
+    "tip": "Vein in front, artery behind. Anterior scalene divides them."
+  },
+  {
+    "name": "Rib 2",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "Longer and less flat than rib 1. Anterior end marks the manubriosternal joint.",
+    "landmarks": [
+      {
+        "name": "Serratus anterior tuberosity",
+        "description": "Rough upper surface marking the muscle’s origin."
+      },
+      {
+        "name": "Head",
+        "description": "Two facets for the bodies of T1 and T2, separated by a crest attached to the disc."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T2."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "T1 and T2 posteriorly. Own costal cartilage connects to the sternum.",
+    "clinical": "Find rib 2 at the sternal angle, then count downward to localize intercostal spaces.",
+    "tip": "Second rib at the sternal angle."
+  },
+  {
+    "name": "Rib 3",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "A typical true rib in the upper thorax.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Two facets for the bodies of T2 and T3, separated by a crest attached to the disc."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T3."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "T2 and T3 posteriorly. Own costal cartilage connects to the sternum.",
+    "clinical": "Upper rib elevation increases the front-to-back chest diameter during inspiration. Painful fractures can limit this movement.",
+    "tip": "Pump handle lifts the sternum forward."
+  },
+  {
+    "name": "Rib 4",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "True rib with a curved shaft.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Two facets for the bodies of T3 and T4, separated by a crest attached to the disc."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T4."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "T3 and T4 posteriorly. Own costal cartilage connects to the sternum.",
+    "clinical": "The fourth intercostal space is just below this rib. The normal sternal angle gives a reference for counting down.",
+    "tip": "The space takes the number of the rib above. VAN recalls vein, artery, nerve from top to bottom in the groove."
+  },
+  {
+    "name": "Rib 5",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "A mid-thoracic true rib.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Two facets for the bodies of T4 and T5, separated by a crest attached to the disc."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T5."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "T4 and T5 posteriorly. Own costal cartilage connects to the sternum.",
+    "clinical": "The normal adult cardiac apex beat is often localized in the fifth intercostal space near the left midclavicular line.",
+    "tip": "Fifth space is below five."
+  },
+  {
+    "name": "Rib 6",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "A true rib near the lower limit of the anterior lung at rest.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Two facets for the bodies of T5 and T6, separated by a crest attached to the disc."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T6."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "T5 and T6 posteriorly. Own costal cartilage connects to the sternum.",
+    "clinical": "At quiet expiration the lower lung border is commonly near rib 6 in the midclavicular line and rib 8 in the midaxillary line.",
+    "tip": "Lung border at rest runs from rib 6 midclavicular to rib 8 midaxillary and rib 10 posteriorly near the scapular line."
+  },
+  {
+    "name": "Rib 7",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "Lowest true rib. Its cartilage helps form the costal margin.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Two facets for the bodies of T6 and T7, separated by a crest attached to the disc."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T7."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "T6 and T7 posteriorly. Own costal cartilage connects to the sternum.",
+    "clinical": "Lower chest trauma can injure abdominal organs protected by the lower ribs.",
+    "tip": "Seven pairs have their own direct connection to the sternum."
+  },
+  {
+    "name": "Rib 8",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "First false rib. The cartilage joins the costal margin.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Two facets for the bodies of T7 and T8, separated by a crest attached to the disc."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T8."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "T7 and T8 posteriorly. Costal cartilage typically joins the one above for an indirect sternal connection.",
+    "clinical": "The inferior margin of the lung often crosses rib 8 in the midaxillary line at quiet expiration.",
+    "tip": "Eight to ten reach the sternum indirectly in the standard pattern."
+  },
+  {
+    "name": "Rib 9",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "False rib contributing to the flexible lower costal margin.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Two facets for the bodies of T8 and T9, separated by a crest attached to the disc."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T9."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "T8 and T9 posteriorly. Costal cartilage typically joins the one above for an indirect sternal connection.",
+    "clinical": "The spleen normally lies deep to the left ninth through eleventh ribs.",
+    "tip": "Nine through eleven shelter the spleen."
+  },
+  {
+    "name": "Rib 10",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "Often the last rib to contribute to the costal margin. Its anterior connection varies.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Usually a single facet for T10, occasionally also meets T9."
+      },
+      {
+        "name": "Neck",
+        "description": "Segment between head and tubercle."
+      },
+      {
+        "name": "Tubercle",
+        "description": "Meets the transverse process of T10."
+      },
+      {
+        "name": "Angle",
+        "description": "Bend just lateral to the tubercle."
+      },
+      {
+        "name": "Costal groove",
+        "description": "Internal inferior channel shelters intercostal vein, artery and nerve from top to bottom."
+      },
+      {
+        "name": "Anterior end",
+        "description": "Meets the costal cartilage at a costochondral joint."
+      }
+    ],
+    "articulations": "Usually T10 alone posteriorly. Cartilage may join the ninth or end freely.",
+    "clinical": "The spleen’s long axis roughly parallels the left tenth rib.",
+    "tip": "Ten traces the spleen."
+  },
+  {
+    "name": "Rib 11",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "Floating rib with a short free costal cartilage.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Single facet for T11."
+      },
+      {
+        "name": "Shaft",
+        "description": "Short with a shallow groove and slight angle."
+      },
+      {
+        "name": "Posterior end",
+        "description": "No distinct neck or tubercle."
+      }
+    ],
+    "articulations": "T11 posteriorly. No costotransverse joint or anterior sternal connection.",
+    "clinical": "The posterior surface of the left kidney is usually related to ribs 11 and 12.",
+    "tip": "Eleven floats over the left kidney."
+  },
+  {
+    "name": "Rib 12",
+    "region": "Trunk",
+    "group": "Thoracic cage",
+    "count": 2,
+    "overview": "Short floating rib ending in the posterior abdominal wall.",
+    "landmarks": [
+      {
+        "name": "Head",
+        "description": "Single facet for T12."
+      },
+      {
+        "name": "Shaft",
+        "description": "Short with no distinct angle or costal groove."
+      },
+      {
+        "name": "Lower border",
+        "description": "Quadratus lumborum attachment with the subcostal nerve running below."
+      },
+      {
+        "name": "Posterior end",
+        "description": "No distinct neck or tubercle."
+      }
+    ],
+    "articulations": "T12 posteriorly. No costotransverse joint or anterior sternal connection.",
+    "clinical": "The twelfth rib usually crosses the posterior aspect of both kidneys. The pleura can descend close to it.",
+    "tip": "Twelve has a subcostal nerve below it."
+  }
+]

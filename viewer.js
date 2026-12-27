@@ -1,0 +1,288 @@
+import {graphics} from './gpu.js'
+import {templates,full} from './regions.js'
+import {geometry,raster,clamp,center,rad,colors} from './render.js'
+import {motion,configs} from './models.js'
+const $=s=>document.querySelector(s),canvas=$('canvas'),labels=$('#labels'),lines=$('#lines'),busy=$('#busy')
+let gpu,ctx
+try{gpu=graphics(canvas)}catch(e){console.warn(e)}
+if(!gpu)ctx=canvas.getContext('2d')
+canvas.dataset.renderer=gpu?'WebGL 2':'CPU'
+canvas.addEventListener('webglcontextlost',e=>e.preventDefault())
+canvas.addEventListener('webglcontextrestored',()=>{gpu=graphics(canvas);render()})
+const pins=await fetch('pins.json').then(r=>r.json())
+export const nativeKey=n=>n.replace(/^([!~])/,'')
+const lookup=n=>n.startsWith('!')?'~'+n.slice(1):n
+const meta=await fetch('mesh.json').then(r=>r.json()),files={},cache={}
+async function decode(file){
+ const r=await fetch(file+'.bin')
+ if(!r.ok)throw Error(file)
+ return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+}
+async function loadPart(name){
+ if(cache[name])return cache[name]
+ if(name.startsWith('!')){
+   let list=await loadPart(lookup(name))
+   return cache[name]=list.map(o=>{
+    let v=o.v.slice(),norm=o.norm.slice()
+    for(let i=0;i<v.length;i+=3){v[i]=-v[i];norm[i]=-norm[i]}
+    return {...o,v,norm,buf:new Float32Array(o.buf.length)}
+   })
+  }
+ const [f,,,parts]=meta[name]
+ files[f]??=decode(f).catch(e=>{delete files[f];throw e})
+ return cache[name]=geometry(await files[f],parts)
+}
+export async function still(names,cn,cam,color){
+ let items=await Promise.all(names.map(async n=>({mesh:await loadPart(n),name:n,paint:color})))
+ let v=raster(cn.width,cn.height,items,cam)
+ cn.getContext('2d').putImageData(new ImageData(v.pixels,cn.width,cn.height),0,0)
+}
+export function bounds(keys){
+ let a=[1e4,1e4,1e4],b=[-1e4,-1e4,-1e4]
+ for(let k of keys)if(meta[k])for(let i=0;i<3;i++){a[i]=Math.min(a[i],meta[k][1][i]);b[i]=Math.max(b[i],meta[k][2][i])}
+ let size=b.map((x,i)=>x-a[i]);return {target:center(a,b),size:Math.max(...size)*1.34,span:size}
+}
+export const V={labels:true,zoom:1,focus:'',mode:0,t:0,loading:true,playing:false,speed:1,layer:{},view:'Oblique',hidden:new Set()}
+let items=[],frame,generation=0,buffer={},raf,timer,scaleFactor=1,prev=[],useNames=[],moving=false
+export function resetView(){
+ cancelAnimationFrame(V.ease);const c=V.c;Object.assign(V,{yaw:c.yaw,pitch:c.pitch,roll:c.roll||0,view:c.yaw===0?'Anterior':c.yaw===180?'Posterior':'Oblique',zoom:1,x:0,y:0,focus:''})
+ V.update()
+}
+export function updateView(yaw,pitch,name){
+ let y0=V.yaw,p0=V.pitch,r0=V.roll,start=performance.now(),dy=((yaw-y0)%360+540)%360-180,epoch=generation
+ V.view=name;V.update()
+ cancelAnimationFrame(V.ease)
+ function tick(now){
+  if(epoch!==generation)return
+  let t=clamp((now-start)/360,0,1),u=t*t*(3-2*t)
+  V.yaw=y0+dy*u;V.pitch=p0+(pitch-p0)*u;V.roll=r0*(1-u)
+  render(t<1)
+  if(t<1)V.ease=requestAnimationFrame(tick)
+ }
+ V.ease=requestAnimationFrame(tick)
+}
+export async function build(c,record,redraw=false){
+ const gen=++generation
+ V.c=c;V.record=record;V.guide=null
+ if(!redraw){
+  V.t=0;V.solo=false;V.marker='';V.pin='';V.peel=false;V.mode=0;V.playing=false;V.hidden.clear();V.layer={Bones:true,Cartilage:true,Ligaments:true,Muscles:true,'More muscles':false,'Context bones':true,Nerves:true,Arteries:true,Veins:true,Superficial:false}
+  resetView()
+ }
+ V.loading=true;busy.innerHTML='<div></div>Preparing model';busy.style.display='flex';$('#viewport').style.opacity=0
+ let keys=[...new Set([...c.base,...c.mobile,...c.ligs,...c.soft,...(c.region||V.layer['More muscles']?c.extra:[])])].filter(n=>meta[lookup(n)])
+ if(c.whole)keys.sort((a,b)=>a.startsWith('!')-b.startsWith('!'))
+ try{
+ const data=[]
+ for(let n of keys){
+  if(gen!==generation)return
+  data.push({name:n,mesh:await loadPart(n)})
+ }
+ if(gen!==generation||V.record!==record)return
+ items=data;V.loading=false;busy.style.display='none';$('#viewport').style.opacity=1;render()
+ }catch(err){if(gen===generation){busy.innerHTML='<button class="secondary" data-act="retry">Reload model</button>';console.warn(err)}}
+}
+export function modelFor(rec){
+ if(rec.whole)return full()
+ if(rec.boundaries)return templates[rec.name]
+ const k=rec.name.split(' ')[0]
+ if(rec.movements)return {...configs[k],roll:k==='Knee'?6:0}
+ let base=rec.keys||[],c={base,mobile:[],ligs:[],extra:[],soft:[],yaw:12,pitch:4,roll:0,...bounds(base)}
+ if(rec.landmarks){if(/Scapula|Hip bone/.test(rec.name))c.yaw=rec.name==='Scapula'?173:54;return c}
+ if(!base.length){
+ const fallback=rec.name.includes('Palmaris')?'Wrist':rec.name==='Articularis genus'?'Knee':rec.region==='Head & neck'?'Temporomandibular':'Hip'
+ return {...configs[fallback],soft:[],extra:[],ref:true}
+ }
+ let context=[]
+ if(rec.region==='Upper limb')context=rec.group.includes('Hand')?configs.Wrist.mobile.concat(Object.keys(meta).filter(x=>x.includes('finger of hand'))):['Scapula','Humerus','Clavicle','Radius','Ulna',...configs.Wrist.mobile]
+ else if(rec.region==='Lower limb')context=rec.group.match(/Foot|Sole/)?[...configs.Ankle.mobile,...Object.keys(meta).filter(x=>x.includes('finger of foot'))]:['Hip bone','Femur','Tibia','Fibula','Patella','Talus','Calcaneus']
+ else if(rec.region==='Head & neck')context=['Mandible','Maxilla','Temporal bone','Hyoid bone','Zygomatic bone','Occipital bone','Clavicle','Atlas (C1)','Axis (C2)']
+ else context=['Hip bone','Sacrum','Body of sternum','Clavicle','Scapula','Vertebra L2','Vertebra L4','First rib','Fifth rib','Tenth rib']
+ context=context.filter(x=>meta[x]&&meta[x][1].every((p,i)=>p<c.target[i]+c.size*.55&&meta[x][2][i]>c.target[i]-c.size*.55))
+ c.soft=base;c.base=context;c.context=true;c.pins=pins[rec.name]
+ if(rec.name==='Gastrocnemius'||rec.name==='Soleus')c.size*=1.05
+ c.yaw=/Posterior|back|glute|rotator|Glute|hamstring|suboccipital|spinae/i.test(rec.group)&&rec.name!=='Subscapularis'?158:rec.region==='Head & neck'?65:18
+ if(rec.group.includes('Sole'))c.pitch=-75
+ return c
+}
+export function render(fast=false){
+ if(V.loading||!V.c)return
+ moving=fast
+ if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint(moving)})
+ clearTimeout(timer);if(fast&&!V.playing)timer=setTimeout(()=>render(false),145)
+}
+function paint(fast){
+ if(V.loading)return
+ const cw=canvas.clientWidth,ch=canvas.clientHeight
+ if(!cw||!ch)return
+ const r=scaleFactor=gpu?Math.min(fast?1.25:1.75,(fast?930:1390)/Math.max(cw,ch)):fast?Math.min(1,500/Math.max(cw,ch)):Math.min(2,1536/Math.max(cw,ch)),W=Math.round(cw*r),H=Math.round(ch*r)
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ let {c,record,mode,t,yaw,pitch,roll,zoom,x,y,layer}=V
+ const act=mode<0?{name:'Clinical',max:100,caseName:record.cases[-mode-1].name}:record.movements?.[mode]
+ const scale=zoom*Math.min((c.whole?(H-r*153)*1.21:c.context||record.landmarks?(H-r*122)*1.18:H)/c.size,W/(c.size*(c.span?Math.min(1,Math.max(.5,Math.max(c.span[0],c.span[2])/c.size*1.46)):.77)))
+ canvas.classList.toggle('solid',!!(c.whole||c.context||record.landmarks))
+ const selectedSystem=c.system
+ const display=(ob,mat)=>{
+  if(c.whole){
+   if(mat===3||mat===4)return selectedSystem===1||selectedSystem===0&&ob.name[0]!=='!'
+   if(mat===6||mat===10||mat===11)return selectedSystem===3
+   if(ob.name.includes('Sclera')||ob.name.includes('Iris'))return selectedSystem===1||selectedSystem===0&&ob.name[0]!=='!'
+   return true
+  }
+  if(c.region&&c.extra.includes(ob.name)&&!layer.Superficial)return false
+  if(c.context&&V.solo&&c.base.includes(ob.name))return false
+  if(c.context&&c.base.includes(ob.name))return layer['Context bones']
+  if(c.context&&c.soft.includes(ob.name))return true
+  return layer[['Bones','Cartilage','Ligaments','Muscles','Muscles',null,'Nerves',null,null,null,'Arteries','Veins'][mat]]!==false
+ }
+ useNames=[]
+ let visible=items.filter(({name:n})=>!V.hidden.has(n)&&!(c.context&&c.base.includes(n)&&!layer['Context bones'])&&!(mode===-2&&c.id==='Knee'&&n==='Posterior cruciate ligament')&&!(mode===-1&&({Knee:/Anterior cruciate/,Hip:/femoral ligament/,Shoulder:/glenohumeral ligament/,Acromioclavicular:/clavicular ligament|Conoid|Trapezoid/,Ankle:/Anterior talofibular/}[c.id]?.test(n))))
+ for(let ob of visible){
+  let n=ob.name
+  ob.active=n===V.focus||V.guide?.includes(n)
+  ob.move=act?motion(c,act,t,n):undefined
+  ob.show=mat=>display(ob,mat)
+  ob.paint=mat=>(c.context&&c.base.includes(n)||c.whole&&c.system===3&&mat===0)?9:mat
+  useNames.push(n)
+ }
+ const view={target:c.target,yaw,pitch,roll,scale,ox:x*r,oy:y*r-(c.whole||c.context||record.landmarks?16*r:Math.min(30*r,H*.04))}
+ if(gpu){
+  frame=gpu(W,H,visible,view,fast)
+  if(!fast&&V.labels&&!c.context&&!record.landmarks)frame.read()
+ }else{
+  frame=raster(W,H,visible,view,!fast,buffer)
+  ctx.putImageData(new ImageData(frame.pixels,W,H),0,0)
+ }
+ let skip=fast&&!c.context&&!record.landmarks
+ labels.hidden=skip;lines.style.visibility=skip?'hidden':''
+ if(!skip)annotate(cw,ch,W,H,visible,fast)
+}
+export function regionView(zone){
+ let {target,size,yaw,pitch,span}=full(V.c.system,zone)
+ Object.assign(V.c,{target,size,yaw,pitch,span,zone});resetView();render()
+}
+export function revealPin(pt){
+ if(!frame||V.loading)return
+ const [x,y]=frame.project(pt).map(a=>a/scaleFactor)
+ if(x<32||x>canvas.clientWidth-50||y<72||y>canvas.clientHeight-88){
+  V.x+=canvas.clientWidth/2-x
+  V.y+=canvas.clientHeight*.41-y
+ }
+}
+export function focusPoint(pt){
+ const [x,y,z]=pt.map((v,i)=>v-V.c.target[i])
+ V.x=0;V.y=0
+ updateView(Math.atan2(-x,z)/rad,clamp(Math.atan2(y,Math.hypot(x,z))/rad,-60,60),'Detail')
+}
+const simple=s=>s==='Hip bone'?s:s.replace(/ muscle(s)?$/,'').replace('Superficial part of tibial collateral ligament','MCL').replace('Fibular collateral ligament','LCL').replace('Anterior cruciate ligament','ACL').replace('Posterior cruciate ligament','PCL').replace(/ bone$/,'')
+function annotate(w,h,W,H,visible,fast){
+ let arr=[],{record,c}=V,compact=w<470
+ if(c.context&&c.pins){
+  let svg='',out=''
+  if(V.labels&&c.soft.some(n=>!V.hidden.has(n)))c.pins.forEach(([pt,mapped],i)=>{
+   let [x,y]=frame.project(pt).map(a=>a/scaleFactor),name=i?'Insertion':'Origin',col=i?'#ff8b71':'#45e3cb'
+   if(x<0||x>w||y<0||y>h)return
+   let active=V.pin===name
+   if(active)$('#part').classList.toggle('pinAbove',y>h*.5)
+   svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(active?10:7)+'" fill="'+col+'" opacity=".26"/><circle cx="'+x+'" cy="'+y+'" r="4" stroke="#0c1020" stroke-width="1.4" fill="'+col+'"/>'
+   out+='<button data-act="pin" data-val="'+i+'" class="pinHot" style="left:'+x+'px;top:'+y+'px" title="'+name+(mapped?'':' (approx.)')+'" aria-label="'+name+'"></button>'
+   if(!fast&&(w>430||active)){
+    let sy=y<h*.5?-1:1,l=x>w/2?-1:1
+    let dx=clamp(x+l*Math.min(w*.16,104),49,w-55),dy=clamp(y+sy*24,74,h-103)
+    if(Math.abs(dx-x)<48)dx=clamp(x-l*95,55,w-55)
+    svg+='<path d="M'+x+' '+y+' L'+dx+' '+dy+'" stroke="'+col+'" opacity=".72"/>'
+    out+='<button data-act="pin" data-val="'+i+'" class="pinText" style="color:'+col+';left:'+dx+'px;top:'+dy+'px">'+name+'</button>'
+   }
+  })
+  prev=null;labels.innerHTML=out;lines.innerHTML=svg;labels.onclick=null;return
+ }
+ if(V.labels&&!V.guide){
+ if(record.landmarks){
+  let pts=Object.entries(record.points),step=Math.ceil(pts.length/(compact?4:7))
+  pts.filter((x,i)=>x[0]===V.marker||i%step===0).forEach(([name,pt],i)=>{
+   const [x,y,z]=frame.project(pt).map(a=>a/scaleFactor)
+   if(x>=0&&x<w&&y>40&&y<h-72)arr.push({name,key:name,x,y,side:x<w*.42?-1:x>w*.58?1:i%2?1:-1,hot:name===V.marker})
+  })
+ }else{
+ let r=scaleFactor, defs
+ if(c.whole){
+  let left=c.system===2||c.system===3?['~Frontal bone','~Humerus','~Hip bone','~Tibia']:['~Clavicular head of pectoralis major muscle','~Long head of biceps brachii','~Rectus femoris muscle','~Tibialis anterior muscle']
+  let right=c.system===1?['!Acromial part of deltoid muscle','!Rectus abdominis muscle','!Vastus lateralis muscle','!Tibialis anterior muscle']:['!Clavicle','!Radius','!Femur','!Fibula']
+  const preferred=c.system===3?['~Brachial artery','!Median nerve','~Femoral artery','!Femoral vein','~Tibial nerve','!Great saphenous vein']:left.flatMap((n,i)=>[n,right[i]])
+  let candidates=useNames.filter(n=>!/(tooth|phalanx|disc|intercostal|costal cartilage|cuneiform)/i.test(n)).sort((a,b)=>bounds([lookup(b)]).size-bounds([lookup(a)]).size)
+  defs=[...new Set([...preferred,...candidates])].map((n,i)=>[n,n.startsWith('!')?1:-1,.22+.16*Math.floor(i%8/2),simple(nativeKey(n)).replace(/Clavicular head of pectoralis major/i,'Pectoralis major').replace(/Long head of biceps brachii/i,'Biceps brachii').replace(/Acromial part of deltoid/i,'Deltoid')])
+ }else if(c.id==='Cubital fossa'){
+  defs=[['Median cubital vein',1,.27],['Long head of biceps brachii',-1,.32,'Biceps tendon',3],['Brachial artery',1,.46],['Median nerve',1,.34],['Radial nerve',-1,.26],['Brachioradialis muscle',-1,.59],['Superficial head of pronator teres',1,.61,'Pronator teres'],['Ulnar artery',1,.64],['Radial artery',-1,.65]]
+ }else if(c.region)defs=[...c.extra,...c.order].map((n,i)=>[n,0,.26+(i%5)*.092])
+ else if(c.id==='Knee')defs=[['Femur',-1,.265],['Rectus femoris muscle',1,.21,'Rectus femoris',4],['Patella',1,.408],['Lateral meniscus',-1,.49],['Fibula',-1,.676],['Tibia',1,.675],['Anterior cruciate ligament',1,.39,'ACL'],['Posterior cruciate ligament',-1,.38,'PCL'],['Superficial part of tibial collateral ligament',1,.54,'MCL'],['Vastus lateralis muscle',-1,.195],['Vastus medialis muscle',1,.22]]
+ else if(c.context)defs=[...c.soft,...c.base].slice(0,9).map((n,i)=>[n,0,[.38,.61,.28,.63,.51][i%5],c.soft.includes(n)&&c.soft.length===1?record.name:simple(n)])
+ else defs=[...c.base,...c.mobile,...c.soft,...c.ligs].slice(0,16).map((n,i)=>[n,0,[.26,.38,.64,.47,.58,.35,.54,.37][i%8]])
+ const counts=new Uint32Array(useNames.length+1),xs=new Float64Array(counts.length),ys=new Float64Array(counts.length),d=Math.max(2,Math.floor(r*2.1)),pixels=frame.which
+ for(let y=Math.floor(H*.115);y<H*.835;y+=d)for(let x=0,p=y*W;x<W;x+=d,p+=d){
+  let id=pixels[p];if(!id)continue
+  counts[id]++;xs[id]+=x;ys[id]+=y
+ }
+ for(let [key,side,ry,text,mat] of defs){
+  let id=useNames.indexOf(key)+1
+  if(!id)continue
+  let n=counts[id],sx=xs[id]/n,sy=ys[id]/n*.52+H*ry*.48,best=1e8,bx,by
+  if(n<(c.region?2:Math.max(4,W*H*.00001)))continue
+  for(let y=Math.floor(H*.13);y<H*.81;y+=d)for(let x=0,p=y*W;x<W;x+=d,p+=d)if(pixels[p]===id&&(!mat||frame.types[p]===mat||key===V.focus)){
+   let score=(x-sx)**2+1.8*(y-sy)**2
+   if(score<best){best=score;bx=x;by=y}
+  }
+  if(bx===undefined)continue
+  if(compact&&!c.whole&&by/r>h*.5&&bx/r>w*.54){if(c.region)side=-1;else continue}
+  let dir=side|| (bx<W*.5?-1:1)
+  if(c.whole)dir=bx<W*.5?-1:1
+  if(arr.filter(a=>a.side===dir).length>=(compact?2:3)){if(c.whole)continue;dir*=-1}
+  arr.push({name:text||simple(key),key,x:bx/r,y:by/r,side:dir,hot:key===V.focus})
+  if(arr.length>=(compact?4:6))break
+ }
+ }
+ }
+ const key=JSON.stringify(arr.map(a=>[a.name,a.hot]))
+ if(key!==prev){labels.innerHTML=arr.map((a,i)=>'<button class="tag '+(a.hot?'hot':'')+'" data-i="'+i+'">'+a.name+'</button>').join('');prev=key}
+ labels.onclick=e=>{if(e.target.dataset.i!=null)V.pick(arr[+e.target.dataset.i].key)}
+ let svg=''
+ for(let side of [-1,1]){
+  let last=56,rows=arr.map((a,i)=>({...a,i})).filter(a=>a.side===side).sort((a,b)=>a.y-b.y)
+  rows.forEach(({x,y,i,hot},j)=>{
+   let el=labels.children[i],ew=el.offsetWidth,eh=el.offsetHeight,margin=w*(compact?.035:.055)
+   const tx=side<0?margin: w-margin-ew,ex=side<0?tx+ew:tx
+   let ty=Math.max(last+eh/2+9,Math.min(h-(compact?82:102)-(rows.length-j-1)*46,y+(j===0?-1:j===1?-.35:1)*Math.min(42,h*.051)))
+   last=ty+eh/2
+   el.style.left=tx+'px';el.style.top=ty+'px'
+   if(side>0&&ty>h-271&&ty<h-100){el.style.left=(tx-32)+'px';svg+='<path d="M'+(ex-32)+' '+ty+' L'+x+' '+y+'" fill="none" stroke="#768393" stroke-width="1.15"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#f5544b" stroke="white" stroke-width="1.7"/>';return}
+   let elbow=ex+(x-ex)*.55
+   svg+='<path d="M'+ex+' '+ty+' H'+elbow+' L'+x+' '+y+'" fill="none" stroke="'+(hot?'#f5544b':'#768393')+'" stroke-width="1.15"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#f5544b" stroke="white" stroke-width="1.7"/>'
+  })
+ }
+ lines.innerHTML=svg
+}
+let drag,pointers=new Map(),gap=0
+const dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+canvas.onpointerdown=e=>{
+ canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);cancelAnimationFrame(V.ease)
+ if(pointers.size===2)gap=dist()
+ drag={x:e.clientX,y:e.clientY,d:0,pan:e.shiftKey||e.button===2}
+}
+canvas.onpointermove=e=>{
+ if(!drag||!pointers.has(e.pointerId))return
+ pointers.set(e.pointerId,e)
+ let x=e.clientX-drag.x,y=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.d+=Math.abs(x)+Math.abs(y)
+ if(pointers.size===2){let d=dist();V.zoom=clamp(V.zoom*d/Math.max(.1,gap),.28,8);gap=d;V.x+=x*.5;V.y+=y*.5;drag.d=99}
+ else if(drag.pan){V.x+=x;V.y+=y}
+ else {V.yaw+=x*.46;V.pitch=clamp(V.pitch+y*.46,-89,89);V.view='Free view';V.update()}
+ render(true)
+}
+canvas.onpointerup=canvas.onpointercancel=e=>{
+ if(drag&&drag.d<5&&frame&&!V.loading&&e.type==='pointerup'){
+ let b=canvas.getBoundingClientRect(),index=(frame.read?.()??frame.which)[Math.floor((e.clientY-b.y)*scaleFactor)*canvas.width+Math.floor((e.clientX-b.x)*scaleFactor)]
+ V.pick(useNames[index-1]||'')
+ }
+ pointers.delete(e.pointerId);let left=[...pointers.values()][0];drag=left?{x:left.clientX,y:left.clientY,d:99,pan:false}:null;render()
+}
+canvas.onwheel=e=>{e.preventDefault();let z=V.zoom;V.zoom=clamp(z*Math.exp(-e.deltaY*.0012),.28,8);V.x+=(e.offsetX-canvas.clientWidth*.5-V.x)*(1-V.zoom/z);V.y+=(e.offsetY-canvas.clientHeight*.5-V.y)*(1-V.zoom/z);render(true)}
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();V.yaw+=e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0;V.pitch=clamp(V.pitch+(e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0),-89,89);V.view='Free view';V.update();render()}
+new ResizeObserver(()=>render()).observe(canvas)
